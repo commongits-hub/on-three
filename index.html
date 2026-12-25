@@ -315,7 +315,8 @@ td:nth-last-child(-n+2){font-weight:800}
 
 /* Pass paint and plate selections through the SVG <use> instances.
    Without a kit, the original ink, cream cuff and ribbed jersey stand. */
-[data-kit]:is([data-kit=mint], [data-kit=tiger], [data-kit=nova], [data-kit=club]){
+:is([data-kit=mint], [data-kit=tiger], [data-kit=nova], [data-kit=club],
+    [data-kit=wave], [data-kit=bolt], [data-kit=bloom]){
   --classic-rib:none;
   --reink:inline;
 }
@@ -342,6 +343,24 @@ td:nth-last-child(-n+2){font-weight:800}
   --jersey:#272321;
   --cuff-face:#ffce45;
   --cuff-fold:#cb7d21;
+}
+[data-kit=wave]{
+  --tide:inline;
+  --jersey:#28c9ce;
+  --cuff-face:#b0fbef;
+  --cuff-fold:#44b5bf;
+}
+[data-kit=bolt]{
+  --wire:inline;
+  --jersey:#ffdf1c;
+  --cuff-face:#ffec46;
+  --cuff-fold:#d79716;
+}
+[data-kit=bloom]{
+  --rose:inline;
+  --jersey:#ffcece;
+  --cuff-face:#ffe2df;
+  --cuff-fold:#df748d;
 }
 
 /* Match chips and collectible Star Coins use different silhouettes and colors. */
@@ -549,6 +568,176 @@ td:nth-last-child(-n+2){font-weight:800}
 [data-scene=gold] .name{text-shadow:1px 1px var(--white)}
 [data-scene=gold] .vs{filter:drop-shadow(2px 2px 0 var(--ink)) drop-shadow(-2px -2px 0 var(--ink))}
 [data-scene=gold] .wallet{border-color:var(--ink)}
+
+/* Studio ticket. The enamel 3 and the star coin have different faces. */
+:root{--sea:#78e7c5;--deep:#124c40;--sunset:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDM4MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2Y0ZWRkYiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii4yMiIgc3RvcC1jb2xvcj0iI2ZmZDZiNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii42IiBzdG9wLWNvbG9yPSIjZmZhYjc4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjg3IiBzdG9wLWNvbG9yPSIjZmY3ODVkIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZhNmM1MCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibGFnb29uIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjOTVlNmQ0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjQiIHN0b3AtY29sb3I9IiMzYWJkYmMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTM4NWEwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHBhdHRlcm4gaWQ9ImhhbGZ0b25lIiB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHBhdGggZmlsbD0iI2QyNGEzYiIgZD0iTS41IDJhMS41IDEuNSAwIDEgMCAzIDAgMS41IDEuNSAwIDEgMC0zIDBNNC41IDZhMS41IDEuNSAwIDEgMCAzIDAgMS41IDEuNSAwIDEgMC0zIDAiLz4KICAgIDwvcGF0dGVybj4KICAgIDxjbGlwUGF0aCBpZD0iZGlzYyI+PGNpcmNsZSBjeD0iMzk2IiBjeT0iMTc3IiByPSIxMjMiLz48L2NsaXBQYXRoPgogICAgPGNsaXBQYXRoIGlkPSJmYXItc2hvcmUiPjxwYXRoIGQ9Ik0wIDBIMTIwMFYyNzhIMFoiLz48L2NsaXBQYXRoPgogICAgPGNsaXBQYXRoIGlkPSJuZWFyLXNob3JlIj48cGF0aCBkPSJNMCAwSDEyMDBWMjg2SDBaIi8+PC9jbGlwUGF0aD4KICAgIDxwYXRoIGlkPSJmcm9uZCIgZD0iTS0yIDJDMTktMjcgNjctMTkgODcgMTVRNzIgMyA2MCAxTDY2IDlMNTMtMUw1NCA1TDQ3IDBMNDMtNEw0MiAwTDM0LTVMMzcgMEwyNy01TDI2LTJMMTgtM0w5IDBaIi8+CiAgICA8ZyBpZD0icGFsbSI+CiAgICAgIDxwYXRoIGQ9Ik0tMzggMjE5UTEzIDk2LTQgMEwzLTJRMjMgMTEyLTE1IDIyM1pNLTktM1E2LTEzIDEyIDBMMSAxMkwtMTEgOVoiLz4KICAgICAgPHVzZSBocmVmPSIjZnJvbmQiIHRyYW5zZm9ybT0icm90YXRlKC0zNikgc2NhbGUoLjkyIC44KSIvPgogICAgICA8dXNlIGhyZWY9IiNmcm9uZCIgdHJhbnNmb3JtPSJyb3RhdGUoLTMpIHNjYWxlKDEuMTMgMS4wOCkiLz4KICAgICAgPHVzZSBocmVmPSIjZnJvbmQiIHRyYW5zZm9ybT0icm90YXRlKDIxKSBzY2FsZSgxLjI0IDEuMTUpIi8+CiAgICAgIDx1c2UgaHJlZj0iI2Zyb25kIiB0cmFuc2Zvcm09InJvdGF0ZSg0Nykgc2NhbGUoLjk0IDEuNCkiLz4KICAgICAgPHVzZSBocmVmPSIjZnJvbmQiIHRyYW5zZm9ybT0ic2NhbGUoLTEgMSkgcm90YXRlKC0zMikgc2NhbGUoMSAuODYpIi8+CiAgICAgIDx1c2UgaHJlZj0iI2Zyb25kIiB0cmFuc2Zvcm09InNjYWxlKC0xIDEpIHJvdGF0ZSgtMSkgc2NhbGUoMS4yMiAxLjA0KSIvPgogICAgICA8dXNlIGhyZWY9IiNmcm9uZCIgdHJhbnNmb3JtPSJzY2FsZSgtMSAxKSByb3RhdGUoMjQpIHNjYWxlKC45MSAxLjIyKSIvPgogICAgICA8dXNlIGhyZWY9IiNmcm9uZCIgdHJhbnNmb3JtPSJzY2FsZSgtMSAxKSByb3RhdGUoNTApIHNjYWxlKC44OCAxLjIpIi8+CiAgICAgIDxwYXRoIGQ9Ik0tNCAzUS0xNS0zNy00OC01M1EtMTYtNTItMy0yMkwtNi0zOUwyLTI3UTMtNTIgMjktNjRRNi00MCA4LTExTDE5LTIyTDUgM1oiLz4KICAgICAgPGNpcmNsZSBjeD0iLTYiIGN5PSI5IiByPSI3Ii8+PGNpcmNsZSBjeD0iOSIgY3k9IjciIHI9IjYiLz4KICAgIDwvZz4KICAgIDxwYXRoIGlkPSJndWxsIiBkPSJNMCAwUTktMiAxNSA0UTIwLTUgMzUtNlEyMi0zIDE2IDlRMTAgMyAwIDBaIi8+CiAgPC9kZWZzPgoKICA8IS0tIE9ubHkgbGV2ZWwgYmFuZHMgYW5kIGEgcmVwZWF0aW5nIGRvdCBzY3JlZW4gcmVhY2ggdGhlIHR3byBzaWRlIGVkZ2VzLiAtLT4KICA8cGF0aCBmaWxsPSJ1cmwoI3NreSkiIGQ9Ik0wIDBIMTIwMFYyODJIMFoiLz4KICA8cGF0aCBmaWxsPSJ1cmwoI2hhbGZ0b25lKSIgb3BhY2l0eT0iLjIiIGQ9Ik0wIDE2M0gxMjAwVjI4MkgwWiIvPgogIDxnIGNsaXAtcGF0aD0idXJsKCNkaXNjKSIgZmlsbD0iI2ZmZjRiMCI+CiAgICA8cGF0aCBkPSJNMjY3IDQ1SDUyNlYxMzJIMjY3Wk0yNjcgMTM2SDUyNlYxNTJIMjY3Wk0yNjcgMTU4SDUyNlYxNzNIMjY3Wk0yNjcgMTgwSDUyNlYxOTNIMjY3Wk0yNjcgMjAySDUyNlYyMTNIMjY3Wk0yNjcgMjI0SDUyNlYyMzRIMjY3Wk0yNjcgMjQ3SDUyNlYyNTVIMjY3Wk0yNjcgMjcwSDUyNlYyNzlIMjY3WiIvPgogIDwvZz4KICA8ZyBmaWxsPSIjZmZmNWQyIiBvcGFjaXR5PSIuODQiPgogICAgPHBhdGggZD0iTTY1IDExMUwxOTEgMTAyUTE5OCA5MyAyMTggOTRRMjMyIDc0IDI1NiA5MVEyODAgOTAgMjg1IDEwMEwzNTYgMTA0WgogICAgICBNNzU1IDEyOUw4NTMgMTE4UTg2MiAxMDkgODc5IDExNFE4OTMgOTEgOTIzIDEwNlE5MzIgMTExIDkzMyAxMTVROTY4IDEwNiA5NzUgMTE2TDEwNjAgMTIzWgogICAgICBNNzAxIDk5TDc5NSA5NVE3OTggODYgODIzIDkxTDg2NyA5NVoKICAgICAgTTE3MCAxMjJMMzI4IDExNEwyNzggMTIyWk03NzcgMTM4TDk5MiAxMzRMODcwIDE0MVoiLz4KICA8L2c+CiAgPGcgZmlsbD0iI2M5NGI0OCIgb3BhY2l0eT0iLjU2Ij4KICAgIDxwYXRoIGQ9Ik0xNDAgMTY4TDI0NSAxNjBMMjE5IDE2N1pNMTA1IDE4MEwyOTEgMTc0TDIwNyAxODFaTTg3NyAxNjNMMTA4NCAxNDlMMTAxNCAxNjJaTTkwNCAxNzFMOTg2IDE3MEw5NjMgMTc0WiIvPgogIDwvZz4KICA8ZyBmaWxsPSIjNmUzNzQwIj4KICAgIDx1c2UgaHJlZj0iI2d1bGwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUyNCAxMDApIHJvdGF0ZSgtOCkgc2NhbGUoLjgpIi8+CiAgICA8dXNlIGhyZWY9IiNndWxsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NTcgMTExKSByb3RhdGUoMTQpIHNjYWxlKC41NikiLz4KICAgIDx1c2UgaHJlZj0iI2d1bGwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ5MiA4Mykgcm90YXRlKC0xMykgc2NhbGUoLjQ1KSIvPgogICAgPHVzZSBocmVmPSIjZ3VsbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjk4IDE0Mykgcm90YXRlKDgpIHNjYWxlKC41NykiLz4KICAgIDx1c2UgaHJlZj0iI2d1bGwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDczMSAxMzEpIHJvdGF0ZSgtNSkgc2NhbGUoLjM4KSIvPgogIDwvZz4KCiAgPCEtLSBDdXQtcGFwZXIgYmx1ZmZzIGZhbGwgYXdheSB0b3dhcmRzIGEgY2xlYXIgaG9yaXpvbiBiZWhpbmQgdGhlIHJlc3VsdC4gLS0+CiAgPHBhdGggZmlsbD0iI2M1NGY1NCIgZD0iTTg4IDI3OUwxMTcgMjQ0TDE3MiAyNTRMMjM3IDIyNkwyODMgMjQ1TDMwNCAyNDFMMzc0IDI2OEw0MjMgMjcxTDQ3OCAyODBaCiAgICBNNjk2IDI4Mkw3MzMgMjc0TDc2OCAyNzZMODA1IDI1OUw4NTYgMjM4TDg3NiAyNDFMOTI2IDIxNUw5NjggMjM3TDEwMDUgMjI4TDExMDAgMjgxWiIvPgogIDxwYXRoIGZpbGw9IiM5NTNmNTQiIGQ9Ik02MiAyODFMMTM1IDI1NkwyNDQgMjU3TDMwMSAyNDNMMjg0IDI2M0wzNDMgMjY0TDM4MyAyNzZMNDIxIDI4MloKICAgIE03ODIgMjgyTDgyNSAyNzFMODQ3IDI3M0w4NzYgMjU0TDkwNSAyNTNMOTI2IDIyMkw5NTAgMjM3TDEwNzAgMjgxWiIvPgogIDxwYXRoIGZpbGw9IiNmZmU0OTUiIGQ9Ik0wIDI3OUgxMjAwVjI4NEgwWiIvPgogIDxwYXRoIGZpbGw9InVybCgjbGFnb29uKSIgZD0iTTAgMjgySDEyMDBWMzgwSDBaIi8+CiAgPHBhdGggZmlsbD0iIzEyOTI5ZiIgZD0iTTAgMjkxSDEyMDBWMjkzSDBaTTAgMzI3SDEyMDBWMzI5SDBaTTAgMzU4SDEyMDBWMzYzSDBaIi8+CiAgPHBhdGggZmlsbD0iI2ZmYmY3NiIgZD0iTTI5MCAyODJINDkyTDQxMSAyODdMNDg5IDI4OEw0NzQgMjkySDMyOEwzODAgMjg4WgogICAgTTMzMiAyOTlMNDcxIDI5Nkw0NTAgMzAySDMxOFpNMzQyIDMwOEg0NDNMMzc4IDMxM1pNMzMyIDMxOEg0NjJMNDM0IDMyM0gzNDFaIi8+CiAgPHBhdGggZmlsbD0iI2ZmZjdiMiIgZD0iTTM0NCAyODJINDU0TDQwNSAyODZMNDYyIDI4N0w0MzMgMjkwSDM0Mkw0MDQgMjg3WgogICAgTTM2NCAyOTNINDM5TDQxNSAyOTdIMzQ3Wk0zNjEgMzAzSDQyMkw0MDYgMzA2SDM1MVpNMzUyIDMxNEg0NTBMNDI2IDMxN0gzNTVaCiAgICBNMzkxIDMyMkg0MzRMNDA4IDMyNUgzNjlaTTM1NSAzMzdINDI1TDM5NyAzNDBIMzYyWk0zOTggMzQ4SDQ1N0w0MTkgMzUxSDM3OVoiLz4KICA8ZyBmaWxsPSIjYzhmNWRhIj4KICAgIDxwYXRoIGQ9Ik00MCAzMTFMMjIyIDMwN0wxNzEgMzEyWk0xNjAgMzIwSDI5NUwyNDcgMzI0Wk01MTkgMjk1SDYyNUw1ODAgMjk4Wk02OTUgMzAySDgyM0w3NjkgMzA1Wk03NjcgMzE3SDEwMTdMOTQ1IDMyMkg4MDZaTTEwMjMgMzA5SDExNTBMMTExNyAzMTFaCiAgICAgIE0xMjAgMzQ0TDI2MCAzMzlMMjI2IDM0NVpNMjQ1IDM1MEgzMTRMMjk3IDM1NFpNNDcwIDMyNkw2NzcgMzIwTDYzMSAzMjZaTTYxMyAzNTNMODI1IDM0Nkw3ODggMzUzWk05MTMgMzM4SDEwNzRMMTAxMiAzNDRaTTEwMzAgMzQ2SDExODdMMTE2OCAzNTBaIi8+CiAgPC9nPgogIDxwYXRoIGZpbGw9IiMwODcwODIiIGQ9Ik00MCAzNjBMMjgzIDM0OUwyMTMgMzYxWk0xODAgMzM4TDM1MyAzMzBMMzIxIDMzNVpNNDc5IDMxNEw3MTkgMzA4TDY2OCAzMTNaCiAgICBNMzgwIDM3MEw2MjEgMzYxTDU2NiAzNjlaTTY4OSAzNDFMODkxIDMzNUw4MTYgMzQxWk04NTQgMzU2TDExNTIgMzUwTDEwNDAgMzU2Wk05NDIgMzI5TDExNzMgMzIxTDExNTQgMzMxWiIvPgoKICA8ZyBmaWxsPSIjNjczMjRiIj4KICAgIDxnIGNsaXAtcGF0aD0idXJsKCNmYXItc2hvcmUpIj4KICAgICAgPHVzZSBocmVmPSIjcGFsbSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjgzIDIwOSkgc2NhbGUoLjM0KSIvPgogICAgICA8dXNlIGhyZWY9IiNwYWxtIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTggMjM1KSBzY2FsZSgtLjIyIC4yMikiLz4KICAgICAgPHVzZSBocmVmPSIjcGFsbSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzQ5IDIzMykgc2NhbGUoLS4yMyAuMjMpIi8+CiAgICAgIDx1c2UgaHJlZj0iI3BhbG0iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc4NyAyNDYpIHNjYWxlKC4xOCkiLz4KICAgIDwvZz4KICAgIDxwYXRoIGQ9Ik0xMzcgMjgyUTIyMyAyMzEgMjg4IDI2OFEzMTUgMjY1IDM0OCAyODFaTTcwOCAyODJRNzM4IDI2NSA3NjIgMjczUTc4OSAyNjcgODUyIDI3N0w5MDAgMjgyWiIvPgogIDwvZz4KICA8ZyBmaWxsPSIjMzkyMzM5Ij4KICAgIDxnIGNsaXAtcGF0aD0idXJsKCNuZWFyLXNob3JlKSI+CiAgICAgIDx1c2UgaHJlZj0iI3BhbG0iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzMiA5OSkgcm90YXRlKDcpIHNjYWxlKDEuMDQpIi8+CiAgICAgIDx1c2UgaHJlZj0iI3BhbG0iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIzMyAxNTApIHJvdGF0ZSgxNykgc2NhbGUoLjczKSIvPgogICAgICA8dXNlIGhyZWY9IiNwYWxtIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDU5IDk0KSByb3RhdGUoLTkpIHNjYWxlKC0xLjAzIDEuMDMpIi8+CiAgICAgIDx1c2UgaHJlZj0iI3BhbG0iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk2NSAxNjMpIHJvdGF0ZSgtMTApIHNjYWxlKC0uNzcgLjc3KSIvPgogICAgPC9nPgogICAgPHBhdGggZD0iTTE0IDMwM0w0MSAyODFMNjUgMjg1TDkxIDI3MUwxMjEgMjY4TDE0NiAyNzdMMTgwIDI3NkwyNjIgMjk4TDIyNCAzMDFMNTAgMjk4WgogICAgICBNOTA3IDI5NEw5NzcgMjgxTDk5NyAyODRMMTA2OCAyNjlMMTA5NiAyNzVMMTEzOSAyNjZMMTE3MyAyODdMMTE5NCAyOTJMMTExMCAyODlaIi8+CiAgPC9nPgogIDxnIGZpbGw9IiMxMjU3NjkiPgogICAgPHBhdGggZD0iTTE4IDMwNEgxOTZMOTkgMzA3Wk01MyAzMTJIMTU4TDE0MSAzMTVaTTg4MyAyOTVIMTE2NkwxMTI3IDMwMUwxMDE2IDI5OFpNOTU4IDMwNEgxMTIxTDEwMzQgMzA3WiIvPgogIDwvZz4KPC9zdmc+Cg==") center bottom / auto 100% repeat-x}
+.medal{background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMTIgMzIgMzIpIiBzdHJva2U9IiMxYzFiMTkiIHN0cm9rZS13aWR0aD0iMy4zIj4KIDxyZWN0IHg9IjUiIHk9IjgiIHdpZHRoPSI1NCIgaGVpZ2h0PSI1MiIgcng9IjI2IiBmaWxsPSIjMGI4ZDgwIi8+CiA8cGF0aCBkPSJNMTYgNDh2Nm04LTV2OG05LTl2MTBtOC0xMXYxMG04LTEydjgiIHN0cm9rZS13aWR0aD0iMi4yIi8+CiA8Y2lyY2xlIGN4PSIzMiIgY3k9IjI5IiByPSIyNiIgZmlsbD0iIzczZWZjZCIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMjkiIHI9IjIwIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuNyIvPgogPHBhdGggZD0iTTE1IDE5cTQtOCAxMy05IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY5ZTkiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiA8cGF0aCBkPSJNMjQgMTZoMThsLTEgNi03IDVjMTAtMSA5IDE1LTMgMTZxLTkgMS0xMS03bDctMnEyIDUgNiAyYzQtNS0xLTYtNi00bDEtNSA2LTVIMjNaIiBmaWxsPSIjMWMxYjE5IiBzdHJva2U9Im5vbmUiLz4KIDwvZz4KPC9zdmc+Cg==") center / contain no-repeat;width:1.35em;aspect-ratio:1;flex:none;display:inline-block;vertical-align:middle}
+#three{margin-left:auto;display:flex;align-items:center;gap:.42em;border:2px solid var(--ink);border-radius:6px;box-shadow:2px 2px var(--ink);background:var(--sea);color:var(--ink);font:italic 800 clamp(18px,2.4svh,27px)/1 var(--display);padding:.28em .58em .28em .35em;white-space:nowrap}
+#three:hover,#studioLink:hover{background:#a4f7dd}
+#three:active{translate:1px 2px;box-shadow:none}
+#three svg{width:.48em}
+#studioHint{font:800 .72em/1.15 barlow;letter-spacing:0;border-left:1px solid;padding-left:.54em}
+footer #history{margin-left:0}
+#studioLink{margin-left:auto;color:var(--deep);font:italic 800 19px/1 var(--display)}
+.clubNav{gap:clamp(12px,3vw,26px)}
+#studio{width:min(540px,94vw);max-height:92dvh;overflow:hidden}
+.studioFrame{display:flex;flex-direction:column;max-height:calc(92dvh - 6px)}
+.studioHead,.studioNav,.studioBody{padding-inline:clamp(15px,4.5vw,25px)}
+.studioHead,.studioNav,.studioHead h2,.edition,#gearList button,#gearList strong,.splitBand,#studio :is(#personalSplit,#supplyNow,#supplyNext,#allocation)>div{display:flex;align-items:center}
+.studioHead,.studioNav{background:var(--sea);flex:none}
+.studioHead{padding-block:14px 7px;gap:10px}
+.studioHead h2{font-size:clamp(25px,6.7vw,34px);gap:.23em}
+.studioHead .medal{width:1.1em}
+.studioHead .close{margin-left:auto}
+.demoTag,.edition,.studioLegal{font:500 12px/1.4 var(--type)}
+.demoTag{text-transform:uppercase;letter-spacing:.04em;border:1.4px solid;border-radius:4px;padding:2px 6px;transform:rotate(-3deg)}
+.studioNav{border-bottom:2px solid;gap:clamp(19px,4.3vw,32px);font-size:16px}
+.studioNav button{border-bottom:4px solid transparent;padding:9px 0;font-weight:800}
+.studioNav button[aria-pressed=true]{border-color:var(--ink)}
+.studioNav button:focus-visible{outline-offset:0}
+.studioBody{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-block:20px 15px}
+.edition{justify-content:space-between;text-transform:uppercase;letter-spacing:.03em;color:var(--deep);margin-bottom:4px}
+#studio h3,#studio h4{font:italic 800 28px/1.12 var(--display);text-transform:uppercase;margin:0 0 15px}
+#studio h4{font-size:22px;margin:17px 0 6px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.choices button{border:2px solid var(--ink);border-radius:8px;overflow:hidden;min-width:0;font-size:16px;font-weight:800;background:var(--paper);padding:10px 0;text-align:center;position:relative}
+.choices button[aria-pressed=true]{background:var(--sea);box-shadow:2px 3px var(--ink)}
+.choices button:disabled{opacity:1}
+.choices button:disabled[aria-pressed=false]{opacity:.55}
+#designs button{font:italic 800 20px/1.15 var(--display);padding-top:0;padding-bottom:8px}
+#designs span{display:block;overflow:hidden;background:#a4e2e8;border-bottom:1.6px solid;margin-bottom:8px}
+#designs svg{width:100%;overflow:visible;transform:rotate(-7deg) translate(-6%,-1%)}
+#designs [data-kit=bolt] span{background:#ffdc6e}
+#designs [data-kit=bloom] span{background:#ffa7b5}
+#designs [aria-pressed=true]::after{content:"✓";display:grid;place-items:center;background:var(--sea);position:absolute;right:4px;top:4px;border:2px solid var(--ink);width:1.25em;aspect-ratio:1;font:800 18px/1 system-ui;border-radius:50%}
+#ballot .subhead{margin:21px 0 10px;font-weight:800}
+#voteThree{width:100%;margin:20px 0 14px;min-height:47px}
+#voteThree:disabled{opacity:1;color:#675f4e;border-color:#95886f;box-shadow:none;background:#e7e0c9}
+#studio .caption,.finePrint p,#tryTokens p,#gearNote{font-size:14px;line-height:1.45;color:#594f3c}
+#studio .studioLegal{margin-top:18px;border-top:1.5px solid var(--ink);padding-top:12px;color:var(--deep);font-size:11.5px}
+#studioReceipt,#studio #threeWarning{background:#dcf5e8;border-left:4px solid var(--deep);padding:10px 12px;margin-bottom:15px;font-size:15px}
+#studio #threeWarning{background:#fee4bc;border-color:#bb491e}
+.finePrint{border-top:1px dashed #9b9177;font-size:15px;margin-top:14px}
+.finePrint summary{font-weight:800;cursor:pointer;padding:12px 0 2px}
+.finePrint p{margin-top:9px}
+#gearList{display:grid;gap:12px;margin:0 0 17px}
+#gearList button{border:2px solid var(--ink);border-radius:9px;box-shadow:1px 2px var(--ink);background:var(--paper);text-align:left;gap:13px;min-height:70px;overflow:hidden;padding-right:12px}
+#gearList button:hover,.choices button:enabled:hover{background:#fce3a1}
+#gearList b{font:800 21px/1.1 var(--display)}
+#gearList small{display:block;font-size:14px;line-height:1.25;color:var(--muted,#595245);margin-top:3px}
+#gearList strong{margin-left:auto;font-size:16px;gap:3px;white-space:nowrap}
+.gearArt,#gearSample{display:grid;place-items:center;overflow:hidden;position:relative;color:var(--blue);background:#aecce9}
+.gearArt{width:24%;align-self:stretch;flex:none;border-right:2px solid var(--ink)}
+[data-gear=arena] .gearArt,#gearSample[data-item=arena]{background:var(--sunset)}
+[data-gear=sleeve] .gearArt,#gearSample[data-item=sleeve]{background:#ffb7c1}
+[data-gear=flag] .gearArt,#gearSample[data-item=flag]{background:var(--yellow)}
+.gearArt svg,#gearSample svg{position:absolute;height:100%;overflow:visible;transform:translateX(-7%) rotate(-5deg)}
+.gearArt svg{width:115%}
+.gearArt em,#gearSample em,#playerName.stitched{color:#fff9e9;font:italic 800 20px/1 var(--display);padding:3px 7px;border:2px solid var(--ink);border-radius:5px;outline:1px dashed #fff9e9;outline-offset:-4px;background:var(--blue);transform:rotate(-7deg);white-space:pre}
+#gearList em{font-size:clamp(13px,3.6vw,21px)}
+#tryTokens{padding:13px 15px;background:#e5f6e9;border:1px dashed var(--deep);border-radius:8px;margin-bottom:16px}
+#studio #tryTokens h4{margin:0 0 4px}
+#loadThree{color:var(--deep);font-size:16px;padding:7px 0 3px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.splitBand{overflow:hidden;border:2px solid var(--ink);border-radius:6px;margin-bottom:6px;color:white}
+.splitBand b{width:50%;text-align:center;background:#bd4228;padding:7px 0}
+.splitBand b+b{background:var(--blue);width:30%}
+.splitBand b:last-child{background:#12644d;width:20%}
+#studio :is(#personalSplit,#supplyNow,#supplyNext,#allocation)>div{justify-content:space-between;gap:6px;padding:6px 0;font-size:15px;border-bottom:1px solid #d8ceb2}
+#studio :is(#personalSplit,#supplyNow,#supplyNext,#allocation) b{font:500 14px var(--type)}
+#supplyNow div:first-child{background:#e5f6e9}
+#threeLedger>div{display:grid;grid-template-columns:1fr auto;gap:3px;padding:11px 0;border-top:1px dashed #8d826e}
+#threeLedger small{grid-column:1/-1;color:#584c3a;font-size:14px}
+#gearItem{width:min(430px,93vw)}
+#gearSample{height:clamp(100px,21svh,180px);margin-bottom:16px;border:2px solid var(--ink);border-radius:9px}
+#gearSample svg{width:100%}
+#gearSample em{position:absolute;top:10%;left:12%;font-size:clamp(18px,4.8vw,24px)}
+#gearSample:not([data-item=patch]) em,#gearSample:not([data-item=flag]) .flagArt,#gearSample[data-item=flag] svg{display:none}
+#gearSample[data-item=arena] svg{height:77%;bottom:0;left:-12%}
+#patchForm{display:grid;gap:6px}
+#patchForm label{font-size:15px;font-weight:800}
+#patchText{padding:9px 12px;font:800 18px/1 barlow;text-transform:uppercase;border:2px solid;border-radius:6px;min-width:0;width:100%;background:var(--white)}
+#gearDescription{font-size:15px;margin:13px 0}
+#gearCosts{padding:11px 0 14px;border-top:1px dashed #a49a81;font-size:16px;font-weight:800}
+#gearItem .buttons{gap:10px;align-items:center}
+#gearItem .buttons button{min-width:0;padding-inline:4px;font-size:16px}
+#gearBack{width:23%;font-weight:800}
+#gearAction{flex:1}
+#gearNote{margin-top:14px;text-align:center;font-size:13px}
+.flagArt,#pennant{--field:#188d9a;--mark:#fff1ad;position:relative;display:block;aspect-ratio:1.6;width:63%;transform:rotate(-13deg);background:var(--ink);clip-path:polygon(0 0,100% 13%,75% 48%,98% 91%,0 100%)}
+:is(.flagArt,#pennant)[data-color=bolt]{--field:#ffce28;--mark:#274283}
+:is(.flagArt,#pennant)[data-color=bloom]{--field:#bb2754;--mark:#ffdda1}
+.flagArt::before,#pennant::before{content:"";position:absolute;inset:7%;background:linear-gradient(90deg,var(--mark) 10%,var(--field) 10%);clip-path:inherit}
+.flagArt::after,#pennant::after{content:"";position:absolute;left:26%;top:22%;height:58%;aspect-ratio:1;background:var(--mark);clip-path:polygon(50% 0,62% 34%,100% 34%,70% 57%,81% 96%,50% 73%,17% 96%,28% 57%,0 34%,37% 34%)}
+#gearSample .flagArt{width:min(44%,23svh)}
+#pennant{position:absolute;width:1.54em;right:calc(100% + .28em);top:0;transform:rotate(-8deg)}
+#playerName.stitched{display:block;transform:none;font-size:.89em;padding:.18em .35em}
+.you .name:has(.stitched)::after{display:none}
+.you .name:has(#pennant:not([hidden])){margin-left:.4em}
+[data-scene=sunset] .sky{position:absolute;inset:-9% 0 -3%;background:var(--sunset);mask-image:linear-gradient(transparent,#000 15% 93%,transparent)}
+[data-scene=sunset] .round{position:relative;z-index:1}
+[data-scene=sunset] :is(.name,.outcome,#countdown){text-shadow:1px 1px 0 var(--white)}
+[data-scene=sunset] .payout{background:var(--paper);padding:.06em .26em;border:2px solid;border-radius:5px}
+[data-scene=sunset] .cpu .name,[data-scene=sunset] [data-result=loss] #verdict{color:#ab2412}
+@media(max-width:760px){
+  .clubNav{gap:3vw}
+  #three{font-size:16px}
+  footer{gap:2vw}
+  footer #history{margin-left:1.4vw}
+}
+@media(max-width:590px){
+  #studioHint,#three svg{display:none}
+  #three{padding:5px 6px;font-size:16px;gap:3px;box-shadow:1px 2px var(--ink)}
+  .streak{font-size:0;gap:4px}
+  .streak b{font-size:14px}
+  .streak svg{width:18px}
+  .streak::before{height:16px;margin-right:5px}
+  .stats{gap:2vw}
+  .stats>span{gap:.24em}
+  #playerName.stitched[data-size=wide]{font-size:.73em}
+  .you .name:has(.stitched){left:68%}
+  .you .name:has(.stitched) #pennant{width:1.2em}
+  .you .name:has(.stitched[data-size=wide]) #pennant{right:calc(100% + .03em);width:1.04em}
+}
+@media(max-width:490px){
+  .clubNav{gap:0;justify-content:space-between}
+  #studioLink{font-size:16px;margin-left:0}
+  #gearList button{padding-right:9px;gap:10px;min-height:66px}
+  #gearList b{font-size:19px}
+  #gearList small{font-size:13px}
+  #gearList strong{font-size:14px}
+  #gearList em{font-size:14px;padding-inline:6px}
+  .studioNav{gap:0;justify-content:space-between;font-size:15px}
+  .choices{gap:6px}
+  .choices button{font-size:14px}
+  #designs button{font-size:17px}
+  #studio h3{font-size:24px}
+  .studioHead{gap:6px}
+  .studioHead .close{width:33px}
+  .demoTag{font-size:10px}
+  #studio .studioLegal{font-size:11px}
+}
+@media(max-width:369px){
+  footer #history{font-size:0;min-width:32px;justify-content:center}
+  footer #history svg{width:21px}
+  .clubNav{font-size:13px}
+  .choices button{font-size:13px}
+  .gearArt{width:22%}
+  #gearList em{font-size:11px}
+  #gearList button{gap:7px;padding-right:7px}
+  #gearList small{font-size:12px}
+  .studioHead h2{font-size:22px}
+  #studio .demoTag{font-size:9px}
+  .edition{font-size:10px}
+  #studio #voteThree{font-size:15px;padding-inline:4px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  #three{font-size:14px;padding-block:2px}
+  .studioHead{padding-block:4px}
+  .studioNav button{padding-block:4px}
+  .studioHead h2{font-size:23px}
+  .studioBody{padding-top:12px}
+  .choices button{padding-block:6px}
+}
 </style>
 </head>
 <body>
@@ -635,6 +824,68 @@ td:nth-last-child(-n+2){font-weight:800}
     <path fill="#ffcc43" d="M13 142L20 158L39 160L22 171L23 189L12 172L-5 169L9 158Z"/>
   </g>
 
+  <!-- High Tide. A curling breaker continues along the forearm in smaller sets. -->
+  <g id="tide-print">
+    <path fill="#85eee4" d="M-1103 371Q-400 260-120 152L211 95Q75 157 31 203Q-171 200-282 286Z"/>
+    <path fill="#112d52" d="M-1603 520L-895 387Q-689 411-422 290Q-255 230-190 257Q-124 282-66 219C-9 155 44 158 65 201C28 176 21 237 63 234Q121 229 166 155L267 155L300 267Z"/>
+    <path fill="#fff8df" d="M-622 355Q-326 221-208 241Q-103 260-69 209C-34 171 1 145 50 175L63 190L47 187L53 207L36 199L33 212L22 206Q11 215 26 229C3 223 7 198 28 191Q3 183-17 205Q-40 249-86 262L-69 246Q-127 279-180 262Q-303 233-622 355Z"/>
+    <path fill="#12365a" d="M-178 309C-58 274 61 298 92 200C103 161 123 136 163 127C198 120 232 134 243 168Q198 134 169 176C152 207 203 225 245 186L267 242L-113 363Z"/>
+    <path fill="#08b4bd" d="M-48 297Q59 295 98 210Q122 161 161 152C115 192 174 237 232 210C149 261 129 181 94 248Q52 296-48 297Z"/>
+    <path fill="#fffbe7" d="M-93 302Q26 292 70 220C99 168 108 135 145 124Q181 109 213 132L207 132Q232 145 228 166L211 151L212 166L195 156Q197 174 183 179Q193 155 178 161Q160 167 175 189Q137 172 167 144Q126 151 107 198L104 185Q101 222 61 244L74 225Q26 283-93 302Z"/>
+    <path fill="#fffae6" d="M78 270Q99 235 112 226Q128 211 151 222L135 224L145 233L128 230L122 240L117 232ZM193 218Q221 216 231 187L234 197L243 188Q245 213 193 218Z"/>
+    <g fill="#fffae6">
+      <circle cx="89" cy="151" r="6"/><circle cx="74" cy="143" r="3"/><circle cx="111" cy="136" r="4"/>
+      <circle cx="202" cy="180" r="5"/><circle cx="215" cy="175" r="3"/><circle cx="151" cy="201" r="3.5"/>
+      <circle cx="60" cy="186" r="4"/><circle cx="-15" cy="236" r="5"/>
+    </g>
+  </g>
+
+  <!-- Live Wire. Twin cobalt racing bands with a lemon flash struck across them. -->
+  <g id="wire-print">
+    <path fill="#1035ba" d="M-980 370Q-319 304-121 205L250 91L277 213L-116 281Z"/>
+    <path fill="#fff7d9" d="M-850 361Q-240 281 38 184L139 156L67 192L-30 212ZM-507 333L106 242L71 254L-184 298Z"/>
+    <path fill="#10234b" d="M73 98L88 120L27 234L-42 306L16 174ZM126 270L197 138L237 99L246 155L189 282Z"/>
+    <path fill="#fbf5dc" d="M48 135L72 117L-6 316L-36 321ZM81 126L91 124L27 293L14 299Z"/>
+    <path fill="#ffdf1c" d="M62 131L78 126L6 311L-11 320ZM188 105L208 107L242 260L224 266Z"/>
+    <path fill="#f1871d" stroke="#12204a" stroke-width="7" d="M81 123L175 87L135 157L231 112L115 267L134 187L62 213Z"/>
+    <path fill="#ffea21" d="M76 113L168 88L123 151L227 111L100 259L128 186L55 209Z"/>
+    <path fill="#fffbea" d="M78 119L139 110L95 126L63 199ZM130 155L209 121L153 160ZM128 188L167 162L118 229Z"/>
+    <path fill="#172954" d="M183 189L236 152L205 189L213 188L173 221Z"/>
+    <path fill="#fff8de" d="M178 190L231 150L195 188L205 183L163 223ZM33 144L22 166L28 166L-10 204L6 175L-4 180Z"/>
+  </g>
+
+  <!-- Wild Rose. Two-tone cut petals and dark green leaves with a cream centre vein. -->
+  <g id="rose-leaf" fill="#137157" stroke="#202c28" stroke-width="4">
+    <path d="M0 0Q19-38 68-21L57-13L62-9Q43 9 0 0Z"/>
+    <path fill="#f5deac" stroke="none" d="M-2 1L25-12L23-19L30-14L52-19L35-11L45-7L26-7Z"/>
+  </g>
+  <g id="wild-rose">
+    <path fill="#db235b" stroke="#591e3a" stroke-width="5" d="M-43-20Q-30-50-4-42Q17-53 31-27Q53-25 45 2Q52 32 26 34Q11 55-10 40Q-40 50-41 20Q-61 4-43-20Z"/>
+    <path fill="#ff7f92" d="M-43-16Q-25-49 3-37Q-29-25-32-3Z M12-40Q25-34 29-22L40-21Q52-11 38 3L27-15Z M-48 3Q-43-7-36-3L-20 26L-35 18Z M-25 34Q-3 39 10 25Q13 45-11 37Z"/>
+    <path fill="#761637" d="M-39 22Q-11 34 12 10Q10 31 31 24Q49 21 43 4Q29 15 21 6Q37-13 11-28Q-18-40-26-16Q-31-4-17 6L-33 1Q-22 20-3 8Q-18 22-39 22ZM-6-7Q1-18 12-9Q15 2-6-7Z" fill-rule="evenodd"/>
+    <path fill="#ffadb2" d="M-18-10Q-9-31 13-16Q-3-20-8-10Q-7 1 13 0Q-14 11-18-10Z"/>
+    <path fill="#fff0ca" d="M-35-24Q-23-37-12-36Q-20-33-35-24ZM28 30L39 21L35 28Z"/>
+  </g>
+  <g id="rose-print">
+    <path stroke="#143f36" stroke-width="5" fill="none" d="M-450 314Q-212 175-52 254Q16 296 58 198Q99 100 187 175Q216 199 250 187"/>
+    <use href="#rose-leaf" transform="translate(-87 233) rotate(178)"/>
+    <use href="#rose-leaf" transform="translate(-100 216) rotate(-15)"/>
+    <use href="#wild-rose" transform="translate(-98 222) rotate(-25) scale(.86)"/>
+    <use href="#rose-leaf" transform="translate(36 193) rotate(205)"/>
+    <use href="#rose-leaf" transform="translate(66 183) rotate(-57)"/>
+    <use href="#rose-leaf" transform="translate(33 219) rotate(152) scale(1.2)"/>
+    <use href="#wild-rose" transform="translate(42 198) rotate(20) scale(.93)"/>
+    <use href="#rose-leaf" transform="translate(137 195) rotate(157)"/>
+    <use href="#rose-leaf" transform="translate(171 146) rotate(-18)"/>
+    <use href="#rose-leaf" transform="translate(142 162) rotate(214)"/>
+    <use href="#rose-leaf" transform="translate(190 195) rotate(64)"/>
+    <use href="#wild-rose" transform="translate(166 174) rotate(-19) scale(1.13)"/>
+    <g fill="#cd2452">
+      <path d="M111 182Q96 187 94 200Q113 199 111 182ZM63 267Q99 264 85 244Q81 260 63 267ZM115 238Q133 224 138 239Q114 247 115 238Z"/>
+      <circle cx="22" cy="270" r="5"/><circle cx="102" cy="224" r="4"/><circle cx="217" cy="223" r="6"/>
+    </g>
+  </g>
+
   <g id="sleeve" stroke="#1c1b19" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
     <use href="#jersey-cut" style="fill:var(--jersey,currentColor)"/>
     <g clip-path="url(#jersey-print)" stroke="none">
@@ -642,6 +893,9 @@ td:nth-last-child(-n+2){font-weight:800}
       <use href="#wildcat-print" style="display:var(--wildcat,none)"/>
       <use href="#nova-print" style="display:var(--supernova,none)"/>
       <use href="#rush-print" style="display:var(--goldrush,none)"/>
+      <use href="#tide-print" style="display:var(--tide,none)"/>
+      <use href="#wire-print" style="display:var(--wire,none)"/>
+      <use href="#rose-print" style="display:var(--rose,none)"/>
     </g>
     <use href="#jersey-cut" fill="none" style="display:var(--reink,none)"/>
     <path fill="url(#dots)" stroke="none" d="M-1900 436L-800 406Q-175 303 109 228L70 253L156 223L230 191L267 134L294 238Q246 241 226 257Q177 261 134 282Q103 282 49 302Q-204 373-921 476L-1900 522Z"/>
@@ -663,6 +917,9 @@ td:nth-last-child(-n+2){font-weight:800}
     <path d="M232 146Q261 238 311 224L313 243Q275 266 258 246Q237 218 232 146" fill="url(#shade)"/>
     <path d="M266 96C228 99 269 251 306 245C330 242 341 219 340 191L309 107Z" fill="#1c1b19"/>
     <path d="M247 120Q246 171 267 208M243 185l5 14" fill="none" stroke="#1c1b19" stroke-width="3.4"/>
+    <path fill="#1035ba" style="display:var(--wire,none)" d="M227 131L256 112L256 127L228 147ZM231 159L257 139L259 146L232 166Z"/>
+    <path fill="#112d52" style="display:var(--tide,none)" d="M228 133Q240 120 257 121L257 130Q236 132 229 144ZM231 152Q244 141 258 142L260 150Q239 148 232 161Z"/>
+    <path fill="#cf2455" style="display:var(--rose,none)" d="M241 131C226 121 225 141 244 151Q266 121 241 131ZM252 172Q267 162 263 181Q245 183 252 172Z"/>
     <g style="display:var(--goldrush,none)">
       <path fill="#fff6c5" d="M232 113Q232 89 260 93L240 106L238 130ZM228 140L254 125L255 135L230 153ZM235 170L259 152L260 160L237 177Z"/>
       <path fill="none" stroke="#703c1e" stroke-width="3" d="M253 101Q242 163 277 218M254 223Q263 244 277 247"/>
@@ -782,7 +1039,7 @@ td:nth-last-child(-n+2){font-weight:800}
       <div class="battle">
         <div class="sky" aria-hidden="true"></div>
         <div class="fighter you">
-          <div class="name">YOU</div>
+          <div class="name"><i id="pennant" aria-hidden="true" hidden></i><span id="playerName">YOU</span></div>
           <div class="arm" id="you"><svg viewBox="0 0 600 320" aria-hidden="true">
   <use href="#sleeve"/><use href="#cuff"/><use class="throw" href="#rock"/>
 </svg></div>
@@ -857,9 +1114,99 @@ td:nth-last-child(-n+2){font-weight:800}
       <svg viewBox="0 0 24 27" aria-hidden="true"><path fill="#f15132" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M11 1C16 5 21 9 22 16A10 10 0 1 1 2 16Q2 11 6 8Q6 13 9 13C12 10 13 6 11 1Z"/><path fill="#ffd057" stroke="currentColor" stroke-width="1.5" d="M14 13C14 17 9 16 8 21Q8 25 12 25Q19 24 14 13Z"/></svg>
       Streak <b id="streak">0</b>
     </div>
-    <button id="history"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.5 10A9 9 0 1 1 5 18M12 7v5l3 2"/></svg>History</button>
+    <button id="three" aria-haspopup="dialog"><i class="medal"></i>THREE<span id="studioHint">Vote +1</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11L11 1M2 1h9v9" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+    <button id="history" aria-label="History"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.5 10A9 9 0 1 1 5 18M12 7v5l3 2"/></svg>History</button>
   </footer>
 </div>
+<dialog id="studio" aria-labelledby="studioTitle">
+  <div class="studioFrame">
+    <div class="studioHead">
+      <h2 id="studioTitle"><i class="medal"></i><span id="threeBalance">0</span> THREE</h2>
+      <span class="demoTag">Simulation</span>
+      <button class="close" aria-label="Close THREE studio" autofocus></button>
+    </div>
+    <nav class="studioNav" aria-label="THREE studio">
+      <button data-studio="ballot">Vote</button>
+      <button data-studio="gear">Gear</button>
+      <button data-studio="supply">Supply</button>
+      <button data-studio="book">Activity</button>
+    </nav>
+    <div class="studioBody">
+      <p id="threeWarning" class="caption" hidden>Storage blocked. Changes will be lost when this page reloads.</p>
+      <div id="studioReceipt" role="status" hidden></div>
+      <section id="ballot" aria-label="Monthly sleeve design vote">
+        <div class="edition"><span id="seasonLabel"></span><span id="seasonCap"></span></div>
+        <h3>Pick next season’s sleeve</h3>
+        <div id="designs" class="choices" role="group" aria-label="Choose a sleeve"></div>
+        <p class="subhead">What stands out?</p>
+        <div id="feedback" class="choices" role="group" aria-label="Choose a reason">
+          <button data-reason="color">Color</button>
+          <button data-reason="pattern">Pattern</button>
+          <button data-reason="clarity">Readability</button>
+        </div>
+        <button class="gold" id="voteThree" disabled>Choose a sleeve and a reason</button>
+        <p id="voteExplained" class="caption"></p>
+        <details class="finePrint">
+          <summary>How is my share calculated?</summary>
+          <p id="shareMath"></p>
+          <p>We cap the monthly pool at the lowest of 60,000 THREE, 6 per voter, the opening reserve and 70% of average shop spending over the last 3 completed months. Only available months count. The spending limit has a 10,000 floor for the first 3 months.</p>
+          <p>One vote per browser per UTC month. In this demo, local confirmation stands in for identity checks and a 7-day review. No votes are sent to a server.</p>
+        </details>
+      </section>
+      <section id="gear" aria-label="THREE gear" hidden>
+        <div id="gearList">
+          <button data-gear="patch"><span class="gearArt"><em>ACE</em></span><span><b>Name patch</b><small>Your own fighter tag</small></span><strong></strong></button>
+          <button data-gear="arena"><span class="gearArt"></span><span><b>Sunset Beach</b><small>Season arena · 30 days</small></span><strong></strong></button>
+          <button data-gear="sleeve"><span class="gearArt" data-kit="bloom"><svg viewBox="0 0 600 320" aria-hidden="true">
+  <use href="#sleeve"/><use href="#cuff"/><use class="throw" href="#rock"/>
+</svg></span><span><b>Artist sleeve</b><small>Keep each design you unlock</small></span><strong></strong></button>
+          <button data-gear="flag"><span class="gearArt"><i class="flagArt" data-color="wave"></i></span><span><b>Club pennant</b><small>All 3 colors · 30 days</small></span><strong></strong></button>
+        </div>
+        <div id="tryTokens"><h4>Try the full collection</h4><p>Move 50 simulated THREE from the starting circulation into this browser once. No new tokens are created.</p><button id="loadThree">Load 50 demo THREE</button></div>
+        <p class="caption">Cosmetics only. Each purchase burns 50%, reserves 30% for rewards and pays 20% to creators.</p>
+      </section>
+      <section id="supply" aria-label="Simulated supply" hidden>
+        <div class="edition"><span>Store settlement</span><span id="supplyMonth"></span></div>
+        <h3 id="spentTitle">Your purchases</h3>
+        <div class="splitBand"><b>50%</b><b>30%</b><b>20%</b></div>
+        <div id="personalSplit"></div>
+        <h4>Supply now</h4>
+        <div id="supplyNow"></div>
+        <details class="finePrint">
+          <summary>Monthly forecast &amp; team limit</summary>
+          <div id="supplyNext"></div>
+          <p>We model 10,000 votes including your slot and 20,000 THREE in other monthly orders. Your purchases settle immediately. Other orders and ballots settle at month-end. Unclaimed shares stay in the reserve.</p>
+          <p>No team payout for 12 months. In months 13–72, the team can receive up to 25,000 from the positive difference between 80% of spending and rewards. Unpaid amounts stay locked.</p>
+        </details>
+        <details class="finePrint">
+          <summary>Original allocation · 10 million THREE</summary>
+          <div id="allocation"></div>
+          <p>200,000 entered circulation at launch. No new supply is created. Burned units are permanently removed from this simulation.</p>
+        </details>
+      </section>
+      <section id="book" aria-label="THREE activity" hidden>
+        <h3>Token activity</h3>
+        <div id="threeLedger"></div>
+      </section>
+      <p class="studioLegal">Local simulation · No real tokens, payments or cash value.</p>
+    </div>
+  </div>
+</dialog>
+<dialog id="gearItem" aria-labelledby="gearTitle">
+  <div class="box">
+    <div class="title"><h2 id="gearTitle"></h2><button autofocus class="close" aria-label="Close item"></button></div>
+    <div id="gearSample" aria-hidden="true"><svg viewBox="0 0 600 320" aria-hidden="true">
+  <use href="#sleeve"/><use href="#cuff"/><use class="throw" href="#rock"/>
+</svg><em></em><i class="flagArt"></i></div>
+    <div id="pickGear" class="choices" role="group" aria-label="Select a style"></div>
+    <div id="patchForm"><label for="patchText">Name on your patch</label><input id="patchText" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ACE" aria-describedby="gearDescription"></div>
+    <p id="gearDescription"></p>
+    <p id="gearCosts"></p>
+    <div class="buttons"><button id="gearBack">Back</button><button id="gearAction" class="gold"></button></div>
+    <p id="gearNote" role="status"></p>
+  </div>
+</dialog>
+
 <dialog id="club" aria-labelledby="clubTitle">
   <div class="box">
     <div class="clubHead">
@@ -870,6 +1217,7 @@ td:nth-last-child(-n+2){font-weight:800}
       <button data-panel="daily" aria-controls="daily">Rewards</button>
       <button data-panel="store" aria-controls="store">Shop</button>
       <button data-panel="activity" aria-controls="activity">Activity</button>
+      <button id="studioLink" aria-haspopup="dialog">THREE</button>
     </nav>
     <div class="clubBody">
       <p id="notice" role="status" hidden></p>
@@ -933,6 +1281,7 @@ td:nth-last-child(-n+2){font-weight:800}
       <div class="rewards"><span>Win <b>+<span class="amount"></span></b></span><span>Draw <b>0</b></span><span>Loss <b>−<span class="amount"></span></b></span></div>
       <p>A draw or loss ends your streak. Out of chips? Restart for free.</p>
       <p class="earnRule"><i class="coin"></i> <b>Star Coins</b> unlock sleeves and arenas. Play all 3 hands, then open Rewards to claim enough for Mint Rally.</p>
+      <p class="earnRule"><i class="medal"></i> <b>THREE</b> is a local simulation. Vote on a sleeve each month to earn demo tokens. Your bets and wins never affect this balance.</p>
       <p class="note">Bigger bets never earn extra Star Coins. Restarting keeps your coins, daily progress and gear. Neither chips nor coins can be cashed out.</p>
     </div>
   </div>
@@ -1194,6 +1543,251 @@ export function loadWallet(jsonString, today) {
     owned: ['home'], equipped: 'home', night: 0, trial: 0, ledger: []}
 }
 
+// Local THREE simulation. Neither matches nor Star Coins are inputs to this ledger.
+export const threePrices = Object.freeze({patch: 2, arena: 6, sleeve: 12, flag: 30})
+const threeDesigns = ['wave', 'bolt', 'bloom']
+const threeReasons = ['color', 'pattern', 'clarity']
+const threeLabels = {
+  demo: 'Demo transfer', vote: 'Design vote', patch: 'Name patch',
+  arena: 'Season arena', sleeve: 'Artist sleeve', flag: 'Club flag'
+}
+const threeDuration = 30 * 86400000
+const threeUnit = 10000 // Integer accounting at a precision of 0.0001 THREE.
+const threeSlots = 10000
+const threeGrant = 50
+const threeInitial = 10000000
+const threeTeam = 1500000
+const threeFixed = 2400000 + 1500000 + 800000 // Partners, treasury and unreleased liquidity.
+
+function threeTime(at) {
+  return Number.isSafeInteger(at) && at >= 0 && at < Date.UTC(10000, 0)
+}
+
+function threeCalendar(at) {
+  const date = new Date(at)
+  return date.getUTCFullYear() * 12 + date.getUTCMonth()
+}
+
+function threeMonth(start, at) {
+  return 1 + threeCalendar(at) - threeCalendar(start)
+}
+
+function threeFresh(start) {
+  return {
+    start, updated: start, balance: 0, demo: false, patch: '', sleeves: [], sleeve: '',
+    arena: false, arenaUntil: 0, flag: '', flagUntil: 0, ledger: []
+  }
+}
+
+function threeLook(state, at) {
+  return {arena: state.arenaUntil > at && state.arena, flag: state.flagUntil > at ? state.flag : ''}
+}
+
+// Only this temporary accumulator is mutated. Replaying each month in order keeps
+// this month's recycling out of the reward cap until the next UTC month.
+function threeGenesis() {
+  return {
+    month: 1, history: [], reserve: 3600000 * threeUnit, float: 200000 * threeUnit,
+    burned: 0, recycled: 0, creators: 0, teamPaid: 0, rewarded: 0,
+    earned: 0, spent: 0, monthSpend: 0, vote: null
+  }
+}
+
+function threeQuote(book) {
+  const {history, reserve, month} = book
+  const previous = history.reduce((sum, value) => sum + value, 0)
+  const activity = history.length ? Math.floor(previous * 7 / (history.length * 10)) : 0
+  const limit = Math.max(month <= 3 ? 10000 * threeUnit : 0, activity)
+  const cap = Math.min(60000 * threeUnit, threeSlots * 6 * threeUnit, reserve, limit)
+  return Math.floor(cap / threeSlots)
+}
+
+function threePost(book, paid, spend, team) {
+  const burn = spend / 2, recycle = spend * 3 / 10
+  book.reserve += recycle - paid
+  book.burned += burn
+  book.recycled += recycle
+  book.creators += spend / 5
+  book.teamPaid += team
+  book.rewarded += paid
+  book.float += paid + team - burn - recycle
+}
+
+function threeClose(book, participates) {
+  const share = threeQuote(book)
+  // The local slot is one of the 10,000. A skipped share stays in the reserve.
+  const reward = share * (threeSlots - Number(!participates))
+  book.earned += participates ? share : 0
+  book.spent += book.monthSpend
+  // The optional demo transfer is earmarked inside the initial float. Other
+  // shoppers cannot spend it or the player's remaining earned balance.
+  const held = threeGrant * threeUnit + book.earned - book.spent
+  const available = book.float + reward - held - book.monthSpend * 8 / 10
+  const simulated = Math.min(20000, Math.max(0, Math.floor(available / threeUnit)))
+  const spend = simulated * threeUnit + book.monthSpend
+  const scheduled = book.month > 12 && book.month <= 72 ? 25000 * threeUnit : 0
+  const team = Math.min(scheduled, Math.max(0, spend * 8 / 10 - reward))
+  threePost(book, reward, spend, team)
+  book.history = [...book.history.slice(-2), spend]
+  book.month++
+  book.monthSpend = 0
+  book.vote = null
+  return {spend: spend / threeUnit, reward: reward / threeUnit, team: team / threeUnit}
+}
+
+function threeAdvance(book, month) {
+  while (book.month < month) threeClose(book, !!book.vote)
+}
+
+function threeRecord(book, row) {
+  if (row.id === 'vote') book.vote = row
+  if (row.delta < 0) book.monthSpend -= row.delta * threeUnit
+}
+
+function threeSnapshot(book) {
+  const teamPaid = book.teamPaid / threeUnit
+  const teamLocked = threeTeam - teamPaid
+  return {
+    supply: threeInitial - book.burned / threeUnit,
+    float: book.float / threeUnit, reserve: book.reserve / threeUnit,
+    burned: book.burned / threeUnit, recycled: book.recycled / threeUnit,
+    creators: book.creators / threeUnit, rewarded: book.rewarded / threeUnit,
+    teamPaid, teamLocked, locked: threeFixed + teamLocked
+  }
+}
+
+export function threeStats(state, now) {
+  const at = threeTime(now) ? Math.max(now, state.updated) : state.updated
+  const month = threeMonth(state.start, at)
+  const date = new Date(at)
+  const nextMonth = Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 1)
+  const book = threeGenesis()
+  for (let i = state.ledger.length - 1; i >= 0; i--) {
+    const row = state.ledger[i]
+    threeAdvance(book, row.month)
+    threeRecord(book, row)
+  }
+  threeAdvance(book, month)
+  const quote = threeQuote(book)
+  const voted = book.vote
+  const vote = voted ? {design: voted.option, reason: voted.reason, at: voted.at, amount: voted.delta} : null
+  // The projection closes the season with every slot filled. Today's settled
+  // figures only include this player's actions in the still-open month.
+  const future = {...book}
+  const flows = threeClose(future, true)
+  threePost(book, vote ? quote : 0, book.monthSpend, 0)
+  return {
+    ...state, ...threeLook(state, at), month, nextMonth, vote,
+    share: quote / threeUnit, pool: quote * threeSlots / threeUnit,
+    spent: (book.spent + book.monthSpend) / threeUnit, monthSpend: book.monthSpend / threeUnit,
+    ...threeSnapshot(book), projection: {...threeSnapshot(future), ...flows}
+  }
+}
+
+// Replay uses the same purchase and voting rules as a live interaction. The
+// optional accumulator avoids replaying prior months for every restored vote.
+function threeTransaction(state, id, option, reason, at, book) {
+  if (!threeTime(at) || at < state.updated || typeof id !== 'string' || typeof option !== 'string') return state
+  const month = threeMonth(state.start, at)
+  const next = {...state, ...threeLook(state, at), updated: at}
+  let delta
+  if (id === 'vote') {
+    if (!threeDesigns.includes(option) || !threeReasons.includes(reason)) return state
+    const prior = book || threeStats(state, at)
+    if (prior.vote) return state
+    delta = book ? threeQuote(book) / threeUnit : prior.share
+  } else if (id === 'demo') {
+    if (state.demo || option !== '') return state
+    next.demo = true
+    delta = threeGrant
+  } else {
+    if (!Object.hasOwn(threePrices, id) || state.balance < threePrices[id]) return state
+    delta = -threePrices[id]
+    if (id === 'patch') {
+      if (!/^[A-Z0-9][A-Z0-9 ]{0,6}[A-Z0-9]$/.test(option) || option === state.patch) return state
+      next.patch = option
+    } else if (id === 'arena') {
+      if (option !== '' || state.arenaUntil > at) return state
+      next.arena = true
+      next.arenaUntil = at + threeDuration
+    } else if (id === 'sleeve') {
+      if (!threeDesigns.includes(option) || state.sleeves.includes(option)) return state
+      next.sleeves = [...state.sleeves, option]
+      next.sleeve = option
+    } else {
+      if (!threeDesigns.includes(option) || state.flagUntil > at) return state
+      next.flag = option
+      next.flagUntil = at + threeDuration
+    }
+  }
+  const balance = Math.round((state.balance + delta) * threeUnit) / threeUnit
+  const entry = {at, month, id, option, reason, label: threeLabels[id], delta, balance}
+  // During import, build the private chronological list once and reverse it at
+  // the end. Public updates always return a new, newest-first list.
+  if (book) {
+    book.entries.push(entry)
+    threeRecord(book, entry)
+    return {...next, balance}
+  }
+  return {...next, balance, ledger: [entry, ...state.ledger]}
+}
+
+export function threeVote(state, design, reason, now) {
+  return threeTransaction(state, 'vote', design, reason, now)
+}
+
+export function threeDemo(state, now) {
+  return threeTransaction(state, 'demo', '', '', now)
+}
+
+export function threeBuy(state, id, option = '', now) {
+  if (typeof id !== 'string' || !Object.hasOwn(threePrices, id)) return state
+  return threeTransaction(state, id, option, '', now)
+}
+
+export function threeWear(state, id, option, now) {
+  if (!threeTime(now) || now < state.updated || typeof option !== 'string') return state
+  if (id === 'sleeve') {
+    if (option && !state.sleeves.includes(option)) return state
+  } else if (id === 'flag') {
+    if (state.flagUntil <= now || (option && !threeDesigns.includes(option))) return state
+  } else if (id === 'arena') {
+    if (state.arenaUntil <= now || (option && option !== 'arena')) return state
+  } else return state
+  const value = id === 'arena' ? !!option : option
+  if (value === state[id]) return state
+  return {...state, ...threeLook(state, now), updated: now, [id]: value}
+}
+
+export function loadThree(rawJSON, now) {
+  const empty = threeFresh(threeTime(now) ? now : 0)
+  let data
+  try { data = JSON.parse(rawJSON) } catch { return empty }
+  const {start, updated, ledger, sleeves, sleeve, arena, flag} = data ?? {}
+  if (!threeTime(start) || !threeTime(updated) || start > updated ||
+      !Array.isArray(ledger) || ledger.length > 25 + threeMonth(start, updated) * 4) return empty
+  let state = threeFresh(start)
+  const book = {...threeGenesis(), entries: []}
+  for (let i = ledger.length - 1; i >= 0; i--) {
+    const row = ledger[i]
+    if (!row || !threeTime(row.at) || row.at < state.updated || row.at > updated ||
+        row.month !== threeMonth(start, row.at) || (row.id !== 'vote' && row.reason !== '')) return empty
+    threeAdvance(book, row.month)
+    const next = threeTransaction(state, row.id, row.option, row.reason, row.at, book)
+    if (next === state || next.balance !== row.balance || book.entries.at(-1).delta !== row.delta) return empty
+    state = next
+  }
+  // Free equipment changes do not produce financial entries.
+  if (['demo', 'balance', 'patch', 'arenaUntil', 'flagUntil'].some(key => data[key] !== state[key]) ||
+      !Array.isArray(sleeves) || sleeves.length !== state.sleeves.length ||
+      sleeves.some((value, i) => value !== state.sleeves[i]) ||
+      (sleeve !== '' && !sleeves.includes(sleeve)) ||
+      typeof arena !== 'boolean' || (arena && state.arenaUntil <= updated) ||
+      (flag !== '' && (!threeDesigns.includes(flag) || state.flagUntil <= updated))) return empty
+  const restored = {...state, updated, sleeve, arena, flag, ledger: book.entries.reverse()}
+  return {...restored, ...threeLook(restored, Math.max(empty.start, updated))}
+}
+
 {
 const $ = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
@@ -1310,13 +1904,13 @@ const pending = m => !book.claimed.includes(m.id) && progress(book,m.id) === m.g
 const readyCoins = () => missions.filter(pending).reduce((sum,m) => sum+m.reward,0)
 const offerShop = () => book.coins >= ticketPrice || book.claimed.length === missions.length
 const badge = n => '<i class="coin"></i>' + format(n)
-const activeStyle = w => w.trial ? 'gold' : w.night ? 'night' : ''
+const activeStyle = w => w.trial ? 'gold' : w.night ? 'night' : liveGear().arena ? 'sunset' : ''
 function showLook(w) {
   clearTimeout(expiry)
   const theme = activeStyle(w)
   $('.sheet').dataset.scene = theme
-  $('.you').dataset.kit = w.trial ? 'club' : w.equipped
-  $('#duration').hidden = !theme
+  $('.you').dataset.kit = w.trial ? 'club' : liveGear().sleeve || w.equipped
+  $('#duration').hidden = !(w.trial || w.night)
   $('#duration').textContent = (w.trial ? 'Gold Rush' : 'Night Shift') + ' · ' + (w.trial || w.night)
   $('#duration').title = 'Rounds left. Open shop'
   $('#duration').setAttribute('aria-label', (w.trial ? 'Gold Rush preview' : 'Night Shift') +
@@ -1367,7 +1961,7 @@ function paintStore() {
   $('#collection').textContent = book.owned.length + ' / ' + kits.length + ' owned'
   for (const kit of kits) {
     const el = $('[data-product="'+kit.id+'"]')
-    const worn = kit.id === book.equipped && !book.trial
+    const worn = kit.id === book.equipped && !book.trial && !liveGear().sleeve
     el.classList.toggle('worn',worn)
     el.querySelector('strong').innerHTML = worn ? 'Wearing' :
       book.owned.includes(kit.id) ? 'Wear' : badge(kit.price)
@@ -1489,6 +2083,11 @@ $('#apply').onclick = () => {
     return club.close()
   }
   const ending = blocked || preview && book.trial
+  if (!ending && !preview && !night && owned && id === book.equipped && liveGear().sleeve) {
+    item.close()
+    club.close()
+    return removeArtist()
+  }
   const shown = book
   updateWallet(current => {
     // A purchase is only valid for the balance and inventory shown at confirmation.
@@ -1501,6 +2100,7 @@ $('#apply').onclick = () => {
     paintWallet()
     paintClub()
     if (book === before) return message('Balance or gear changed. Review the item and try again.')
+    if (!ending && !preview && !night && liveGear().sleeve) removeArtist()
     club.close()
     effect(preview || owned || ending ? 'tick' : 'win')
     $('#announcement').textContent = (ending ? 'Preview ended' : name + ' equipped') +
@@ -1530,6 +2130,315 @@ function midnight() {
   setTimeout(() => { syncWallet(); midnight() }, Math.max(100,next-Date.now()))
 }
 midnight()
+
+// THREE is a browser-local model. Nothing in this account enters match settlement.
+const studio = $('#studio'), gearItem = $('#gearItem')
+const studioKey = 'on-three:studio:1'
+const artists = {wave:'High Tide', bolt:'Live Wire', bloom:'Wild Rose'}
+const products3 = {patch:'Name patch',arena:'Sunset Beach',sleeve:'Artist sleeve',flag:'Club pennant'}
+const fmt3 = n => n.toLocaleString('en-US',{maximumFractionDigits:4})
+const date3 = ms => new Date(ms).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'})
+const medal3 = n => '<i class="medal"></i>'+fmt3(n)
+let persistent3 = true, modifying3 = false, expire3
+let panel3 = 'ballot', voteStyle = '', voteReason = '', gearId = '', gearStyle = ''
+let account3 = loadThree(null,Date.now())
+function save3() {
+  if (!persistent3) return
+  try { localStorage.setItem(studioKey,JSON.stringify(account3)) }
+  catch { persistent3 = false }
+}
+function read3(at) {
+  if (!persistent3) return account3
+  try {
+    const raw = localStorage.getItem(studioKey)
+    account3 = loadThree(raw,at)
+    if (!raw) save3()
+  } catch { persistent3 = false }
+  return account3
+}
+read3(Date.now())
+let studioState = threeStats(account3,Date.now())
+const liveGear = () => studioState
+function receipt3(text) {
+  $('#studioReceipt').hidden = !text
+  $('#studioReceipt').textContent = text
+  if (text) $('.studioBody').scrollTop = 0
+}
+
+function applyStyle3() {
+  const s = studioState
+  $('#studioHint').textContent = s.vote ? fmt3(s.balance) : 'Vote +' + fmt3(s.share)
+  $('#three').setAttribute('aria-label','THREE studio. '+fmt3(s.balance)+' demo tokens. '+(s.vote?'Open gear':'Vote to earn '+fmt3(s.share)))
+  const tag = $('#playerName')
+  tag.classList.toggle('stitched',!!s.patch)
+  tag.textContent = s.patch || 'YOU'
+  tag.dataset.size = s.patch.length > 5 ? 'wide' : 'regular'
+  $('#pennant').hidden = !s.flag
+  $('#pennant').dataset.color = s.flag
+  if (!busy) showLook(book)
+  clearTimeout(expire3)
+  const now = Date.now()
+  const next = Math.min(...[s.arenaUntil,s.flagUntil,s.nextMonth].filter(at=>at>now))
+  expire3 = setTimeout(()=>refresh3(true), Math.min(2e9,Math.max(next-now+50,100)))
+}
+
+function refresh3(invalidate=false) {
+  if (modifying3) return
+  const at = Date.now()
+  const prior = studioState
+  studioState = threeStats(read3(at),at)
+  if (prior.month !== studioState.month) voteStyle = voteReason = ''
+  applyStyle3()
+  if (club.open && tab==='store') paintStore()
+  if (studio.open) {
+    if (gearItem.open && (invalidate || prior.month!==studioState.month ||
+        JSON.stringify(prior)!==JSON.stringify(studioState))) {
+      gearItem.close()
+      receipt3('Your studio changed. Please check the item again.')
+    }
+    drawStudio()
+  }
+}
+function change3(transform,success) {
+  if (modifying3) return
+  modifying3 = true
+  const seen = JSON.stringify(account3)
+  const month = studioState.month
+  let entered = false
+  function commit() {
+    entered = true
+    const at = Date.now(), before = read3(at)
+    const valid = seen === JSON.stringify(before) && month === threeStats(before,at).month
+    const after = valid ? transform(before,at) : before
+    if (after !== before) {
+      account3 = after
+      save3()
+    }
+    modifying3 = false
+    studioState = threeStats(account3,at)
+    applyStyle3()
+    if (gearItem.open) gearItem.close()
+    drawStudio()
+    if (before === after) {
+      receipt3('No change made. Review your balance and selection.')
+      return
+    }
+    success()
+  }
+  if (!persistent3 || !navigator.locks) return commit()
+  navigator.locks.request(studioKey,commit).catch(error=>{
+    if (!entered) commit()
+    else throw error
+  })
+}
+
+function removeArtist() {
+  change3((state,at)=>threeWear(state,'sleeve','',at),()=>effect('tick'))
+}
+
+function nav3(next,reset=true) {
+  panel3 = next
+  if (reset) receipt3('')
+  drawStudio()
+  $('.studioBody').scrollTop = 0
+}
+function enterStudio(fromShop=false) {
+  if (writing || modifying3) return
+  finishTurn()
+  if (club.open) club.close()
+  refresh3()
+  nav3(fromShop || studioState.vote ? 'gear' : 'ballot')
+  studio.showModal()
+}
+$('#three').onclick = ()=>enterStudio()
+$('#studioLink').onclick = ()=>enterStudio(true)
+for (const b of all('[data-studio]')) b.onclick = ()=>nav3(b.dataset.studio)
+
+for (const [id,name] of Object.entries(artists)) {
+  const pick = document.createElement('button')
+  pick.dataset.design = pick.dataset.kit = id
+  const swatch = document.createElement('span')
+  const plate = $('#gearSample svg').cloneNode(true)
+  plate.setAttribute('viewBox','-5 65 436 260')
+  swatch.append(plate)
+  pick.append(swatch,document.createTextNode(name))
+  pick.onclick = ()=>{voteStyle=id; drawVote()}
+  $('#designs').append(pick)
+  const choice = document.createElement('button')
+  choice.dataset.choice = id
+  choice.textContent = name
+  choice.onclick = ()=>{gearStyle=id;drawGearItem()}
+  $('#pickGear').append(choice)
+}
+for(const b of all('[data-reason]')) b.onclick = ()=>{voteReason=b.dataset.reason;drawVote()}
+function drawVote() {
+  const s = studioState
+  const design = s.vote?.design || voteStyle, reason = s.vote?.reason || voteReason
+  for (const b of all('[data-design],[data-reason]')) {
+    b.setAttribute('aria-pressed',String(b.dataset.design === design || b.dataset.reason === reason))
+    b.disabled = !!s.vote
+  }
+  $('#seasonLabel').textContent = 'Season '+String(s.month).padStart(2,'0')
+  $('#seasonCap').textContent = s.vote ? 'Vote recorded' : 'Free monthly vote'
+  $('#voteThree').disabled = !s.vote && !(design && reason)
+  $('#voteThree').textContent = s.vote ? 'Browse gear' : !design ? 'Pick a sleeve' :
+    !reason ? 'Choose a reason' : 'Vote & earn '+fmt3(s.share)+' THREE'
+  $('#voteExplained').textContent = s.vote ?
+    'You earned '+fmt3(s.vote.amount)+' THREE. Voting reopens '+date3(s.nextMonth)+' UTC.' :
+    'Earn '+fmt3(s.share)+' demo THREE. One vote per browser each UTC month. Bets and wins never affect your share.'
+  $('#shareMath').textContent = fmt3(s.pool)+' THREE in this month’s pool ÷ 10,000 simulated voters = '+fmt3(s.share)+' per person.'
+}
+$('#voteThree').onclick = ()=>{
+  if (studioState.vote) return nav3('gear')
+  change3((s,at)=>threeVote(s,voteStyle,voteReason,at),()=>{
+    receipt3('Vote recorded for '+artists[studioState.vote.design]+'. +'+fmt3(studioState.vote.amount)+' demo THREE.')
+    effect('win')
+  })
+}
+function drawGear() {
+  const s = studioState, now = Date.now()
+  for(const b of all('[data-gear]')) {
+    const id = b.dataset.gear
+    const owned = id==='arena' && s.arenaUntil>now || id==='flag' && s.flagUntil>now
+    b.querySelector('strong').innerHTML = owned ? 'Manage' :
+      id==='sleeve' && s.sleeves.length ? s.sleeves.length+' / 3' : medal3(threePrices[id])
+  }
+  $('[data-gear=patch] em').textContent = s.patch || 'ACE'
+  $('[data-gear=sleeve] .gearArt').dataset.kit = s.sleeve || s.vote?.design || 'bloom'
+  $('[data-gear=flag] .flagArt').dataset.color = s.flag || 'wave'
+  $('#tryTokens').hidden = s.demo
+}
+$('#loadThree').onclick = ()=>change3(threeDemo,()=>{
+  receipt3('50 demo THREE loaded from the starting supply. This transfer is available once.')
+  effect('tick')
+})
+function studioRows(id,entries) {
+  const nodes = entries.map(([label,value])=>{
+    const line = document.createElement('div')
+    const name=document.createElement('span'),amount=document.createElement('b')
+    name.textContent=label
+    amount.textContent=fmt3(value)
+    line.append(name,amount)
+    return line
+  })
+  $('#'+id).replaceChildren(...nodes)
+}
+function drawSupply() {
+  const s = studioState, forecast = s.projection
+  $('#supplyMonth').textContent = 'Season '+String(s.month).padStart(2,'0')
+  $('#spentTitle').textContent = fmt3(s.spent)+' THREE spent by you'
+  studioRows('personalSplit',[['Permanently burned',s.spent/2],['Recycled to rewards',s.spent*.3],['Paid to creators',s.spent*.2]])
+  studioRows('supplyNow',[['Supply after burns',s.supply],['Circulating',s.float],['Reward reserve',s.reserve],['Other locked funds',s.locked],['Total burned',s.burned]])
+  studioRows('supplyNext',[['Projected shop spend',forecast.spend],['Ballot rewards',forecast.reward],['Team payment',forecast.team],['Circulating at close',forecast.float],['Supply at close',forecast.supply]])
+  studioRows('allocation',[['Community · 36%',3600000],['Partnerships · 24%',2400000],['Operations · 15%',1500000],['Team · 15%',1500000],['Liquidity · 10%',1000000]])
+}
+function split3(n) {
+  return fmt3(n/2)+' burned · '+fmt3(n*.3)+' to rewards · '+fmt3(n*.2)+' to creators'
+}
+function drawBook3() {
+  const list = $('#threeLedger')
+  list.replaceChildren()
+  for(const row of studioState.ledger) {
+    const entry=document.createElement('div'), title=document.createElement('b'), change=document.createElement('strong'), meta=document.createElement('small')
+    title.textContent=(products3[row.id]||row.label)+(row.option?' · '+(artists[row.option] || row.option):'')
+    change.textContent=(row.delta<0?'−':'+')+fmt3(Math.abs(row.delta))
+    change.className=row.delta<0?'minus':'plus'
+    meta.textContent=date3(row.at)+' · Balance '+fmt3(row.balance)
+    entry.append(title,change,meta)
+    if(row.delta<0){
+      const extra=document.createElement('small')
+      extra.textContent=split3(-row.delta)
+      entry.append(extra)
+    }
+    list.append(entry)
+  }
+  if(!list.children.length) list.textContent='No entries yet. Vote on a sleeve to earn your first THREE.'
+}
+function drawStudio() {
+  $('#threeBalance').textContent = fmt3(studioState.balance)
+  $('#threeWarning').hidden = persistent3
+  for(const b of all('[data-studio]')) {
+    b.setAttribute('aria-pressed',String(panel3===b.dataset.studio))
+    $('#'+b.dataset.studio).hidden = panel3!==b.dataset.studio
+  }
+  ;({ballot:drawVote,gear:drawGear,supply:drawSupply,book:drawBook3})[panel3]()
+}
+
+const patchInput = $('#patchText')
+let displayedQuote
+patchInput.oninput=()=>{patchInput.value=patchInput.value.toUpperCase();drawGearItem()}
+function pick3() {
+  const s = studioState, now = Date.now()
+  const option = gearId==='patch' ? patchInput.value.trim() : gearId==='arena' ? '' : gearStyle
+  const owned = gearId==='sleeve' && s.sleeves.includes(option) ||
+    gearId==='flag' && s.flagUntil>now || gearId==='arena' && s.arenaUntil>now
+  const on = owned && (gearId==='arena' ? s.arena : s[gearId]===option)
+  const price=owned?0:threePrices[gearId]
+  return {option,owned,on,price,short:price>s.balance}
+}
+function drawGearItem() {
+  const s=studioState
+  displayedQuote = pick3()
+  const {option,owned,on,price,short}=displayedQuote
+  const patch=gearId==='patch', arena=gearId==='arena', flag=gearId==='flag'
+  const art=$('#gearSample')
+  art.dataset.item=gearId
+  art.dataset.kit=gearId==='sleeve'?option:s.sleeve||book.equipped
+  art.querySelector('em').textContent=option||'ACE'
+  art.querySelector('.flagArt').dataset.color=option
+  $('#gearTitle').textContent=products3[gearId]
+  $('#pickGear').hidden=patch||arena
+  for(const b of all('[data-choice]'))b.setAttribute('aria-pressed',String(b.dataset.choice===gearStyle))
+  $('#patchForm').hidden=!patch
+  const time = owned && (arena || flag) ? ' Expires '+date3(arena?s.arenaUntil:s.flagUntil)+' UTC.' : ''
+  $('#gearDescription').textContent = (patch ? '2–8 letters, digits or spaces. Each new name costs 2 THREE. Avoid personal information.' :
+    arena ? 'A seaside arena for 30 days. Gold Rush and Night Shift take priority until they end.' :
+    flag ? 'Fly your club colors for 30 days. Switch between all three styles for free.' :
+    'Keep this design and switch between owned sleeves for free. A Gold Rush trial temporarily covers it.') + time
+  const valid=!patch||(/^[A-Z0-9][A-Z0-9 ]{0,6}[A-Z0-9]$/.test(option)&&option!==s.patch)
+  $('#gearCosts').textContent = owned ? 'Owned · No charge' : price+' THREE · '+(short ? 'You need '+fmt3(price-s.balance)+' more' : fmt3(s.balance-price)+' left')
+  $('#gearNote').textContent = owned ? (on?'Currently equipped.':'Available to equip.') : split3(price)
+  $('#gearAction').disabled = !short && !valid
+  $('#gearAction').textContent = short ? (s.demo?'View vote':'Get demo THREE') :
+    owned ? on ? 'Remove' : 'Equip' : 'Spend '+price+' THREE'
+}
+for(const b of all('[data-gear]')) b.onclick=()=>{
+  gearId=b.dataset.gear
+  gearStyle=(gearId==='flag'?studioState.flag:studioState.sleeve)||studioState.vote?.design||'wave'
+  patchInput.value=studioState.patch
+  drawGearItem()
+  gearItem.showModal()
+  gearItem.scrollTop=0
+}
+$('#gearBack').onclick=()=>gearItem.close()
+$('#gearAction').onclick=()=>{
+  if (JSON.stringify(pick3()) !== JSON.stringify(displayedQuote)) {
+    drawGearItem()
+    $('#gearNote').textContent='Your offer changed. Please check the new price before confirming.'
+    return
+  }
+  const {option,owned,on,price,short}=displayedQuote
+  if(short){
+    gearItem.close()
+    if(studioState.demo)return nav3('ballot')
+    $('#loadThree').focus()
+    return $('#tryTokens').scrollIntoView({block:'nearest'})
+  }
+  const id = gearId
+  const wear = on ? '' : id==='arena' ? 'arena' : option
+  change3((s,at)=>owned?threeWear(s,id,wear,at):threeBuy(s,id,option,at),()=>{
+    const action=products3[id]+(on?' removed.':' equipped.')
+    const msg=owned?action:action+' '+split3(price)+'.'
+    receipt3(msg)
+    $('#announcement').textContent=msg
+    effect(owned?'tick':'win')
+  })
+}
+window.addEventListener('storage',e=>{
+  if(persistent3 && (e.key===studioKey || e.key===null))refresh3(true)
+})
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh3()})
+applyStyle3()
 
 
 function paint() {
@@ -1716,6 +2625,11 @@ $('#restart').onclick = $('#again').onclick = restart
 
 renderSound()
 paint()
+function studioLink() {
+  if (location.hash === '#three' && !document.querySelector('dialog[open]')) enterStudio()
+}
+window.addEventListener('hashchange',studioLink)
+studioLink()
 
 }
 </script>
