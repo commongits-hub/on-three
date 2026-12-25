@@ -312,6 +312,243 @@ td:nth-last-child(-n+2){font-weight:800}
 }
 @media (pointer:coarse){kbd{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Pass paint and plate selections through the SVG <use> instances.
+   Without a kit, the original ink, cream cuff and ribbed jersey stand. */
+[data-kit]:is([data-kit=mint], [data-kit=tiger], [data-kit=nova], [data-kit=club]){
+  --classic-rib:none;
+  --reink:inline;
+}
+[data-kit=mint]{
+  --rally:inline;
+  --jersey:#079468;
+  --cuff-face:#a4f4c8;
+  --cuff-fold:#55b694;
+}
+[data-kit=tiger]{
+  --wildcat:inline;
+  --jersey:#fa7923;
+  --cuff-face:#ffd87e;
+  --cuff-fold:#ee9040;
+}
+[data-kit=nova]{
+  --supernova:inline;
+  --jersey:#5933a6;
+  --cuff-face:#dbc5ff;
+  --cuff-fold:#a288cf;
+}
+[data-kit=club]{
+  --goldrush:inline;
+  --jersey:#272321;
+  --cuff-face:#ffce45;
+  --cuff-fold:#cb7d21;
+}
+
+/* Match chips and collectible Star Coins use different silhouettes and colors. */
+.chip{display:inline-block;flex:none;aspect-ratio:1;width:1.35em;vertical-align:middle;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NCA1NCI+CiA8ZyBzdHJva2U9IiMxYzFiMTkiIHN0cm9rZS13aWR0aD0iMy4yIj4KICA8Y2lyY2xlIGN4PSIyNyIgY3k9IjI5IiByPSIyMyIgZmlsbD0iIzE3M2E3NiIvPgogIDxjaXJjbGUgY3g9IjI3IiBjeT0iMjUiIHI9IjIzIiBmaWxsPSIjMzQ3NWNlIi8+CiAgPGNpcmNsZSBjeD0iMjciIGN5PSIyNSIgcj0iMTguNyIgc3Ryb2tlPSIjZmZmN2RiIiBzdHJva2UtZGFzaGFycmF5PSI4LjMgMTEuMjgiIHN0cm9rZS13aWR0aD0iNS44IiBmaWxsPSJub25lIiB0cmFuc2Zvcm09InJvdGF0ZSgxMiAyNyAyNSkiLz4KICA8Y2lyY2xlIGN4PSIyNyIgY3k9IjI1IiByPSIxMy4zIiBzdHJva2Utd2lkdGg9IjIuNSIgZmlsbD0iI2ZmZmFlOSIvPgogIDxwYXRoIGQ9Ik0yNiAxNWw5IDktNyAxMS05LTl6IiBzdHJva2U9Im5vbmUiIGZpbGw9IiMyNzU1YjUiLz4KIDwvZz4KPC9zdmc+Cg==") center/contain no-repeat}
+.earn,.tools #shop,.wallet,#instant,#duration,.clubHead,.clubNav,.eyeline,.goal,.bonus,#stamps,.tag,.feature,.txn,.clubHead h2,#club strong,.txn>span{display:flex;align-items:center}
+.earn,.tools #shop{height:clamp(42px,5.4svh,56px);gap:.45em;font:800 clamp(16px,2.05svh,22px)/1 barlow;border:2px solid var(--ink);border-radius:9px;box-shadow:2px 3px var(--ink);color:var(--ink);padding:0 .8em;background:var(--white)}
+.earn{padding-left:.49em}
+.earn .coin{width:1.55em}
+.earn strong,.wallet strong{font:800 1.32em/1 var(--display);font-variant-numeric:tabular-nums}
+.earn span{padding-left:.73em;margin-left:.2em;border-left:1px solid #1c1b1973;line-height:1.24}
+.earn svg{width:.42em}
+.earn.ready,.earn:hover,.tools #shop:hover{background:var(--yellow)}
+.earn.ready .coin{animation:stamp .28s ease-out}
+.tools #shop{width:auto;aspect-ratio:auto;padding:0 .86em 0 .64em;margin-right:.45em}
+.tools #shop svg{width:1.42em}
+.earn:active,.tools #shop:active{box-shadow:none;transform:translate(1px,2px)}
+.wallet{gap:.33em;font:800 clamp(18px,2.3svh,26px)/1 var(--display);padding-right:clamp(12px,1.55vw,24px);border-right:1.5px solid #817963}
+.wallet .chip{width:1.34em}
+.amounts{gap:clamp(12px,1.5vw,24px)}
+.payout .chip{width:1em}
+#instant{justify-content:center;gap:.22em;font:800 clamp(16px,calc(var(--gap)*.18),34px)/1 var(--display);background:var(--yellow);border-radius:6px;padding:4px 8px;border:2px solid var(--ink);color:var(--ink);transform:rotate(4deg)}
+#instant .coin{width:.98em}
+.earnRule{margin-top:14px}
+.rules .chip{width:25px;vertical-align:-6px}
+#duration{color:var(--ink);font:800 1em/1 barlow;border:1.5px solid;border-radius:5px;background:var(--yellow);padding:.25em .45em;transform:rotate(-3deg);white-space:nowrap}
+@media(max-width:950px){
+  .tools{gap:8px}
+  .tools #shop,.earn{font-size:16px;height:40px}
+  .tools #shop{margin:0;padding-inline:9px}
+  .earn{gap:.32em;padding-right:.55em}
+  .earn span{padding-left:.53em}
+}
+@media(max-width:710px){
+  .earn,.tools #shop{font-size:14px;height:36px;border-radius:7px;box-shadow:1px 2px var(--ink)}
+  .tools #shop{gap:5px;padding-inline:7px}
+  .wallet{font-size:16px}
+  .amounts{gap:2.5vw}
+  .wallet{height:auto;padding-right:2.5vw}
+  .chips button{width:min(13vw,67px)}
+  .round:has(#duration:not([hidden]))::after,.round:has(#duration:not([hidden]))::before{display:none}
+}
+@media (max-width:765px) and (min-width:551px), (max-width:550px) and (orientation:landscape){
+  .tools #shop svg{display:none}
+  .earn{font-size:13px}
+  .tools{gap:5px}
+  .tools button{width:30px}
+  .tools #shop{font-size:14px;padding:0 7px;height:31px}
+  h1{width:min(31vw,41svh)}
+}
+@media(max-width:550px) and (orientation:portrait){
+  .earn,.tools #shop{font-size:clamp(13px,3.95vw,17px);height:clamp(34px,9.8vw,40px)}
+  .earn .coin{width:1.42em}
+  .tools #shop svg{width:1.32em}
+  .wallet{font-size:clamp(14px,4.1vw,18px);gap:.23em}
+  .amounts{gap:2.5vw}
+  .chips{gap:1.7vw}
+  .chips button{width:12.6vw;font-size:clamp(14px,4.2vw,18px)}
+  .bet-title{font-size:clamp(14px,4.4vw,18px)}
+  #instant{font-size:15px;padding:2px 5px}
+}
+@media(max-width:365px){
+  .tools{gap:5px}
+  .earn{gap:4px}
+  .earn span{padding-left:6px}
+  .tools #shop{padding:0 6px}
+  .earn svg{display:none}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .earn,.tools #shop{font-size:14px;height:31px}
+  .wallet{font-size:14px;padding-right:10px}
+  .amounts{gap:12px}
+  #instant{font-size:13px;padding:2px 5px}
+}
+
+/* Printed counter book. Navigation stays reachable above the scrolling pages. */
+#club{width:min(520px,94vw);max-height:91dvh;overflow:hidden}
+#club .box{display:flex;flex-direction:column;max-height:calc(91dvh - 6px);padding:0}
+.clubHead,.clubNav,.clubBody{padding-inline:clamp(16px,4vw,26px)}
+.clubHead,.eyeline,.bonus,.tag{justify-content:space-between}
+.clubHead{padding-block:14px 10px;background:var(--yellow)}
+.clubHead h2{font-size:clamp(25px,6vw,31px);gap:.22em}
+.clubHead .coin{width:1em}
+.clubNav{border-bottom:2px solid;gap:24px;background:var(--yellow);font-size:16px}
+.clubNav button{padding:8px 0 10px;font-weight:800;border-bottom:4px solid transparent}
+.clubNav button[aria-pressed=true]{border-color:var(--ink)}
+.clubNav button:focus-visible{outline-offset:0}
+.clubBody{padding-block:19px;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+#club h3{margin:0;font:italic 800 25px/1.1 var(--display);text-transform:uppercase}
+.eyeline{margin-bottom:12px}
+.eyeline span,.txn>span:first-child{font:500 12px/1.2 var(--type);color:#554e43}
+#goals{border-block:1.6px solid}
+.goal{padding:13px 0;gap:14px}
+.goal+.goal,.txn+.txn{border-top:1.3px dashed #a49a81}
+.goal strong,.feature strong{margin-left:auto}
+#club strong,.txn>span{gap:.3em;white-space:nowrap}
+#club strong .coin,.txn .coin{width:1.13em}
+.goal small,.feature small,#club .fine,.bonus p{display:block;font-size:14px;line-height:1.32;color:#635949}
+.stamp{display:grid;place-items:center;flex:none;width:38px;aspect-ratio:1;border-radius:50%;border:2px dashed #998b6c;font:500 16px/1 var(--type);color:#6f664e;rotate:-9deg}
+.met .stamp,.collected .stamp{background:var(--yellow);color:var(--ink);font:800 22px/1 system-ui;border:2px solid;box-shadow:inset 0 0 0 2px var(--white)}
+.collected .stamp{background:#255c49;color:white;border-color:#255c49}
+.met small{color:#1845a3}
+.collected small{color:#255c49}
+.collected strong{opacity:.55}
+#claim{width:100%;margin:18px 0 22px;min-height:48px}
+.bonus{gap:1em;background:#efe5c8;padding:16px;border-radius:8px}
+#club .bonus h3{font-size:21px;margin-bottom:3px}
+#stamps{gap:5px}
+#stamps .coin{width:23px}
+#stamps .empty{opacity:.4;filter:grayscale(1)}
+#club .fine{margin-top:16px}
+#notice,#storageWarning{padding:10px 12px;border-left:3px solid #246342;background:#e6efd8;font-size:15px;margin-bottom:15px}
+#storageWarning{margin:12px 0 0;background:#fce7cb;border-color:var(--red)}
+
+/* Sample swatches use the same etched fabric as the player's jersey. */
+#racks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+#racks button,.feature{overflow:hidden;border:2px solid var(--ink);border-radius:9px;background:var(--paper);text-align:left;box-shadow:1px 2px var(--ink)}
+#racks .worn{opacity:1;border-color:var(--blue);box-shadow:1px 2px var(--blue)}
+#racks button:enabled:hover,.feature:hover{box-shadow:2px 3px var(--ink);transform:translateY(-1px)}
+#racks button:active,.feature:active{transform:translateY(1px)}
+#racks .swatch{display:block;background:#d2e1fa;overflow:hidden;height:clamp(68px,11dvh,95px)}
+#racks [data-kit=mint] .swatch,#sample[data-kit=mint]{background:#a9e9c9}
+#racks [data-kit=tiger] .swatch,#sample[data-kit=tiger]{background:#ffc267}
+#racks [data-kit=nova] .swatch,#sample[data-kit=nova]{background:#c7b6fc}
+.swatch svg,.goldArt svg,#sample svg{color:var(--blue);height:100%;width:100%;overflow:visible}
+.swatch svg{transform:translateX(-5%) rotate(-4deg)}
+.tag{padding:8px 10px;border-top:1.7px solid;gap:4px}
+.tag b,.feature b{font:800 20px/1 var(--display)}
+.tag strong,.feature strong{font-size:15px}
+.worn strong{color:#1645a6}
+.feature{width:100%;gap:14px;padding-right:14px;min-height:69px;background:var(--white)}
+.feature+.feature{margin-top:12px}
+.feature small{margin-top:3px}
+.feature>span:first-child{width:24%;flex:none;align-self:stretch;overflow:hidden;position:relative;border-right:2px solid var(--ink)}
+.feature .goldArt svg{position:absolute;width:119%;left:-9%;rotate:-10deg}
+#item{width:min(405px,92vw)}
+#item .title{margin-bottom:13px}
+#itemCopy{margin:14px 0;font-size:16px}
+#cost{border-top:1px dashed #827456;padding:12px 0 18px;font-weight:800;font-size:15px}
+#sample{overflow:hidden;border:2px solid var(--ink);border-radius:9px;height:clamp(110px,22svh,183px);background:#d2e1fa}
+#sample svg{transform:translateX(-4%) rotate(-6deg) scale(.92)}
+#item .buttons{gap:10px}
+#item .buttons button{min-width:0;padding:11px 4px;font-size:16px}
+#back{width:26%;font-weight:800}
+#apply{flex:1}
+.txn{padding:15px 0;gap:12px;font-size:16px}
+.txn>span:first-child{width:46px}
+.txn>span:last-child{font-size:14px;width:66px;justify-content:flex-end}
+.txn b{flex:1}
+.plus{color:#126349}
+.minus{color:#ac3624}
+.noEntries{padding:40px 12px;text-align:center;border-block:1px dashed #827456}
+@media(max-width:490px){
+  .clubNav{justify-content:space-around;gap:12px;font-size:15px}
+  #racks{gap:10px}
+  .tag{padding:7px 6px}
+  .tag b{font-size:clamp(15px,4.3vw,19px)}
+  .tag strong{font-size:13px}
+  .feature{gap:10px;padding-right:10px}
+  .feature b{font-size:18px}
+  .feature small{font-size:13px}
+  .feature strong{font-size:14px}
+  .goal{gap:10px}
+  .bonus{flex-direction:column;align-items:flex-start;gap:9px;padding:12px}
+  .txn{font-size:14px;gap:6px}
+  .txn>span:last-child{width:auto;min-width:45px}
+  .txn>span:first-child{width:39px}
+  #club h3{font-size:22px}
+  .clubBody{padding-block:14px}
+}
+@media(max-width:370px){
+  .tag{align-items:flex-start;flex-direction:column;gap:5px;padding-left:9px}
+  .tag strong{font-size:14px}
+  .feature>span:first-child{width:19%}
+  .feature{gap:7px;padding-right:8px}
+  .feature small{font-size:12px}
+}
+@media(max-height:500px){
+  .clubHead{padding-block:4px}
+  .clubNav button{padding:3px 0 6px}
+  .clubHead h2{font-size:22px}
+}
+
+/* After dark and under the spotlights */
+:root{
+  --night:#182547 url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgMzgwIj4KIDxkZWZzPgogIDxwYXR0ZXJuIGlkPSJkdXN0IiB3aWR0aD0iMTIwIiBoZWlnaHQ9Ijg4IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgPHBhdGggZD0iTTM4IDMxbDIgNSA1IDEtNSAxLTIgNi0xLTYtNC0xIDQtMVoiIGZpbGw9IiNmM2RmYWMiLz4KICAgPHBhdGggZD0iTTYgMjBoMnYySDZ6bTMxIDUyaDN2M2gtM3ptNTYtMTVoMnYyaC0yem05LTUwaDJ2MmgtMnoiIGZpbGw9IiM5OGI5ZTkiLz4KICA8L3BhdHRlcm4+CiAgPHBhdHRlcm4gaWQ9ImxpZ2h0cyIgd2lkdGg9IjIzIiBoZWlnaHQ9IjI3IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgPHBhdGggZD0iTTUgMmg1djdINXptMTIgMTNoNHY2aC00eiIgZmlsbD0iIzU1NjY5YiIvPjxwYXRoIGQ9Ik01IDE2aDR2NUg1eiIgZmlsbD0iI2VlYmY1ZSIvPgogIDwvcGF0dGVybj4KIDwvZGVmcz4KIDxwYXRoIGQ9Ik0wIDBoOTYwdjM4MEgweiIgZmlsbD0iIzE4MjU0NyIvPgogPHBhdGggZD0iTTAgMGg5NjB2MjgzSDB6IiBmaWxsPSJ1cmwoI2R1c3QpIi8+CiA8cGF0aCBkPSJNNzI4IDU2YTQzIDQzIDAgMSAwIDQ5IDYyIDQwIDQwIDAgMCAxLTQ5LTYyIiBmaWxsPSIjZmZlNmExIi8+CiA8cGF0aCBkPSJNMTE0IDExNGwxMjItNTctMTAyIDU2LTI0IDV6bTMwMC0yMiA2My0yNy00OSAyNy0xNyA0eiIgZmlsbD0iIzg0OWZkMSIvPgogPHBhdGggZD0iTTAgMjg1aDQxdi03MmgzMnY0NGg1OHYtMTVoNzJ2NDFoNDF2LTY2aDM2djY1aDM5di0zMWgzMnYzN2g4MHYtNDloNDV2MjNoNzB2LTIxaDcwdjQ2aDUxdi03NGgyMnYzMGg4djE0aDY1djM2aDczdi00N2gzNnYtNTFoNDh2NjloMTd2MjBoMTR2MTAwSDBaIiBmaWxsPSIjMzM0MDcxIi8+CiA8cGF0aCBkPSJNMCAyNzNoNzB2NTFoMjV2LTYyaDE4di0yMWg0djIxaDIzdjI0aDI4di05aDQzdjQ4aDc3di0xNmg2NHYtMjdoNTd2MzBoNTV2LTQwaDMydjQxaDg5di0zMmg1OHY1NGg0N3YtMzloMzB2LTM0aDY1djYwaDgydi01M2gxNHYtMjFoN3YtMjBoNHYyMGgxMHYyMGg1djIxaDQzdi0xNmg1MHYxMDdIMFoiIGZpbGw9IiMwZjE4MzIiLz4KIDxwYXRoIGQ9Ik05IDI4M2g0OHY2M0g5em05Ni0xMmgyN3Y3M2gtMjd6bTY5IDE3aDI0djUwaC0yNHptMTE4IDMyaDQ1djI4aC00NXptNzEtMzBoMzR2NjJoLTM0em0xMTAtOWgxNXY0OWgtMTV6bTExNyAxMWg0M3Y2MmgtNDN6bTEzOC0xN2g0M3Y2M2gtNDN6bTE0NS0xaDI2djcxaC0yNnptNzcgMTBoMTB2NjBoLTEweiIgZmlsbD0idXJsKCNsaWdodHMpIi8+Cjwvc3ZnPgo=") center bottom / auto 100% repeat-x;
+  --rays:repeating-conic-gradient(from -6deg at 50% 45%,#ffc945 0 11deg,#ffdf80 11deg 24deg);
+}
+.nightArt,#sample[data-theme=night]{background:var(--night)}
+.goldArt,#sample[data-theme=club]{background:var(--rays)}
+.sheet[data-scene=night]{background:#182547;color:#fff5d2}
+[data-scene=night] .sky{position:absolute;inset:-9% 0 -4%;background:var(--night);mask-image:linear-gradient(transparent,#000 14% 96%,transparent)}
+[data-scene=night] .tools button,[data-scene=night] .key,[data-scene=night] .chips [aria-pressed=true],[data-scene=night] .gold{color:var(--ink)}
+[data-scene=night] .you .name,[data-scene=night] [data-result=win] #verdict{color:#90d7ff}
+[data-scene=night] .cpu .name,[data-scene=night] [data-result=loss] #verdict{color:#ff9876}
+[data-scene=night] .speed{color:#fff1c6}
+[data-scene=night] h1 use[paint-order]{fill:var(--white);stroke:var(--ink)}
+[data-scene=night] #countdown{text-shadow:.04em .04em #e44c29}
+[data-scene=night] .round{position:relative;z-index:1}
+[data-scene=night] .name,[data-scene=night] .outcome{text-shadow:1px 1px #0c1630}
+[data-scene=night] #instant{text-shadow:none}
+[data-scene=night] .chips button:hover{color:var(--ink)}
+[data-scene=night] #history:hover{color:var(--yellow)}
+.sheet[data-scene=gold]{background:var(--rays)}
+[data-scene=gold] .chips [aria-pressed=false]{background:var(--white)}
+[data-scene=gold] .name{text-shadow:1px 1px var(--white)}
+[data-scene=gold] .vs{filter:drop-shadow(2px 2px 0 var(--ink)) drop-shadow(-2px -2px 0 var(--ink))}
+[data-scene=gold] .wallet{border-color:var(--ink)}
 </style>
 </head>
 <body>
@@ -326,25 +563,112 @@ td:nth-last-child(-n+2){font-weight:800}
   </pattern>
 
   <!-- The printed jersey is longer than the viewBox so a moving elbow never shows. -->
+  <path id="jersey-cut" d="M-1900 278L-920 256C-534 234-258 182 16 136Q61 128 101 130C124 118 182 110 207 112Q225 105 265 105L294 238Q246 241 226 257Q177 261 134 282Q103 282 49 302Q-204 373-921 476L-1900 522Z"/>
+  <clipPath id="jersey-print"><use href="#jersey-cut"/></clipPath>
+
+  <!-- The last motif on each sleeve sits right up against the cuff for narrow screens. -->
+  <g id="rally-print">
+    <path fill="#7ff1b7" d="M-780 330Q-351 227 117 150L122 186Q-292 213-780 330M-360 319L105 200L107 210Z"/>
+    <path fill="#fff8df" d="M-300 244L97 135L99 153ZM-152 217L64 176L32 187Z"/>
+    <path fill="#16362c" d="M83 125Q79 210 129 297L150 278Q103 209 103 118Z"/>
+    <!-- A curved checkerboard, distorted towards the hem like the folds in the jersey. -->
+    <path fill="#fff9e9" d="M101 98Q96 213 148 296L246 276Q194 203 191 90Z"/>
+    <path fill="#133029" d="M100 103L130 100L131 148L101 154ZM160 96L191 90L194 138L164 143Z
+      M131 148L164 143L169 173L136 179Z
+      M104 185L136 179L143 209L112 216ZM169 173L200 167L207 196L177 203Z
+      M143 209L177 203L187 232L155 239Z
+      M122 247L155 239L172 272L137 283ZM187 232L218 224L235 253L202 264Z"/>
+    <path fill="none" stroke="#122a23" stroke-width="5" d="M101 98Q98 215 147 290M191 90Q194 203 246 276"/>
+    <path fill="#9ef3c9" d="M199 92Q206 207 251 263L265 255Q224 197 215 96Z"/>
+  </g>
+
+  <g id="wildcat-print">
+    <path fill="#ffba37" d="M-1130 405Q-358 315-48 211L-18 214L126 158L87 187L209 143L189 226L-20 288L-123 296L-78 273Z"/>
+    <path fill="#ffefcc" d="M-312 243Q-185 191-71 155L-91 179ZM-36 188L54 127L70 132L39 165Z
+      M26 244L82 196L58 229L106 201L53 254ZM102 217L164 159L139 206L124 208L86 249Z
+      M175 178L216 121L207 163L180 189Z"/>
+    <path fill="#1c1b19" d="M-426 197L-364 183Q-342 254-258 288Q-402 255-426 197Z
+      M-214 153L-142 141Q-124 192-77 237L-134 211L-109 237Q-168 221-214 153Z
+      M-148 358Q-123 295-144 251L-102 291L-101 270L-55 344Z
+      M-72 128L-12 121Q-46 155-33 225Q-68 176-72 128Z
+      M-34 322L-9 247L-7 268L47 187Q20 260 27 312Z
+      M42 116L109 108Q54 141-2 230L9 182L-12 197Q2 153 42 116Z
+      M58 317Q59 281 90 245L85 265L149 206Q121 246 123 281Z
+      M134 98L176 90L156 134L158 122L124 180L130 158L73 207Q114 147 134 98Z
+      M148 291L168 235L158 240L218 176Q198 224 209 278Z
+      M202 91L240 95Q199 151 157 185L172 150L152 164Q181 140 202 91Z"/>
+    <path fill="#1c1b19" d="M207 129L213 134L186 168ZM121 187L117 198L96 213ZM135 246L154 228L137 257Z"/>
+  </g>
+
+  <path id="nova-spark" d="M0-23Q3-4 20 0Q3 3 0 23Q-3 4-20 0Q-4-4 0-23Z"/>
+  <g id="nova-print">
+    <!-- Three separate bands taper into one bright shooting star. -->
+    <path fill="#a47bf8" d="M-595 339Q-110 184 194 128L209 170Q-139 187-595 339M-392 401Q-184 315 115 239L62 268Z"/>
+    <path fill="#ff806f" d="M-282 309Q-4 200 172 147L191 181Q39 197-282 309Z"/>
+    <path fill="#ffd354" d="M-122 290Q84 208 173 163L190 194Q19 232-122 290Z"/>
+    <path fill="#fff8e9" d="M-104 238Q112 157 168 144L174 152Q97 164-104 238Z"/>
+    <path fill="#ffcc39" stroke="#261739" stroke-width="6" stroke-linejoin="round" d="M169 108L188 140L224 139L200 168L211 203L178 188L147 211L151 173L118 153L156 145Z"/>
+    <path fill="#fff9e9" d="M206 146L188 159L182 152L169 125L185 145ZM160 166L129 155L158 152Z"/>
+    <g fill="#fff9e9">
+      <use href="#nova-spark" transform="translate(47 167) rotate(13) scale(.94)"/>
+      <use href="#nova-spark" transform="translate(128 239) rotate(-8) scale(.8)"/>
+      <use href="#nova-spark" transform="translate(-120 264) rotate(8)"/>
+      <use href="#nova-spark" transform="translate(-236 234) rotate(-5) scale(1.2)"/>
+      <circle cx="81" cy="143" r="4"/><circle cx="14" cy="182" r="3"/>
+      <circle cx="91" cy="235" r="4"/><circle cx="164" cy="221" r="4.5"/>
+      <circle cx="30" cy="254" r="5"/><circle cx="212" cy="123" r="3"/>
+      <circle cx="-42" cy="205" r="5"/><circle cx="-169" cy="254" r="4"/>
+    </g>
+  </g>
+
+  <g id="rush-print">
+    <path fill="#c7791b" d="M-1305 229L-242 186L144 111L104 142L-133 176ZM-890 431L68 258L22 278L171 230L143 267L-379 380Z"/>
+    <path fill="#ffcf46" d="M-480 336L-44 185L-66 217L73 142L21 213L45 203L-115 280L-94 246Z
+      M251 85L131 171L178 158L74 281L111 206L58 223L139 107Z"/>
+    <path fill="#fff6c2" d="M-174 249L-52 194L-72 208ZM-83 233L48 163L-21 205Z
+      M69 215L143 107L167 105L117 161L132 156ZM116 197L160 172L86 260L127 197Z"/>
+    <path fill="#b37528" d="M139 159L248 86L215 120ZM153 185L82 271L145 188Z"/>
+    <!-- Two narrow gold bands and a diamond above the seam. -->
+    <path fill="#ffcc43" d="M194 94Q203 195 252 257L230 263Q191 208 180 140L195 131Z
+      M171 160Q182 223 215 267L208 269Q174 226 166 166Z"/>
+    <path fill="#fff4b6" d="M186 139Q192 185 212 224L206 220Q188 184 182 142Z"/>
+    <path fill="#ffcc43" d="M13 142L20 158L39 160L22 171L23 189L12 172L-5 169L9 158Z"/>
+  </g>
+
   <g id="sleeve" stroke="#1c1b19" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-    <path fill="currentColor" d="M-1900 278L-920 256C-534 234-258 182 16 136Q61 128 101 130C124 118 182 110 207 112Q225 105 265 105L294 238Q246 241 226 257Q177 261 134 282Q103 282 49 302Q-204 373-921 476L-1900 522Z"/>
+    <use href="#jersey-cut" style="fill:var(--jersey,currentColor)"/>
+    <g clip-path="url(#jersey-print)" stroke="none">
+      <use href="#rally-print" style="display:var(--rally,none)"/>
+      <use href="#wildcat-print" style="display:var(--wildcat,none)"/>
+      <use href="#nova-print" style="display:var(--supernova,none)"/>
+      <use href="#rush-print" style="display:var(--goldrush,none)"/>
+    </g>
+    <use href="#jersey-cut" fill="none" style="display:var(--reink,none)"/>
     <path fill="url(#dots)" stroke="none" d="M-1900 436L-800 406Q-175 303 109 228L70 253L156 223L230 191L267 134L294 238Q246 241 226 257Q177 261 134 282Q103 282 49 302Q-204 373-921 476L-1900 522Z"/>
     <path fill="#1c1b19" stroke="none" d="M-484 403Q-31 308 102 271L61 289Q128 269 176 242L151 261Q227 239 260 194L286 237L139 282L95 287L39 306Z"/>
+    <g style="display:var(--classic-rib,inline)">
     <g fill="#fff5d9" stroke-width="5">
       <path d="M129 122Q128 219 168 268L186 263Q151 200 149 118Z"/>
       <path d="M167 115Q162 189 204 260L235 253Q198 197 196 112Z"/>
     </g>
     <path fill="#1c1b19" stroke="none" d="M-48 190Q53 149 98 130L108 132Q61 159-48 190M19 193Q63 173 89 168Q41 189 19 193M5 250L96 218Q76 233 5 250M182 199L233 160L213 190L235 167L266 225L202 257Q232 214 228 186Z"/>
     <path fill="none" stroke="#fff5d9" stroke-width="4" d="M-6 156Q21 150 49 146M59 144l6-1"/>
+    </g>
   </g>
 
   <!-- The rolled cuff and all three hands meet at the same wrist. -->
   <g id="cuff" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M283 94C256 78 233 84 226 103C214 130 233 224 258 251C272 267 319 254 331 229Z" fill="#fff9e9" stroke="#1c1b19" stroke-width="8"/>
-    <path d="M232 146Q261 238 311 224L313 243Q275 266 258 246Q237 218 232 146" fill="#e4cda5"/>
+    <path d="M283 94C256 78 233 84 226 103C214 130 233 224 258 251C272 267 319 254 331 229Z" style="fill:var(--cuff-face,#fff9e9)" stroke="#1c1b19" stroke-width="8"/>
+    <path d="M232 146Q261 238 311 224L313 243Q275 266 258 246Q237 218 232 146" style="fill:var(--cuff-fold,#e4cda5)"/>
     <path d="M232 146Q261 238 311 224L313 243Q275 266 258 246Q237 218 232 146" fill="url(#shade)"/>
     <path d="M266 96C228 99 269 251 306 245C330 242 341 219 340 191L309 107Z" fill="#1c1b19"/>
     <path d="M247 120Q246 171 267 208M243 185l5 14" fill="none" stroke="#1c1b19" stroke-width="3.4"/>
+    <g style="display:var(--goldrush,none)">
+      <path fill="#fff6c5" d="M232 113Q232 89 260 93L240 106L238 130ZM228 140L254 125L255 135L230 153ZM235 170L259 152L260 160L237 177Z"/>
+      <path fill="none" stroke="#703c1e" stroke-width="3" d="M253 101Q242 163 277 218M254 223Q263 244 277 247"/>
+      <path fill="#1c1b19" d="M270 209L281 223L278 241L265 226Z"/>
+      <path fill="#fff6c5" d="M272 220L277 224L275 231L270 225Z"/>
+    </g>
   </g>
 
   <g id="rock" stroke="#1c1b19" stroke-width="8.5" stroke-linejoin="round" stroke-linecap="round">
@@ -429,10 +753,19 @@ td:nth-last-child(-n+2){font-weight:800}
   </g>
 </svg>
 </h1>
-    <div class="wallet" title="Coin balance">
-      <i class="coin"></i><strong id="balance">1,000</strong><span>Coins</span>
-    </div>
+    <button id="earn" class="earn" aria-haspopup="dialog">
+      <i class="coin"></i><strong id="coins">0</strong>
+      <span id="earnLabel">Rewards</span>
+      <svg viewBox="0 0 8 12" aria-hidden="true"><path d="M1 1l5 5-5 5" stroke="currentColor" stroke-width="2.3" fill="none"/></svg>
+    </button>
     <div class="tools">
+      <button id="shop" aria-haspopup="dialog">
+        <svg viewBox="0 0 30 28" aria-hidden="true" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round">
+          <path fill="#fff9e9" d="M4 10h22v15H4z"/><path fill="#ffc337" d="M9 16h6v9H9z"/>
+          <path fill="#ff6843" d="M2 9l3-6h20l3 6q0 7-6.5 3-4 4-6.5 0-3 4-6.5 0Q2 16 2 9Z"/>
+          <path fill="#fff9e9" stroke="none" d="M10 4.2h4v7q-2.5 2-4.5 0zm9 0h-3v7q2 2 4.2 0z"/>
+        </svg>Shop
+      </button>
       <button id="sound" aria-pressed="true" aria-label="Sound effects" title="Sound effects">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
           <path fill="currentColor" d="M2 9h4l5-5v16l-5-5H2Z"/>
@@ -445,8 +778,9 @@ td:nth-last-child(-n+2){font-weight:800}
   </header>
   <main>
     <section class="arena" aria-label="Arena">
-      <div class="round">ROUND <span id="round">01</span></div>
+      <div class="round">ROUND <span id="round">01</span><button id="duration" hidden></button></div>
       <div class="battle">
+        <div class="sky" aria-hidden="true"></div>
         <div class="fighter you">
           <div class="name">YOU</div>
           <div class="arm" id="you"><svg viewBox="0 0 600 320" aria-hidden="true">
@@ -465,7 +799,8 @@ td:nth-last-child(-n+2){font-weight:800}
           <div id="countdown" aria-hidden="true" hidden></div>
           <div class="outcome" hidden>
             <strong id="verdict"></strong>
-            <div class="payout"><i class="coin"></i><b id="delta"></b></div>
+            <div class="payout"><i class="chip"></i><b id="delta"></b></div>
+            <div id="instant" hidden><i class="coin"></i>+10</div>
           </div>
         </div>
         <div class="fighter cpu">
@@ -482,9 +817,10 @@ td:nth-last-child(-n+2){font-weight:800}
       <p id="announcement" class="sr" role="status"></p>
     </section>
     <section class="pad" aria-label="Game controls">
-      <div class="amounts" role="group" aria-label="Choose your bet">
+      <div class="amounts" role="group" aria-label="Choose your bet in match chips">
+        <div class="wallet" title="Match chips"><i class="chip"></i><strong id="balance">1,000</strong><span class="sr"> match chips</span></div>
         <span class="bet-title">Bet</span>
-        <div class="chips"><button data-stake="10" aria-label="10 coins">10</button><button data-stake="50" aria-label="50 coins">50</button><button data-stake="100" aria-label="100 coins">100</button><button data-stake="500" aria-label="500 coins">500</button></div>
+        <div class="chips"><button data-stake="10" aria-label="10 chips">10</button><button data-stake="50" aria-label="50 chips">50</button><button data-stake="100" aria-label="100 chips">100</button><button data-stake="500" aria-label="500 chips">500</button></div>
       </div>
       <div class="keys" role="group" aria-label="Choose your hand"><button class="key" data-hand="scissors" aria-keyshortcuts="1" aria-label="Scissors">
     <kbd aria-hidden="true">1</kbd>
@@ -506,8 +842,8 @@ td:nth-last-child(-n+2){font-weight:800}
     <span class="label">Paper</span>
   </button></div>
       <div class="bankrupt" hidden>
-        <h2>Out of coins!</h2>
-        <button class="gold" id="again"><i class="coin"></i>Restart with 1,000 coins</button>
+        <h2>Out of chips!</h2>
+        <button class="gold" id="again"><i class="chip"></i>Restart with 1,000 chips</button>
       </div>
     </section>
   </main>
@@ -524,19 +860,80 @@ td:nth-last-child(-n+2){font-weight:800}
     <button id="history"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.5 10A9 9 0 1 1 5 18M12 7v5l3 2"/></svg>History</button>
   </footer>
 </div>
+<dialog id="club" aria-labelledby="clubTitle">
+  <div class="box">
+    <div class="clubHead">
+      <h2 id="clubTitle"><i class="coin"></i><span id="bank">0</span> Star Coins</h2>
+      <button class="close" aria-label="Close" autofocus></button>
+    </div>
+    <nav class="clubNav" aria-label="Star Coins">
+      <button data-panel="daily" aria-controls="daily">Rewards</button>
+      <button data-panel="store" aria-controls="store">Shop</button>
+      <button data-panel="activity" aria-controls="activity">Activity</button>
+    </nav>
+    <div class="clubBody">
+      <p id="notice" role="status" hidden></p>
+      <section id="daily" aria-label="Daily rewards">
+        <div class="eyeline"><h3>Daily goals</h3><span id="earned"></span></div>
+        <div id="goals"></div>
+        <button id="claim" class="gold"></button>
+        <div class="bonus">
+          <div><h3>Win bonus</h3><p>+10 automatically on each of your first 5 wins today.</p></div>
+          <div id="stamps"></div>
+        </div>
+        <p class="fine">Claim by local midnight. Chips stay in the match. Spend Star Coins on sleeves and arenas.</p>
+      </section>
+      <section id="store" aria-label="Coin shop" hidden>
+        <div class="eyeline"><h3>Sleeves</h3><span id="collection"></span></div>
+        <div id="racks"></div>
+        <button id="ticket" class="feature" data-product="night">
+          <span class="nightArt" aria-hidden="true"></span>
+          <span><b>Night Shift</b><small>Night arena · 10 rounds</small></span>
+          <strong id="ticketLabel"></strong>
+        </button>
+        <button id="pack" class="feature" data-product="club">
+          <span class="goldArt" data-kit="club" aria-hidden="true"><svg viewBox="0 0 600 320" aria-hidden="true">
+  <use href="#sleeve"/><use href="#cuff"/><use class="throw" href="#rock"/>
+</svg></span>
+          <span><b>Gold Rush</b><small>Collector’s set · Preview</small></span>
+          <strong id="trialLabel"></strong>
+        </button>
+        <p class="fine">Looks only. Your odds and rewards stay the same.</p>
+      </section>
+      <section id="activity" aria-label="Recent Star Coin activity" hidden>
+        <div class="eyeline"><h3>Coin activity</h3><span>Last 20 entries</span></div>
+        <div id="entries"></div>
+        <p class="fine">Star Coins stay in this browser. They have no cash value and can’t be bought or withdrawn.</p>
+      </section>
+      <p id="storageWarning" hidden>Storage is blocked. Your coins and items will only last until you reload.</p>
+    </div>
+  </div>
+</dialog>
+<dialog id="item" aria-labelledby="itemTitle">
+  <div class="box">
+    <div class="title"><h2 id="itemTitle"></h2><button class="close" aria-label="Close" autofocus></button></div>
+    <div id="sample" aria-hidden="true"><svg viewBox="0 0 600 320" aria-hidden="true">
+  <use href="#sleeve"/><use href="#cuff"/><use class="throw" href="#rock"/>
+</svg></div>
+    <p id="itemCopy"></p>
+    <p id="cost"></p>
+    <div class="buttons"><button id="back">Back</button><button id="apply" class="gold"></button></div>
+  </div>
+</dialog>
 <dialog id="guide" aria-labelledby="guideTitle">
   <div class="box">
     <div class="title"><h2 id="guideTitle">How to play</h2><button class="close" aria-label="Close" autofocus></button></div>
     <div class="rules">
-      <p><i class="coin"></i> You start with <b>1,000 coins</b>.</p>
+      <p><i class="chip"></i> Start with <b>1,000 match chips</b>.</p>
       <ol>
-        <li>Choose how many coins to bet.</li>
+        <li>Choose how many chips to bet.</li>
         <li>Tap a hand to play, or press <b>1</b> for scissors, <b>2</b> for rock, or <b>3</b> for paper. The CPU picks at random.</li>
         <li>Rock beats scissors, scissors beat paper, and paper beats rock.</li>
       </ol>
       <div class="rewards"><span>Win <b>+<span class="amount"></span></b></span><span>Draw <b>0</b></span><span>Loss <b>−<span class="amount"></span></b></span></div>
-      <p>A draw or loss ends your win streak. If you run out of coins, you can restart for free.</p>
-      <p class="note">Coins are for play in this tab only. You can’t buy them or cash them out.</p>
+      <p>A draw or loss ends your streak. Out of chips? Restart for free.</p>
+      <p class="earnRule"><i class="coin"></i> <b>Star Coins</b> unlock sleeves and arenas. Play all 3 hands, then open Rewards to claim enough for Mint Rally.</p>
+      <p class="note">Bigger bets never earn extra Star Coins. Restarting keeps your coins, daily progress and gear. Neither chips nor coins can be cashed out.</p>
     </div>
   </div>
 </dialog>
@@ -546,7 +943,7 @@ td:nth-last-child(-n+2){font-weight:800}
     <div class="summary"><span>Rounds <b id="total"></b></span><span>Best streak <b id="best"></b></span></div>
     <div class="log">
       <table>
-        <thead><tr><th aria-label="Round">#</th><th>You</th><th>CPU</th><th>Result</th><th>Coins</th></tr></thead>
+        <thead><tr><th aria-label="Round">#</th><th>You</th><th>CPU</th><th>Result</th><th>Chips</th></tr></thead>
         <tbody></tbody>
       </table>
       <p id="empty">No rounds yet.<br>Pick a hand to start playing!</p>
@@ -560,7 +957,7 @@ td:nth-last-child(-n+2){font-weight:800}
 <dialog id="confirm" aria-labelledby="confirmTitle">
   <div class="box">
     <h2 id="confirmTitle">Reset game?</h2>
-    <p>This clears your history and stats and resets your balance to 1,000 coins.</p>
+    <p>Start over with 1,000 chips and clear your match stats. Keep your Star Coins, daily goals and gear.</p>
     <div class="buttons"><button id="cancel" autofocus>Cancel</button><button class="gold" id="restart">Reset</button></div>
   </div>
 </dialog>
@@ -650,6 +1047,153 @@ export function restore(jsonString) {
   return {balance, stake, wins, losses, draws, streak, best, history: clean}
 }
 
+export const missions = [
+  {id: 'first', title: 'Play 1 round', goal: 1, reward: 30},
+  {id: 'hands', title: 'Use all 3 hands', goal: 3, reward: 50},
+  {id: 'wins', title: 'Win 3 rounds', goal: 3, reward: 70}
+]
+export const kits = [
+  {id: 'home', name: 'Home Blue', price: 0},
+  {id: 'mint', name: 'Mint Rally', price: 80},
+  {id: 'tiger', name: 'Tiger Club', price: 180},
+  {id: 'nova', name: 'Supernova', price: 360}
+]
+export const ticketPrice = 50
+export const ticketRounds = 10
+export const trialRounds = 3
+
+const walletHands = ['scissors', 'rock', 'paper']
+const dailyWinLimit = 5
+const ledgerLimit = 20
+const winLabel = 'Win bonus'
+const ticketLabel = 'Night Shift'
+const ledgerAmounts = new Map([
+  [winLabel, 10], [ticketLabel, -ticketPrice],
+  ...missions.map(m => [m.title, m.reward]),
+  ...kits.filter(k => k.price).map(k => [k.name, -k.price])
+])
+
+function validWalletDay(day) {
+  if (typeof day !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(day)) return false
+  const date = new Date(day + 'T00:00:00Z')
+  return Number.isFinite(date.getTime()) && date.toISOString().startsWith(day)
+}
+
+function dailyStats(day) {
+  return {day, played: 0, hands: [], wins: 0, claimed: []}
+}
+
+export function rollover(wallet, today) {
+  if (!validWalletDay(today) || today <= wallet.day) return wallet
+  return {...wallet, ...dailyStats(today)}
+}
+
+export function progress(wallet, id) {
+  const mission = missions.find(m => m.id === id)
+  if (!mission) return 0
+  const count = id === 'first' ? wallet.played : id === 'wins' ? wallet.wins : wallet.hands.length
+  return Math.min(count, mission.goal)
+}
+
+function postCoins(wallet, label) {
+  const delta = ledgerAmounts.get(label)
+  const balance = wallet.coins + delta
+  const entry = {day: wallet.day, label, delta, balance}
+  return {...wallet, coins: balance, ledger: [entry, ...wallet.ledger.slice(0, ledgerLimit - 1)]}
+}
+
+// Called once for each settled match. Match chip stakes and payouts never enter the wallet.
+export function creditRound(wallet, entry, today) {
+  const {player, result} = entry ?? {}
+  if (!walletHands.includes(player) || !['win', 'draw', 'loss'].includes(result) || !validWalletDay(today)) return wallet
+  const current = rollover(wallet, today)
+  const won = result === 'win'
+  const next = {
+    ...current,
+    played: current.played + 1,
+    wins: current.wins + Number(won),
+    hands: current.hands.includes(player) ? current.hands : [...current.hands, player],
+    trial: Math.max(0, current.trial - 1),
+    night: current.trial ? current.night : Math.max(0, current.night - 1)
+  }
+  return won && next.wins <= dailyWinLimit ? postCoins(next, winLabel) : next
+}
+
+export function claimRewards(wallet, today) {
+  if (!validWalletDay(today)) return wallet
+  let next = rollover(wallet, today)
+  for (const {id, goal, title} of missions) {
+    if (next.claimed.includes(id) || progress(next, id) < goal) continue
+    next = postCoins({...next, claimed: [...next.claimed, id]}, title)
+  }
+  return next
+}
+
+export function buyKit(wallet, id) {
+  const kit = kits.find(k => k.id === id)
+  if (!kit || wallet.trial || id === wallet.equipped) return wallet
+  if (wallet.owned.includes(id)) return {...wallet, equipped: id}
+  if (wallet.coins < kit.price) return wallet
+  return postCoins({...wallet, owned: [...wallet.owned, id], equipped: id}, kit.name)
+}
+
+export function buyTicket(wallet) {
+  if (wallet.trial || wallet.night || wallet.coins < ticketPrice) return wallet
+  return postCoins({...wallet, night: ticketRounds}, ticketLabel)
+}
+
+export function startTrial(wallet) {
+  return wallet.trial ? wallet : {...wallet, trial: trialRounds}
+}
+
+export function endTrial(wallet) {
+  return wallet.trial ? {...wallet, trial: 0} : wallet
+}
+
+function walletCount(value, max) {
+  return Number.isSafeInteger(value) && value >= 0 && value <= max
+}
+
+function walletList(items, allowed) {
+  return Array.isArray(items) && items.length <= allowed.length &&
+    new Set(items).size === items.length && items.every(id => allowed.includes(id))
+}
+
+function readWallet(data) {
+  const {coins, day, played, hands, wins, claimed, owned, equipped, night, trial, ledger} = data ?? {}
+  if (!validWalletDay(day) || !walletCount(coins, 1e9) || coins % 10 ||
+      !walletCount(played, 1e7) || !walletCount(wins, played) ||
+      !walletList(hands, walletHands) || hands.length > played || !!played !== !!hands.length ||
+      !walletList(claimed, missions.map(m => m.id)) ||
+      missions.some(m => claimed.includes(m.id) && progress(data, m.id) < m.goal) ||
+      !walletList(owned, kits.map(k => k.id)) || !owned.includes('home') || !owned.includes(equipped) ||
+      !walletCount(night, ticketRounds) || !walletCount(trial, trialRounds) ||
+      !Array.isArray(ledger) || ledger.length > ledgerLimit) return null
+
+  // Only restore known transaction names and a continuous chain of balances.
+  let previousDay = day, expected = coins
+  const clean = []
+  for (const row of ledger) {
+    const {day: stamp, label, delta, balance} = row ?? {}
+    if (!validWalletDay(stamp) || stamp > previousDay || !ledgerAmounts.has(label) ||
+        delta !== ledgerAmounts.get(label) || balance !== expected || balance < delta) return null
+    previousDay = stamp
+    expected -= delta
+    clean.push({day: stamp, label, delta, balance})
+  }
+  if (clean.length < ledgerLimit && expected !== 0) return null
+  return {coins, day, played, hands, wins, claimed, owned, equipped, night, trial, ledger: clean}
+}
+
+export function loadWallet(jsonString, today) {
+  let data
+  try { data = JSON.parse(jsonString) } catch { data = null }
+  const wallet = readWallet(data)
+  if (wallet) return rollover(wallet, today)
+  return {coins: 0, ...dailyStats(validWalletDay(today) ? today : '1970-01-01'),
+    owned: ['home'], equipped: 'home', night: 0, trial: 0, ledger: []}
+}
+
 {
 const $ = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
@@ -721,7 +1265,275 @@ function pose(player, cpu) {
   $('#cpu .throw').setAttribute('href', '#' + cpu)
 }
 
+// Match chips belong to the tab. Star Coins and equipment belong to this browser.
+const walletKey = 'on-three:star-coins:1'
+const club = $('#club'), item = $('#item')
+const today = () => {
+  const now = new Date()
+  return [now.getFullYear(), now.getMonth()+1, now.getDate()].map(n => String(n).padStart(2,'0')).join('-')
+}
+let durable = true, writing = false, winBonus = false, tab = 'daily', selected, expiry
+let book = loadWallet(null, today())
+function latest(day) {
+  if (durable) {
+    try { return loadWallet(localStorage.getItem(walletKey), day) }
+    catch { durable = false }
+  }
+  return rollover(book, day)
+}
+book = latest(today())
+
+// Re-read inside the same-origin lock so two tabs claiming together credit only once.
+function updateWallet(change, done) {
+  if (writing) return
+  writing = true
+  let started = false
+  const commit = () => {
+    started = true
+    const day = today(), before = latest(day)
+    book = change(before, day)
+    if (durable && book !== before) {
+      try { localStorage.setItem(walletKey, JSON.stringify(book)) }
+      catch { durable = false }
+    }
+    writing = false
+    done(before)
+  }
+  if (!durable || !navigator.locks) return commit()
+  navigator.locks.request(walletKey, commit).catch(error => {
+    if (!started) commit()
+    else throw error
+  })
+}
+
+const pending = m => !book.claimed.includes(m.id) && progress(book,m.id) === m.goal
+const readyCoins = () => missions.filter(pending).reduce((sum,m) => sum+m.reward,0)
+const offerShop = () => book.coins >= ticketPrice || book.claimed.length === missions.length
+const badge = n => '<i class="coin"></i>' + format(n)
+const activeStyle = w => w.trial ? 'gold' : w.night ? 'night' : ''
+function showLook(w) {
+  clearTimeout(expiry)
+  const theme = activeStyle(w)
+  $('.sheet').dataset.scene = theme
+  $('.you').dataset.kit = w.trial ? 'club' : w.equipped
+  $('#duration').hidden = !theme
+  $('#duration').textContent = (w.trial ? 'Gold Rush' : 'Night Shift') + ' · ' + (w.trial || w.night)
+  $('#duration').title = 'Rounds left. Open shop'
+  $('#duration').setAttribute('aria-label', (w.trial ? 'Gold Rush preview' : 'Night Shift') +
+    ', ' + (w.trial || w.night) + ' rounds left. Open shop')
+}
+function paintWallet() {
+  const ready = readyCoins()
+  $('#coins').textContent = format(book.coins)
+  $('#earnLabel').textContent = ready ? 'Claim +' + ready : 'Rewards'
+  $('#earn').classList.toggle('ready', !!ready)
+  $('#earn').setAttribute('aria-label', format(book.coins) + ' Star Coins. Rewards' +
+    (ready ? ', claim ' + ready + ' coins' : ''))
+  $('#instant').hidden = !winBonus
+  // Keep the last paid round in its original colors through the reveal.
+  if (activeStyle(book) !== $('.sheet').dataset.scene && $('.sheet').dataset.scene && !club.open) {
+    $('#duration').textContent = 'Final round'
+    expiry = setTimeout(() => showLook(book), 1100)
+  } else showLook(book)
+}
+function message(text = '') {
+  $('#notice').hidden = !text
+  $('#notice').textContent = text
+  if (text) $('.clubBody').scrollTop = 0
+}
+function paintDaily() {
+  const ready = readyCoins()
+  const earned = missions.reduce((n,m) => n + (book.claimed.includes(m.id) ? m.reward : 0),0)
+    + Math.min(book.wins,5)*10
+  $('#earned').textContent = earned + ' / 200 earned'
+  $('#goals').innerHTML = missions.map((m,index) => {
+    const n = progress(book,m.id)
+    const claimed = book.claimed.includes(m.id)
+    const detail = m.id === 'hands' ? moves.filter(hand => !book.hands.includes(hand)).map(hand => labels[hand]).join(', ') : ''
+    const hint = n === m.goal ? claimed ? 'Claimed' : 'Ready to claim' :
+      m.id === 'hands' ? 'Try ' + detail : n + ' / ' + m.goal + (m.id === 'wins' ? ' wins' : ' round')
+    return '<div class="goal ' + (claimed ? 'collected' : pending(m) ? 'met' : '') + '">' +
+      '<span class="stamp" aria-hidden="true">' + (n === m.goal ? '✓' : '0'+(index+1)) + '</span>' +
+      '<div><b>' + m.title + '</b><small>' + hint + '</small></div>' +
+      '<strong>' + badge(m.reward) + '</strong></div>'
+  }).join('')
+  $('#claim').textContent = ready ? 'Claim ' + ready + ' Star Coins' :
+    offerShop() ? 'Visit the shop' : 'Play a round'
+  const wins = Math.min(book.wins,5)
+  $('#stamps').innerHTML = Array.from({length:5},(_,i) => '<i class="coin' + (i<wins?'':' empty') + '"></i>').join('')
+  $('#stamps').setAttribute('aria-label', wins + ' of 5 win bonuses earned')
+}
+function paintStore() {
+  $('#collection').textContent = book.owned.length + ' / ' + kits.length + ' owned'
+  for (const kit of kits) {
+    const el = $('[data-product="'+kit.id+'"]')
+    const worn = kit.id === book.equipped && !book.trial
+    el.classList.toggle('worn',worn)
+    el.querySelector('strong').innerHTML = worn ? 'Wearing' :
+      book.owned.includes(kit.id) ? 'Wear' : badge(kit.price)
+    el.disabled = worn
+  }
+  $('#ticketLabel').innerHTML = book.night ? book.night + (book.trial ? ' paused' : ' left') : badge(ticketPrice)
+  $('#trialLabel').textContent = book.trial ? 'End trial' : 'Try free'
+}
+function paintActivity() {
+  $('#entries').innerHTML = book.ledger.map(row =>
+    '<div class="txn"><span>' + (row.day === today() ? 'Today' : row.day.slice(5).replace('-','/')) +
+    '</span><b>' + row.label + '</b><strong class="' + (row.delta>0?'plus':'minus') +
+    '">' + signed(row.delta) + '</strong><span>' + badge(row.balance) + '</span></div>'
+  ).join('') || '<p class="noEntries">No Star Coins yet. Play one round and claim your first 30 in Rewards.</p>'
+}
+function paintClub() {
+  $('#bank').textContent = format(book.coins)
+  $('#storageWarning').hidden = durable
+  for (const nav of all('[data-panel]')) {
+    const active = nav.dataset.panel === tab
+    nav.setAttribute('aria-pressed',String(active))
+    $('#' + nav.dataset.panel).hidden = !active
+  }
+  if (tab === 'daily') paintDaily()
+  if (tab === 'store') paintStore()
+  if (tab === 'activity') paintActivity()
+}
+function openClub(panel) {
+  if (writing) return
+  finishTurn()
+  book = latest(today())
+  tab = panel
+  message()
+  paintWallet()
+  paintClub()
+  if (!club.open) club.showModal()
+  $('.clubBody').scrollTop = 0
+}
+$('#earn').onclick = () => openClub('daily')
+$('#shop').onclick = $('#duration').onclick = () => openClub('store')
+for (const nav of all('[data-panel]')) nav.onclick = () => openClub(nav.dataset.panel)
+$('#claim').onclick = () => {
+  if (!readyCoins()) {
+    if (offerShop()) return openClub('store')
+    club.close()
+    return (state.balance ? hands[0] : $('#again')).focus()
+  }
+  updateWallet(claimRewards, before => {
+    const gain = book.coins - before.coins
+    paintWallet()
+    paintClub()
+    const starter = !book.owned.includes('mint') && before.coins < kits[1].price && book.coins >= kits[1].price
+    message(gain ? '+' + gain + ' Star Coins.' + (starter ? ' You can now unlock Mint Rally.' : '') :
+      'Rewards updated. Nothing left to claim.')
+    if (gain) effect('win')
+  })
+}
+
+const rack = $('#racks')
+for (const kit of kits) {
+  const btn = document.createElement('button')
+  btn.dataset.kit = btn.dataset.product = kit.id
+  btn.innerHTML = '<span class="swatch"></span><span class="tag"><b>' + kit.name + '</b><strong></strong></span>'
+  const sleeve = $('#sample svg').cloneNode(true)
+  sleeve.setAttribute('viewBox','-15 70 481 254')
+  btn.querySelector('.swatch').append(sleeve)
+  rack.append(btn)
+}
+
+const products = {
+  night: {name:'Night Shift',price:ticketPrice},
+  club: {name:'Gold Rush',price:0}
+}
+function itemDetails(id) {
+  const special = products[id], kit = special || kits.find(k => k.id === id)
+  const owned = !special && book.owned.includes(id)
+  const price = owned ? 0 : kit.price
+  const night = id === 'night', preview = id === 'club'
+  const active = night && book.night
+  const blocked = !preview && book.trial
+  const short = !blocked && !active && price > book.coins
+  const action = preview ? (book.trial ? 'End preview' : 'Try 3 rounds') :
+    blocked ? 'End preview' : active ? 'Keep playing' :
+    short ? 'Rewards' : owned ? 'Wear' : night ? 'Activate' : 'Unlock & wear'
+  let copy = preview ? 'A gold cuff, lightning sleeve and spotlight arena. Preview for 3 rounds. Your current gear returns afterward.' :
+    night ? 'Play 10 rounds under the stars. Starts immediately and counts every throw, even a draw.' :
+    owned ? 'This sleeve is yours. Switch back whenever you like.' : 'Keep this sleeve in your collection and wear it right away.'
+  if (preview && book.trial) copy = 'You have ' + book.trial + ' rounds left. End the preview to return to your own gear.'
+  if (active) copy = 'Your pass still has ' + book.night + ' rounds left. Finish it before buying another.'
+  if (blocked) copy = 'End the Gold Rush preview before changing your gear. Your previous sleeve and arena will return.'
+  const cost = preview ? 'Planned price $2.99 · One-time purchase. Preview only, no charge.' :
+    blocked ? 'Preview in progress' : active ? 'Already active' : owned ? 'Owned' :
+    short ? price + ' Star Coins · Earn ' + (price-book.coins) + ' more' :
+    price + ' Star Coins · ' + format(book.coins-price) + ' left after purchase'
+  $('#itemTitle').textContent = kit.name
+  $('#sample').dataset.kit = night ? book.equipped : id
+  $('#sample').dataset.theme = night || preview ? id : ''
+  $('#itemCopy').textContent = copy
+  $('#cost').textContent = cost
+  $('#apply').textContent = action
+  return {short,active,blocked,owned,preview,night,name:kit.name}
+}
+for (const button of all('[data-product]')) button.onclick = () => {
+  selected = button.dataset.product
+  itemDetails(selected)
+  item.showModal()
+  item.scrollTop = 0
+}
+$('#back').onclick = () => item.close()
+$('#apply').onclick = () => {
+  const id = selected
+  const {short,active,blocked,owned,preview,night,name} = itemDetails(id)
+  if (short) {
+    item.close()
+    return openClub('daily')
+  }
+  if (active && !blocked) {
+    item.close()
+    return club.close()
+  }
+  const ending = blocked || preview && book.trial
+  const shown = book
+  updateWallet(current => {
+    // A purchase is only valid for the balance and inventory shown at confirmation.
+    if (JSON.stringify(current) !== JSON.stringify(shown)) return current
+    return ending ? endTrial(current) : preview ? startTrial(current) :
+      night ? buyTicket(current) : buyKit(current,id)
+  }, before => {
+    item.close()
+    showLook(book)
+    paintWallet()
+    paintClub()
+    if (book === before) return message('Balance or gear changed. Review the item and try again.')
+    club.close()
+    effect(preview || owned || ending ? 'tick' : 'win')
+    $('#announcement').textContent = (ending ? 'Preview ended' : name + ' equipped') +
+      '. Balance ' + format(book.coins) + ' Star Coins.'
+  })
+}
+
+function syncWallet() {
+  if (busy || writing || document.hidden) return
+  book = latest(today())
+  paintWallet()
+  if (club.open) paintClub()
+  if (item.open) {
+    item.close()
+    message('Your balance or gear changed. Review the item again.')
+  }
+}
+window.addEventListener('storage', event => {
+  if (durable && (event.key === walletKey || event.key === null)) syncWallet()
+})
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && (durable || today() !== book.day)) syncWallet()
+})
+function midnight() {
+  const next = new Date()
+  next.setHours(24,0,0,100)
+  setTimeout(() => { syncWallet(); midnight() }, Math.max(100,next-Date.now()))
+}
+midnight()
+
+
 function paint() {
+  paintWallet()
   for (const name of ['balance','wins','losses','draws','streak']) {
     $('#' + name).textContent = format(state[name])
   }
@@ -742,17 +1554,19 @@ function paint() {
     $('#delta').textContent = signed(entry.delta)
     $('#announcement').textContent = [
       'Round ' + entry.round, 'You chose ' + entry.player, 'The CPU chose ' + entry.cpu,
-      labels[entry.result], signed(entry.delta) + ' coins', 'Balance ' + format(state.balance) + ' coins',
-      !state.balance ? 'Out of coins. You can restart for free' :
-        entry.stake > state.balance ? 'Next bet ' + state.stake + ' coins' : ''
+      labels[entry.result], signed(entry.delta) + ' chips', 'Balance ' + format(state.balance) + ' chips',
+      winBonus ? '10 Star Coins earned' : '',
+      readyCoins() ? readyCoins() + ' Star Coins ready in Rewards' : '',
+      !state.balance ? 'Out of chips. You can restart for free' :
+        entry.stake > state.balance ? 'Next bet ' + state.stake + ' chips' : ''
     ].filter(Boolean).join('. ') + '.'
   }
 }
 
 function popCoins() {
   if (reduced.matches || document.hidden) return
-  const start = $('.payout .coin').getBoundingClientRect()
-  const end = $('.wallet .coin').getBoundingClientRect()
+  const start = $('.payout .chip').getBoundingClientRect()
+  const end = $('.wallet .chip').getBoundingClientRect()
   const x = start.x + start.width / 2, y = start.y + start.height / 2
   const dx = end.x + end.width / 2 - x, dy = end.y + end.height / 2 - y
   // Three staggered tokens arc from the payout back to the player's stack.
@@ -763,14 +1577,14 @@ function popCoins() {
   })
   for (let n = 0; n < 3; n++) {
     const coin = document.createElement('i')
-    coin.className = 'coin'
+    coin.className = 'chip'
     $('#burst').append(coin)
     coin.animate(path, {duration:480, delay:80 + n * 70, fill:'both'}).onfinish = () => coin.remove()
   }
 }
 
 function finishTurn() {
-  if (!busy) return
+  if (!busy || writing) return
   clearTimeout(revealTimer)
   clearTimeout(tickTimer)
   clearTimeout(resultTimer)
@@ -779,6 +1593,8 @@ function finishTurn() {
   $('#countdown').hidden = true
   $('.pad').removeAttribute('aria-busy')
   for (const hand of hands) hand.classList.remove('chosen')
+  // A reward or purchase in another tab may have landed during the countdown.
+  book = latest(today())
   paint()
   const {result} = state.history[0]
   if (result === 'win') popCoins()
@@ -802,10 +1618,18 @@ function reveal() {
 }
 
 function throwHand(button) {
-  if (busy || !state.balance || document.querySelector('dialog[open]')) return
+  if (busy || writing || !state.balance || document.querySelector('dialog[open]')) return
   busy = true
+  $('.pad').setAttribute('aria-busy','true')
   state = play(state, button.dataset.hand, randomMove())
   save()
+  updateWallet((wallet,day) => creditRound(wallet,state.history[0],day), (previous) => {
+    winBonus = book.coins > previous.coins
+    beginThrow(button, previous)
+  })
+}
+function beginThrow(button, previous) {
+  showLook(previous)
   $('#round').textContent = String(count()).padStart(2, '0')
   pose('rock','rock')
   $('#burst').replaceChildren()
@@ -816,7 +1640,6 @@ function throwHand(button) {
   arena.classList.add('charging')
   arena.dataset.result = ''
   button.classList.add('chosen')
-  $('.pad').setAttribute('aria-busy','true')
   effect('tick')
   if (!reduced.matches) tickTimer = setTimeout(() => {
     $('#countdown').textContent = '2'
@@ -864,10 +1687,12 @@ function showRecords() {
   $('.log').scrollTop = 0
 }
 $('#history').onclick = () => {
+  if (writing) return
   finishTurn()
   showRecords()
 }
 $('#help').onclick = () => {
+  if (writing) return
   finishTurn()
   for (const field of all('.amount')) field.textContent = state.balance ? state.stake : fresh().stake
   $('#guide').showModal()
@@ -879,10 +1704,11 @@ $('#cancel').onclick = () => $('#confirm').close()
 function restart() {
   for (const dialog of all('dialog[open]').reverse()) dialog.close()
   state = fresh()
+  winBonus = false
   save()
   $('#burst').replaceChildren()
   paint()
-  $('#announcement').textContent = 'New game. You have 1,000 coins.'
+  $('#announcement').textContent = 'New game. You have 1,000 match chips. Star Coins and gear kept.'
   hands[0].focus({preventScroll:true})
   effect('tick')
 }
