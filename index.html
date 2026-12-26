@@ -136,7 +136,8 @@ footer{border-top:2px solid;gap:clamp(18px,2.5vw,40px);height:clamp(58px,8.4svh,
 #history{margin-left:auto;gap:.45em;font-weight:800;line-height:1.3;height:100%}
 #history svg{width:1.15em}
 @media (hover:hover){
-  .tools button:hover,.chips button:enabled:hover,.gold:hover{background:var(--yellow);transform:translateY(-2px)}
+  .tools button:hover,.chips button:enabled:hover{background:var(--yellow);transform:translateY(-2px)}
+  .gold:enabled:hover{background:var(--yellow);filter:brightness(1.06)}
   .key:hover{background:var(--yellow);transform:translateY(-5px) rotate(-1deg);box-shadow:4px 9px var(--ink)}
   .key:last-child:hover{transform:translateY(-5px) rotate(1deg)}
   .reset:hover,.close:hover,#history:hover{color:var(--blue)}
@@ -600,7 +601,7 @@ footer #history{margin-left:0}
 #studio{width:min(540px,94vw);max-height:92dvh;overflow:hidden}
 .studioFrame{display:flex;flex-direction:column;max-height:calc(92dvh - 6px)}
 .studioHead,.studioNav,.studioBody{padding-inline:clamp(15px,4.5vw,25px)}
-.studioHead,.studioNav,.studioHead h2,.edition,#gearList button,#gearList strong,.splitBand,#studio :is(#personalSplit,#supplyNow,#supplyNext,#allocation)>div{display:flex;align-items:center}
+.studioHead,.studioNav,.studioHead h2,.edition,#gearList button,#gearList strong,.splitBand,#studio :is(#personalSplit,#poolMath,#supplyNow,#supplyNext,#allocation)>div{display:flex;align-items:center}
 .studioHead,.studioNav{background:var(--sea);flex:none}
 .studioHead{padding-block:14px 7px;gap:10px}
 .studioHead h2{font-size:clamp(25px,6.7vw,34px);gap:.23em}
@@ -661,8 +662,8 @@ footer #history{margin-left:0}
 .splitBand b{width:50%;text-align:center;background:#bd4228;padding:7px 0}
 .splitBand b+b{background:var(--blue);width:30%}
 .splitBand b:last-child{background:#12644d;width:20%}
-#studio :is(#personalSplit,#supplyNow,#supplyNext,#allocation)>div{justify-content:space-between;gap:6px;padding:6px 0;font-size:15px;border-bottom:1px solid #d8ceb2}
-#studio :is(#personalSplit,#supplyNow,#supplyNext,#allocation) b{font:500 14px var(--type)}
+#studio :is(#personalSplit,#poolMath,#supplyNow,#supplyNext,#allocation)>div{justify-content:space-between;gap:6px;padding:6px 0;font-size:15px;border-bottom:1px solid #d8ceb2}
+#studio :is(#personalSplit,#poolMath,#supplyNow,#supplyNext,#allocation) b{font:500 14px var(--type)}
 #supplyNow div:first-child{background:#e5f6e9}
 #threeLedger>div{display:grid;grid-template-columns:1fr auto;gap:3px;padding:11px 0;border-top:1px dashed #8d826e}
 #threeLedger small{grid-column:1/-1;color:#584c3a;font-size:14px}
@@ -783,6 +784,189 @@ footer #history{margin-left:0}
   .studioHead h2{font-size:23px}
   .studioBody{padding-top:12px}
   .choices button{padding-block:6px}
+}
+.poolInput{display:grid;gap:6px;margin:14px 0;font-size:15px;font-weight:800}
+#poolDemand{min-width:0;width:100%;padding:8px;border:2px solid;border-radius:6px;outline-offset:2px;background:#fff9e9;color:var(--ink);font:600 16px barlow}
+#poolMath>div:nth-child(3){background:#dcf5e8}
+#poolInfo,#personalSplit+.caption{margin-top:10px}
+#rushCard{padding:13px 16px;margin-top:16px;background:#f7eccc;border:2px solid;border-radius:8px}
+#studio #rushCard h4{margin-top:0}
+#rushFromStudio{width:100%;margin-block:11px}
+#rushFromStudio:disabled{opacity:.68;background:#f8f2df;box-shadow:none}
+#studio #rushNote{text-align:center}
+#studio #gearList+ .caption{font-size:14px}
+
+#ot-medal-run{display:grid;justify-items:center;box-sizing:border-box;padding:0 0 10px;font-family:Arial,Helvetica,sans-serif}
+#ot-medal-run *{box-sizing:border-box}
+#ot-medal-run .ot-machine{
+ --ink:#1e1b22;--cream:#fff4d0;--gold:#ffbc26;
+ --red:#df3c25;--body:#f55633;--case:#152e43;
+ container-type:inline-size;position:relative;width:100%;isolation:isolate;overflow:hidden;
+ border:3px solid var(--ink);border-radius:25px 25px 19px 19px;background:var(--body);
+ box-shadow:inset 0 4px #ffffff75,inset 5px 0 #ffffff24,inset -6px 0 #66191255,0 6px #721d18,0 9px var(--ink),0 14px 20px #17131f32;
+ color:var(--ink);user-select:none
+}
+#ot-medal-run h2{margin:0;white-space:nowrap;font:italic 1000 8.1cqw/1 Arial,sans-serif;letter-spacing:-.075em;transform:skew(-6deg) rotate(-5deg);color:var(--cream);text-shadow:.05em .07em var(--ink),.06em .1em var(--ink)}
+#ot-medal-run .ot-decal{display:grid;grid-template-columns:23% 1fr 23%;padding:3.3cqw 4cqw 2.6cqw;align-items:center;text-align:center}
+#ot-medal-run .ot-title small{display:inline-block;background:var(--cream);font:bold max(10px,2.45cqw)/1.25 'Courier New',monospace;letter-spacing:.14em;transform:skew(-7deg);padding:.2em .7em .12em;margin-top:1.45cqw}
+#ot-medal-run .ot-meter{background:var(--cream);border:2px solid;border-radius:6px;box-shadow:0 2px #76251b;padding:1cqw}
+#ot-medal-run .ot-meter b{display:block;font:900 max(10px,2.45cqw)/1 Arial,sans-serif;padding-bottom:.65cqw;letter-spacing:.08em}
+#ot-medal-run .ot-meter span{display:block;background:#12151b;border-radius:3px;padding:.5cqw;color:#84fcd7;font:bold 6.2cqw/1 'Courier New',monospace;letter-spacing:.06em;font-variant-numeric:tabular-nums;border:1px solid #090f14}
+#ot-medal-run #ot-bank{color:#ffd467}
+#ot-medal-run .ot-glass{margin:0 3.3cqw;background:radial-gradient(circle at 50% 10%,#26475c,transparent 62%),var(--case);position:relative;display:grid;place-items:center;border:3px solid var(--ink);border-radius:13px;padding:1.5cqw;overflow:hidden;box-shadow:inset 0 5px 9px #020815ac,0 2px #ffa17b}
+#ot-medal-run .ot-glass:before{content:"";position:absolute;inset:0;background:radial-gradient(#ffffff24 .7px,transparent .9px) 0 0/5px 5px}
+#ot-medal-run .ot-beam{position:absolute;left:-4%;top:35%;width:34%;height:24%;background:linear-gradient(#ffd046 0 20%,transparent 20% 28%,#ff7041 28% 55%,transparent 55% 63%,#f8422e 63%);transform:skewY(28deg)}
+#ot-medal-run .ot-beam.right{left:auto;right:-4%;transform:skewY(-28deg)}
+#ot-medal-run .ot-bolt{position:absolute;width:2.4cqw;aspect-ratio:1;border-radius:50%;background:linear-gradient(130deg,#fbf5d6 15%,#999 44%,#333 44% 56%,#e7dabc 56%,#83725e);box-shadow:0 1px 3px #000;left:2.1cqw;top:2.1cqw}
+#ot-medal-run .ot-bolt:nth-of-type(even){right:2.1cqw;left:auto}
+#ot-medal-run .ot-bolt:nth-of-type(n+3){bottom:2.1cqw;top:auto}
+#ot-medal-run .ot-wheel{position:relative;width:65cqw;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from 15deg,#30495a 0 1deg,#112437 1deg 30deg);box-shadow:0 0 0 .7cqw var(--gold),0 0 0 1.4cqw var(--ink),inset 0 0 0 .7cqw #fff5c4;display:grid;place-items:center;margin:1.5cqw 0}
+#ot-medal-run .ot-screen{position:relative;background:radial-gradient(#dc301820 1px,transparent 1px) 0 0/4px 4px,#1d1117;width:60%;aspect-ratio:1;border:1cqw solid #5f5544;box-shadow:0 0 0 .5cqw #0d1620,inset 0 0 4cqw #03040b;border-radius:100%;display:flex;flex-direction:column;gap:.75cqw;align-items:center;justify-content:center;color:#ffb75d;font:bold max(11px,3.1cqw)/1.05 'Courier New',monospace;letter-spacing:.05em}
+#ot-medal-run .ot-dial{position:absolute;inset:0}
+#ot-medal-run #ot-display{width:51%;aspect-ratio:1;display:block;color:#ff583c;filter:drop-shadow(0 0 2px #ff3826aa)}
+#ot-medal-run #ot-caption{font-size:max(10px,2.8cqw);color:#fff3b9;letter-spacing:.03em}
+#ot-medal-run .ot-wheel .ot-lamp{position:absolute;transform:translate(-50%,-50%);width:15.2%;aspect-ratio:1;border-radius:50%;font:900 5.5cqw/1 Arial,sans-serif;display:grid;place-items:center;background:#f6d49d;color:var(--ink);box-shadow:inset 0 -.7cqw #9f6e42,inset 0 .5cqw #fff5bb,0 0 0 .55cqw #050c15;letter-spacing:-.045em}
+#ot-medal-run .ot-lamp[data-value="2"]{background:#85cfed;box-shadow:inset 0 -.7cqw #437c98,inset 0 .55cqw #cdeefc,0 0 0 .55cqw #050c15}
+#ot-medal-run .ot-lamp[data-value="3"]{background:#88e2b6;box-shadow:inset 0 -.7cqw #41826f,inset 0 .55cqw #b9f4c9,0 0 0 .55cqw #050c15}
+#ot-medal-run .ot-lamp[data-value="6"]{background:#fd7654;box-shadow:inset 0 -.7cqw #c34025,inset 0 .55cqw #ffbd80,0 0 0 .55cqw #050c15}
+#ot-medal-run .ot-dial .ot-lamp.lit{background:#fffbd6;color:#981b0c;box-shadow:0 0 0 .8cqw #fff259,0 0 2cqw 1cqw #ff9f1a,0 0 4cqw 1.4cqw #ff4519;z-index:1}
+#ot-medal-run .ot-dial .ot-lamp.lit:after{content:"";position:absolute;top:-5%;right:-9%;width:25%;aspect-ratio:1;border-radius:50%;background:#ff552f;border:1px solid white}
+#ot-medal-run .ot-console{margin:2.8cqw 0 0;background:var(--cream);box-shadow:inset 0 .7cqw #fffdf6,inset 0 -1.5cqw #d0aa7b;border-block:2px solid var(--ink);padding:2cqw 7cqw 3.5cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:4cqw}
+#ot-medal-run .ot-console button,#ot-medal-run #ot-audio{font:900 max(11px,3.1cqw)/1.08 Arial,sans-serif;text-transform:uppercase;letter-spacing:.015em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4cqw;color:var(--ink);background:none;border:0;padding:0;touch-action:manipulation}
+#ot-medal-run [data-pick]{--cap:#fb6746;--lip:#b0321b}
+#ot-medal-run [data-pick="1"]{--cap:#ffca43;--lip:#c07a1c}
+#ot-medal-run [data-pick="2"]{--cap:#63dccc;--lip:#318880}
+#ot-medal-run [data-pick] span{display:grid;place-items:center;width:14.5cqw;aspect-ratio:1;border:1px solid #171823;border-radius:50%;background:radial-gradient(ellipse at 30% 0%,#fff7,transparent 62%),var(--cap);box-shadow:inset 0 .8cqw #ffffff8c,inset 0 -1cqw #0001,0 1cqw var(--lip),0 1.4cqw 0 .7cqw #221e26,0 2cqw 2cqw #0004;transition:transform .07s}
+#ot-medal-run [data-pick]:is(:active,.pressed) span{transform:translateY(1cqw);box-shadow:inset 0 1cqw #0002,0 .5cqw 0 .7cqw #221e26,0 0 3cqw #ff9b06}
+#ot-medal-run [data-pick] svg{display:block;width:75%;aspect-ratio:1}
+#ot-medal-run .ot-base{display:grid;grid-template-columns:1fr 59% 1fr;align-items:center;justify-items:center;background:linear-gradient(#a6281d,#c93a29 24%,var(--red));padding:2.3cqw 2cqw 3.2cqw}
+#ot-medal-run .ot-grille{width:61%;height:8cqw;background:repeating-linear-gradient(90deg,#5b1b1a 0 14%,#f8784d 14% 19%,transparent 19% 29%);border-radius:10%}
+#ot-medal-run .ot-chute{width:100%;height:13cqw;position:relative;border:2px solid #0d0d13;border-radius:6px 6px 12px 12px;overflow:hidden;background:linear-gradient(#11141c 45%,#343745 85%,#17161a);box-shadow:inset 0 0 0 .7cqw #42424b,0 .5cqw #ff9468}
+#ot-medal-run .ot-slot{position:absolute;width:52%;top:9%;left:24%;height:15%;background:#070711;border-bottom:1px solid #67574a;border-radius:14px}
+#ot-medal-run .ot-chute:after{content:"";position:absolute;bottom:0;left:0;right:0;height:13%;background:#383b43;border-top:1px solid #828692}
+#ot-medal-run .ot-piece{display:grid;place-items:center;position:absolute;bottom:9%;width:13%;aspect-ratio:1;color:#99651a;background:linear-gradient(135deg,#fffebb,#ffc33f 55%,#fca626);border-radius:100%;box-shadow:0 .5cqw #8b560e,inset 0 0 0 .5cqw #ffdf76,inset 0 0 0 .78cqw #cc8820;font-size:4.4cqw;text-shadow:0 1px #ffdb7a}
+#ot-medal-run #ot-audio{width:44px;height:44px;color:#fff4d0;filter:drop-shadow(0 2px #762019)}
+#ot-medal-run #ot-audio[aria-pressed="false"] .on,#ot-medal-run #ot-audio[aria-pressed="true"] .off{display:none}
+#ot-medal-run #ot-live{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(prefers-reduced-motion:reduce){#ot-medal-run [data-pick] span{transition:none}}
+#arcade{
+  position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;min-height:100vh;min-height:100svh;
+  padding:max(env(safe-area-inset-top),10px) 0 max(env(safe-area-inset-bottom),10px);
+  background:radial-gradient(ellipse 70% 85% at 50% 44%,#fff9e9,#f5ecd3 76%,#ece1c4);
+}
+#arcade::before{position:absolute;inset:0;content:"";pointer-events:none;z-index:-2;
+  background:radial-gradient(#52402020 .72px,transparent .9px) 0 0/5px 5px;mask-image:linear-gradient(90deg,#000,transparent 42% 58%,#000)}
+#arcade::after{content:"";position:absolute;bottom:4%;width:60%;left:20%;height:10%;background:radial-gradient(ellipse,#3423112b,transparent 68%);z-index:-1}
+.cabLayout{width:min(93vw,clamp(340px,55svh,580px));position:relative}
+.cabBackdrop{width:100%;position:absolute;inset:0;z-index:-1;pointer-events:none}
+.cabBackdrop>div{position:absolute;width:min(43vw,74svh);top:49%;transform:translateY(-50%);color:var(--blue)}
+.cabBackdrop svg{width:100%;overflow:visible;rotate:-8deg}
+#cabLeft{right:calc(50% + min(31svh,334px))}
+#cabRight{left:calc(50% + min(31svh,334px));color:var(--red);scale:-1 1}
+#arcade .cabBackdrop>div::after{content:"";background:var(--ink);height:30%;width:12%;position:absolute;right:1%;top:-7%;clip-path:polygon(38% 80%,68% 6%,84% 13%,38% 80%,99% 46%,100% 60%,38% 80%,4% 78%,0 18%,14% 20%,4% 78%)}
+.cabBar,.cabNav{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:clamp(15px,1.95svh,21px)}
+.cabBar{margin-bottom:8px}
+.cabBar button,.cabNav button{min-height:40px;display:flex;align-items:center;justify-content:center;gap:.33em}
+.cabBar button:hover{color:var(--blue)}
+.cabBar svg{width:1.15em}
+#cabScore{font:500 clamp(12px,1.6svh,16px)/1 var(--type);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#998b72}
+#arcadeHelp{border:2px solid;border-radius:100%;min-height:0;width:32px;height:32px;font:800 22px var(--display);position:relative}
+#arcadeHelp:before{position:absolute;content:'';inset:-6px}
+.cabNav{margin-top:clamp(13px,2svh,23px)}
+.cabNav button{border:2px solid;border-radius:9px;box-shadow:2px 3px var(--ink);background:var(--white);font-size:clamp(14px,1.85svh,19px);flex:1;white-space:nowrap;min-height:clamp(42px,5svh,56px);padding:4px}
+.cabNav button:hover{translate:0 -2px}
+.cabNav button:active{translate:1px 2px;box-shadow:none}
+#arcadeSpeed{flex:1.54;background:var(--yellow)}
+#arcadeSpeed svg{width:1.15em;rotate:6deg}
+#cabFoot{font:500 clamp(11px,1.4svh,15px)/1.4 var(--type);min-height:1.4em;text-align:center;margin-top:13px;color:#5c4e3b}
+#ot-medal-run .ot-meter:hover{background:#fffdf0}
+#ot-medal-run .ot-meter:focus-visible,#ot-medal-run #ot-audio:focus-visible{outline-color:var(--white);outline-offset:2px}
+#ot-medal-run .ot-meter span{font-size:min(6cqw,var(--digits,6cqw));line-height:6cqw;white-space:nowrap;letter-spacing:0}
+#ot-medal-run .ot-title h2{display:block;font:italic 900 8.4cqw/1 var(--display);letter-spacing:-.04em}
+#ot-medal-run .ot-console button{font:800 max(14px,4cqw)/1 var(--display);padding-bottom:.3cqw}
+#ot-medal-run .ot-console button:hover span{filter:brightness(1.08)}
+#ot-medal-run .ot-console button[aria-disabled=true]{cursor:default}
+#ot-medal-run .ot-console button:focus-visible{outline-offset:1px}
+#ot-medal-run .ot-decal{align-items:center}
+#ot-medal-run .ot-title small{max-width:100%;font-size:max(10px,2.5cqw)}
+#arcade[data-theme=neon] .ot-machine{--body:#5665d9;--red:#5e36b1;--gold:#ffe461;--case:#26204a;box-shadow:inset 0 4px #ffffff75,0 6px #312766,0 9px var(--ink),0 12px 32px #5e40d044}
+#arcade[data-theme=neon] .ot-base{background:linear-gradient(#2f265d,#6749cf)}
+#arcade[data-theme=neon] .ot-screen{background:#0c0a29}
+#arcade[data-theme=neon] #ot-display{color:#44ffe1;filter:drop-shadow(0 0 3px #72fff5)}
+#arcade[data-theme=neon] .ot-beam{filter:hue-rotate(210deg)}
+#arcade[data-theme=neon] .lit{background:#ecffff;box-shadow:0 0 0 .75cqw aqua,0 0 2cqw 1cqw #00badd,0 0 5cqw 2cqw #c900ff}
+#arcade[data-theme=sunset] .ot-glass{background:var(--sunset)}
+#arcade[data-theme=sunset] .ot-beam{display:none}
+#arcade[data-theme=sunset] .ot-machine{--body:#e97147}
+#arcadeGuide p+p,#speedDialog p+p{margin-top:12px}
+.payoutTable{display:grid;grid-template-columns:2fr repeat(4,1fr);margin:12px 0;text-align:center;border:2px solid;border-radius:8px;overflow:hidden}
+.payoutTable>*{padding:6px 0}
+.payoutTable b{background:var(--yellow)}
+#arcadeScores .log>div{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #d3c9ad;padding-block:9px;font-size:15px}
+#arcadeScores .log small{color:var(--deep);font-weight:800}
+#speedStart{width:100%;margin-top:12px}
+.speedStats{border-block:1px dashed #967756;margin:14px 0;padding:12px 0;font-weight:800}
+#speedSequence{position:absolute;top:57%;left:50%;translate:-50% -50%;width:93%;display:flex;align-items:center;justify-content:center;gap:1cqw;z-index:3;padding:2cqw;background:#0b1825f7;border:2px solid;border-radius:10px}
+#speedSequence span{flex:1;text-align:center;font:800 4.9cqw/1.45 var(--display);background:#fff3ce;border-radius:5px;white-space:nowrap}
+#speedSequence [data-state=next]{background:#ffbd20}
+#speedSequence [data-state=done]{background:#76e7be}
+.neonArt,#sample[data-theme=neon]{background:repeating-linear-gradient(135deg,#262154 0 13px,#7d64ef 13px 21px,#50eece 21px 27px,#262154 27px 32px)}
+#sample[data-theme=neon] svg{display:none}
+#arcade .ot-console{position:relative}
+#arcade .ot-console::after{position:absolute;content:"";inset:0;background:radial-gradient(#421e120a .9px,transparent 1px) 0 0/4px 4px;pointer-events:none}
+#backArcade{font-weight:800;border-bottom:2px solid;margin-left:10px}
+#backArcade:hover{color:var(--blue)}
+#arcade[aria-busy=true] :is(.cabBar,.cabNav,.ot-meter){opacity:.8}
+#arcade .ot-meter:disabled{opacity:.92}
+#arcade:has(#speedSequence:not([hidden])) .ot-meter:disabled{opacity:1}
+#arcade:not([data-result=""])[data-result] .cabBackdrop>div::after{display:none}
+@media(prefers-reduced-motion:no-preference){
+  #arcade.winding .cabBackdrop svg{animation:ot-wind .18s ease-in-out 2;transform-origin:20% 55%}
+  @keyframes ot-wind{50%{transform:rotate(-10deg) translateX(-3%)}}
+}
+#arcade .ot-title:has(#machinePlate) small{position:relative}
+#arcade:not([data-flag=""]) #machinePlate:after{content:'';position:absolute;top:-.1em;left:105%;width:1.4em;height:1.2em;background:linear-gradient(90deg,#151626 14%,var(--flag,#166888) 15%);clip-path:polygon(0 0,100% 10%,75% 50%,100% 90%,0 100%)}
+#arcade[data-flag=bolt]{--flag:#f7cf3c}
+#arcade[data-flag=bloom]{--flag:#ac205d}
+@media(max-width:520px){
+  footer #earn span,footer #earn svg{display:none}
+  footer #earn{font-size:12px;padding-inline:5px}
+  footer #backArcade{font-size:13px}
+}
+@media(max-width:800px),(max-aspect-ratio:11/10){
+  .cabBackdrop{display:none}
+  .cabLayout{width:min(92vw,clamp(320px,56svh,570px))}
+}
+@media(max-width:600px){
+  .cabNav button{font-size:clamp(13px,3.8vw,17px)}
+  .cabNav{gap:7px}
+  .cabLayout{width:min(92vw,clamp(286px,53svh,500px))}
+  .cabBar{margin-bottom:7px}
+  #backArcade{font-size:14px;margin-left:0}
+}
+@media(max-height:680px){
+  #arcade{padding-block:5px}
+  .cabBar{margin-bottom:3px}
+  .cabNav{margin-top:9px}
+  #cabFoot{margin-top:9px}
+}
+@media(max-height:550px) and (orientation:landscape){
+  .cabLayout{width:clamp(210px,62svh,320px)}
+  .cabBar,.cabNav{position:absolute;top:50%;translate:0 -50%;flex-direction:column;gap:16px;width:clamp(104px,21vw,140px);margin:0}
+  .cabBar{right:calc(100% + 15px)}
+  .cabNav{left:calc(100% + 15px)}
+  .cabNav button{width:100%;font-size:14px}
+  .cabBackdrop{display:none}
+  #cabFoot{font-size:10px}
+  #ot-medal-run .ot-console button{font-size:12px}
+  #ot-medal-run .ot-title small{font-size:8px}
+  #ot-medal-run .ot-meter b{letter-spacing:0;font:800 max(9px,3.3cqw)/1 var(--display)}
+  #ot-medal-run .ot-title h2{font-size:9.2cqw}
+  #ot-medal-run .ot-console button span{width:16.5cqw}
+  #ot-medal-run .ot-base{padding:1cqw}
+  #ot-medal-run #ot-audio{height:12cqw}
+  #cabFoot{position:absolute;top:81%;right:calc(100% + 12px);width:min(125px,22vw)}
+  #ot-medal-run #ot-caption,#ot-medal-run #ot-status{font-size:9px}
 }
 </style>
 </head>
@@ -1026,7 +1210,101 @@ footer #history{margin-left:0}
 </defs>
 </svg>
 
-<div class="sheet">
+<main id="arcade" aria-label="On Three! Rock Paper Scissors">
+  <div class="cabBackdrop" aria-hidden="true">
+    <div id="cabLeft" data-kit="home"><svg viewBox="0 0 600 320" aria-hidden="true">
+  <use href="#sleeve"/><use href="#cuff"/><use class="throw" href="#rock"/>
+</svg></div>
+    <div id="cabRight"><svg viewBox="0 0 600 320" aria-hidden="true">
+  <use href="#sleeve"/><use href="#cuff"/><use class="throw" href="#rock"/>
+</svg></div>
+  </div>
+  <div class="cabLayout">
+    <div class="cabBar">
+      <button id="arcadeClassic"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="m8 4-6 6 6 6M2 10h20" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Classic</button>
+      <button id="cabScore" aria-haspopup="dialog">W 0 · D 0 · L 0</button>
+      <button id="arcadeHelp" aria-label="How to play" aria-haspopup="dialog">?</button>
+    </div>
+    <div id="ot-medal-run" lang="en">
+  <section class="ot-machine" aria-label="On Three! Medal arcade">
+    <div class="ot-decal">
+      <button type="button" class="ot-meter" id="arcadeThree" aria-haspopup="dialog"><b>THREE</b><span id="ot-total">000</span></button>
+      <div class="ot-title"><h2>On Three!</h2><small id="machinePlate">FREE PLAY</small></div>
+      <button type="button" class="ot-meter" id="arcadeMedals" aria-haspopup="dialog"><b>MEDALS</b><span id="ot-bank">000</span></button>
+    </div>
+    <div class="ot-glass">
+      <div class="ot-beam"></div>
+      <div class="ot-beam right"></div>
+      <div class="ot-wheel" aria-hidden="true">
+        <div class="ot-dial"></div>
+        <div class="ot-screen">
+          <div id="ot-status">READY</div>
+          <svg id="ot-display" viewBox="0 0 170 170"></svg>
+          <div id="ot-caption">PICK A HAND</div>
+        </div>
+      </div>
+      <span class="ot-bolt"></span><span class="ot-bolt"></span><span class="ot-bolt"></span><span class="ot-bolt"></span>
+    </div>
+    <div id="speedSequence" hidden></div>
+    <div class="ot-console" role="group" aria-label="Choose your hand">
+      <button type="button" data-pick="0" aria-keyshortcuts="1" aria-label="Scissors"><span><svg viewBox="0 0 170 170" aria-hidden="true"></svg></span>Scissors</button>
+      <button type="button" data-pick="1" aria-keyshortcuts="2" aria-label="Rock"><span><svg viewBox="0 0 170 170" aria-hidden="true"></svg></span>Rock</button>
+      <button type="button" data-pick="2" aria-keyshortcuts="3" aria-label="Paper"><span><svg viewBox="0 0 170 170" aria-hidden="true"></svg></span>Paper</button>
+    </div>
+    <div class="ot-base">
+      <div class="ot-grille"></div>
+      <div class="ot-chute" aria-hidden="true"><div class="ot-slot"></div><div id="ot-tray"></div></div>
+      <button type="button" id="ot-audio" aria-label="Sound effects" aria-pressed="false">
+        <svg aria-hidden="true" viewBox="0 0 28 24" width="22" height="20"><path fill="currentColor" d="M1 8h5l8-7v22l-8-7H1Z"/><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"><path class="off" d="m19 8 7 8m-7 0 7-8"/><path class="on" d="M18 7q6 5 0 10M22 3q9 9 0 18"/></g></svg>
+      </button>
+    </div>
+    <div id="ot-live" role="status" aria-live="polite"></div>
+  </section>
+</div>
+
+    <div class="cabNav">
+      <button id="arcadeShop" aria-haspopup="dialog"><i class="coin"></i> Shop</button>
+      <button id="arcadeSpeed" aria-haspopup="dialog"><svg viewBox="0 0 23 28" aria-hidden="true"><path stroke="currentColor" stroke-linejoin="round" stroke-width="2" fill="#ff5425" d="M11 2h10l-8 10h8L4 26l6-11H2Z"/></svg>Speed Round</button>
+      <button id="cabGear" aria-haspopup="dialog"><i class="medal"></i> Gear</button>
+    </div>
+    <p id="cabFoot"></p>
+  </div>
+</main>
+<dialog id="arcadeGuide" aria-labelledby="arcadeGuideTitle">
+  <div class="box">
+    <div class="title"><h2 id="arcadeGuideTitle">How to play</h2><button autofocus class="close" aria-label="Close"></button></div>
+    <div class="rules">
+      <p>Pick <b>1 Scissors</b>, <b>2 Rock</b> or <b>3 Paper</b>. Rock beats scissors, scissors beat paper and paper beats rock.</p>
+      <p>The CPU picks at random. The moving lights show the result. Timing your tap won’t change the odds.</p>
+      <p><i class="medal"></i> <b>+1 THREE</b> for each of your first 10 wins per day across Arcade and Classic. Resets at 00:00 UTC. Play a Speed Round for 1 THREE or spend it on gear.</p>
+      <p><i class="coin"></i> <b>Every Arcade win spins the lights.</b> All 12 stops are equally likely. Draws and losses pay nothing. Play again for free.</p>
+      <div class="payoutTable"><b>Medals</b><b>1</b><b>2</b><b>3</b><b>6</b><span>Stops</span><span>6</span><span>3</span><span>2</span><span>1</span></div>
+      <p>Tap the counters for your balance and history. Your old Star Coins carry over as medals, one for one. Classic keeps your chip match and any unused hint.</p>
+      <p class="note">Saved in this browser only. No real tokens, payments or cash value.</p>
+    </div>
+  </div>
+</dialog>
+<dialog id="arcadeScores" aria-labelledby="arcadeScoreTitle">
+ <div class="box">
+  <div class="title"><h2 id="arcadeScoreTitle">Arcade history</h2><button class="close" autofocus aria-label="Close"></button></div>
+  <p id="scoreTotals"></p><p id="scoreBadges"></p>
+  <p class="note">Last 20 rounds · You vs CPU</p>
+  <div id="scoreRows" class="log"></div>
+ </div>
+</dialog>
+<dialog id="speedDialog" aria-labelledby="speedTitle">
+ <div class="box">
+  <div class="title"><h2 id="speedTitle">Speed Round</h2><button class="close" autofocus aria-label="Close"></button></div>
+  <p><b>Three hands. Five seconds.</b> Match the sequence from left to right. Tap the buttons or use keys 1, 2 and 3.</p>
+  <p>One wrong hand or running out of time ends the challenge. Clear all three for a badge and a new time to beat.</p>
+  <div class="speedStats" id="speedStats"></div>
+  <p id="speedAmount" role="status"></p>
+  <button class="gold" id="speedStart">Spend 1 THREE &amp; start</button>
+  <p class="note">0.5 burned · 0.3 to rewards · 0.2 to creators. This challenge gives no extra THREE or medals.</p>
+ </div>
+</dialog>
+
+<div class="sheet" hidden>
   <header>
     <h1 aria-label="On Three! · Rock Paper Scissors"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 565 155" aria-hidden="true">
   <defs>
@@ -1168,10 +1446,11 @@ footer #history{margin-left:0}
       <svg viewBox="0 0 24 27" aria-hidden="true"><path fill="#f15132" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M11 1C16 5 21 9 22 16A10 10 0 1 1 2 16Q2 11 6 8Q6 13 9 13C12 10 13 6 11 1Z"/><path fill="#ffd057" stroke="currentColor" stroke-width="1.5" d="M14 13C14 17 9 16 8 21Q8 25 12 25Q19 24 14 13Z"/></svg>
       Streak <b id="streak">0</b>
     </div>
+    <button id="backArcade">Arcade</button>
     <button id="earn" class="earn" aria-haspopup="dialog">
       <i class="coin"></i><strong id="coins">0</strong>
       <b id="instant" hidden>+10</b>
-      <span id="earnLabel">Rewards</span>
+      <span id="earnLabel">Medals</span>
       <svg viewBox="0 0 8 12" aria-hidden="true"><path d="M1 1l5 5-5 5" stroke="currentColor" stroke-width="2.3" fill="none"/></svg>
     </button>
     <button id="history" aria-label="History"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.5 10A9 9 0 1 1 5 18M12 7v5l3 2"/></svg>History</button>
@@ -1198,6 +1477,12 @@ footer #history{margin-left:0}
         <h3 id="rewardTitle">Win a round, earn 1 THREE</h3>
         <div id="winStamps" aria-hidden="true"></div>
         <p id="rewardRule" class="caption"></p>
+        <div id="rushCard">
+          <h4>Speed Round</h4>
+          <p>Match three hands in five seconds.</p>
+          <button class="gold" id="rushFromStudio">Speed Round · 1 THREE</button>
+          <p class="caption" id="rushNote"></p>
+        </div>
         <div class="hintCard">
           <div class="hintPoster" aria-hidden="true">
             <svg viewBox="0 0 240 120">
@@ -1212,7 +1497,7 @@ footer #history{margin-left:0}
               <circle cx="130" cy="60" r="8" fill="#fff9e9"/>
             </svg>
           </div>
-          <div><h4>Next round hint</h4><p id="hintRule">Find out which hand the CPU won’t play. Your next throw uses the hint, even on a draw.</p></div>
+          <div><h4>Classic hint</h4><p id="hintRule">Find out which hand the CPU won’t play. Your next throw uses the hint, even on a draw.</p></div>
         </div>
         <button class="gold" id="buyHint" aria-describedby="hintRule hintCost" disabled>Spend 1 THREE on a hint</button>
         <p class="caption" id="hintCost"></p>
@@ -1234,13 +1519,24 @@ footer #history{margin-left:0}
         <h3 id="spentTitle">Your purchases</h3>
         <div class="splitBand"><b>50%</b><b>30%</b><b>20%</b></div>
         <div id="personalSplit"></div>
-        <h4>Supply now</h4>
+        <p class="caption">This is your local game ledger. Spending medals does not affect THREE.</p>
+        <h4>Monthly token model</h4>
+        <p class="caption">A separate simulation. Game credits cannot be exchanged for tokens. Change total monthly wins to compare outcomes.</p>
+        <label class="poolInput">Eligible wins across all players
+          <select id="poolDemand">
+            <option value="10000">10,000 · occasional</option>
+            <option value="300000" selected>300,000 · daily</option>
+            <option value="3000000">3,000,000 · maximum play</option>
+          </select>
+        </label>
+        <div id="poolMath" aria-live="polite"></div>
+        <p class="caption" id="poolInfo"></p>
+        <h4>Model at month start</h4>
         <div id="supplyNow"></div>
         <details class="finePrint">
           <summary>Monthly forecast &amp; team limit</summary>
           <div id="supplyNext"></div>
-          <p id="poolInfo"></p>
-          <p>This simulation models 10,000 players and up to 20,000 THREE in other monthly purchases. Wins draw from the shared pool immediately. Other players share the remainder at month-end.</p>
+          <p>Example only. 10,000 players, 30 days and up to 20,000 in monthly token spending. Your monthly wins are included in the total. Each win has a maximum modeled weight of one. Past months assume full use of the available pool. This estimate has no cash value.</p>
           <p>The pool is capped at 60,000 THREE, the opening reserve and 70% of average spending over the last 3 completed months. Only available months count. The spending limit has a 10,000 floor for the first 3 months.</p>
           <p>No team payout for 12 months. In months 13–72, the team can receive up to 25,000 from the positive difference between 80% of spending and rewards. Unpaid amounts stay locked.</p>
         </details>
@@ -1251,7 +1547,7 @@ footer #history{margin-left:0}
         </details>
       </section>
       <section id="book" aria-label="THREE activity" hidden>
-        <h3>Token activity</h3>
+        <h3>THREE activity</h3>
         <div id="threeLedger"></div>
       </section>
       <p class="studioLegal">Local simulation · No real tokens, payments or cash value.</p>
@@ -1276,48 +1572,42 @@ footer #history{margin-left:0}
 <dialog id="club" aria-labelledby="clubTitle">
   <div class="box">
     <div class="clubHead">
-      <h2 id="clubTitle"><i class="coin"></i><span id="bank">0</span> Star Coins</h2>
+      <h2 id="clubTitle"><i class="coin"></i><span id="bank">0</span> Medals</h2>
       <button class="close" aria-label="Close" autofocus></button>
     </div>
-    <nav class="clubNav" aria-label="Star Coins">
-      <button data-panel="daily" aria-controls="daily">Rewards</button>
+    <nav class="clubNav" aria-label="Medals">
       <button data-panel="store" aria-controls="store">Shop</button>
       <button data-panel="activity" aria-controls="activity">Activity</button>
       <button id="studioLink" aria-haspopup="dialog">THREE</button>
     </nav>
     <div class="clubBody">
       <p id="notice" role="status" hidden></p>
-      <section id="daily" aria-label="Daily rewards">
-        <div class="eyeline"><h3>Daily goals</h3><span id="earned"></span></div>
-        <div id="goals"></div>
-        <button id="claim" class="gold"></button>
-        <div class="bonus">
-          <div><h3>Win bonus</h3><p>+10 automatically on each of your first 5 wins today.</p></div>
-          <div id="stamps"></div>
-        </div>
-        <p class="fine">Claim by local midnight. Chips stay in the match. Spend Star Coins on sleeves and arenas.</p>
-      </section>
       <section id="store" aria-label="Coin shop" hidden>
-        <div class="eyeline"><h3>Sleeves</h3><span id="collection"></span></div>
+        <button class="feature" id="neon" data-product="neon">
+          <span class="neonArt" aria-hidden="true"></span>
+          <span><b>Neon Pop</b><small>Arcade lights &amp; sound · 10 rounds</small></span>
+          <strong id="neonLabel"></strong>
+        </button>
+        <div class="eyeline" style="margin-top:18px"><h3>Classic sleeves</h3><span id="collection"></span></div>
         <div id="racks"></div>
         <button id="ticket" class="feature" data-product="night">
           <span class="nightArt" aria-hidden="true"></span>
-          <span><b>Night Shift</b><small>Night arena · 10 rounds</small></span>
+          <span><b>Night Shift</b><small>Classic · 10 rounds</small></span>
           <strong id="ticketLabel"></strong>
         </button>
         <button id="pack" class="feature" data-product="club">
           <span class="goldArt" data-kit="club" aria-hidden="true"><svg viewBox="0 0 600 320" aria-hidden="true">
   <use href="#sleeve"/><use href="#cuff"/><use class="throw" href="#rock"/>
 </svg></span>
-          <span><b>Gold Rush</b><small>Collector’s set · Preview</small></span>
+          <span><b>Gold Rush</b><small>Classic · 3-round preview</small></span>
           <strong id="trialLabel"></strong>
         </button>
         <p class="fine">Looks only. Your odds and rewards stay the same.</p>
       </section>
-      <section id="activity" aria-label="Recent Star Coin activity" hidden>
-        <div class="eyeline"><h3>Coin activity</h3><span>Last 20 entries</span></div>
+      <section id="activity" aria-label="Recent Medal activity" hidden>
+        <div class="eyeline"><h3>Medal activity</h3><span>Last 20 entries</span></div>
         <div id="entries"></div>
-        <p class="fine">Star Coins stay in this browser. They have no cash value and can’t be bought or withdrawn.</p>
+        <p class="fine">Medals stay in this browser. They have no cash value and can’t be bought or withdrawn.</p>
       </section>
       <p id="storageWarning" hidden>Storage is blocked. Your coins and items will only last until you reload.</p>
     </div>
@@ -1346,9 +1636,9 @@ footer #history{margin-left:0}
       </ol>
       <div class="rewards"><span>Win <b>+<span class="amount"></span></b></span><span>Draw <b>0</b></span><span>Loss <b>−<span class="amount"></span></b></span></div>
       <p>A draw or loss ends your streak. Out of chips? Restart for free.</p>
-      <p class="earnRule"><i class="coin"></i> <b>Star Coins</b> unlock sleeves and arenas. Play all 3 hands, then open Rewards to claim enough for Mint Rally.</p>
+      <p class="earnRule"><i class="coin"></i> <b>Medals</b> unlock sleeves and arenas. Win in Arcade for medals. Classic pays match chips and shares your daily THREE limit.</p>
       <p class="earnRule"><i class="medal"></i> Earn <b>1 THREE per win</b> on your first 10 wins each UTC day. Spend 1 on a <b>Hint</b> to rule out one CPU hand next round, or save up for gear.</p>
-      <p class="note">Bigger bets earn no extra rewards. A restart keeps your THREE, hint, Star Coins, daily progress and gear. All currencies are simulated and have no cash value.</p>
+      <p class="note">Bigger bets earn no extra rewards. A restart keeps your THREE, hint, Medals, daily progress and gear. All currencies are simulated and have no cash value.</p>
     </div>
   </div>
 </dialog>
@@ -1372,7 +1662,7 @@ footer #history{margin-left:0}
 <dialog id="confirm" aria-labelledby="confirmTitle">
   <div class="box">
     <h2 id="confirmTitle">Reset game?</h2>
-    <p>Start over with 1,000 chips and clear your match stats. Keep your THREE, hint, Star Coins, daily goals and gear.</p>
+    <p>Start over with 1,000 chips and clear your match stats. Keep your THREE, hint, Medals, progress and gear.</p>
     <div class="buttons"><button id="cancel" autofocus>Cancel</button><button class="gold" id="restart">Reset</button></div>
   </div>
 </dialog>
@@ -1402,7 +1692,7 @@ export function choose(state, stake) {
   return stakes.includes(stake) && stake <= state.balance ? {...state, stake} : state
 }
 
-function settle(player, cpu, stake) {
+export function settle(player, cpu, stake) {
   const p = moves.indexOf(player), c = moves.indexOf(cpu)
   if (p < 0 || c < 0 || !stakes.includes(stake)) return null
   if (p === c) return {result: 'draw', delta: 0}
@@ -1487,7 +1777,11 @@ const dailyWinLimit = 5
 const ledgerLimit = 20
 const winLabel = 'Win bonus'
 const ticketLabel = 'Night Shift'
+export const medalSlots = Object.freeze([6,1,2,1,3,1,2,1,3,1,2,1])
+const neonLabel = 'Neon Pop'
+const medalLabel = n => 'Arcade · '+n+(n===1?' medal':' medals')
 const ledgerAmounts = new Map([
+  [neonLabel,-6], ...medalSlots.map(n=>[medalLabel(n),n]),
   [winLabel, 10], [ticketLabel, -ticketPrice],
   ...missions.map(m => [m.title, m.reward]),
   ...kits.filter(k => k.price).map(k => [k.name, -k.price])
@@ -1570,6 +1864,21 @@ export function endTrial(wallet) {
   return wallet.trial ? {...wallet, trial: 0} : wallet
 }
 
+// The old rewards are recognized on import, never stacked on wheel results.
+export function awardMedals(wallet, index) {
+  if (!Number.isInteger(index) || index < -1 || index >= medalSlots.length) return wallet
+  const next = {...wallet, neon:Math.max(0,(wallet.neon || 0)-1)}
+  return index < 0 ? next : postCoins(next,medalLabel(medalSlots[index]))
+}
+export function buyNeon(wallet) {
+  if (wallet.neon || wallet.coins < 6) return wallet
+  return postCoins({...wallet,neon:10},neonLabel)
+}
+export function classicPass(wallet) {
+  if (wallet.trial) return {...wallet,trial:wallet.trial-1}
+  return wallet.night ? {...wallet,night:wallet.night-1} : wallet
+}
+
 function walletCount(value, max) {
   return Number.isSafeInteger(value) && value >= 0 && value <= max
 }
@@ -1581,7 +1890,7 @@ function walletList(items, allowed) {
 
 function readWallet(data) {
   const {coins, day, played, hands, wins, claimed, owned, equipped, night, trial, ledger} = data ?? {}
-  if (!validWalletDay(day) || !walletCount(coins, 1e9) || coins % 10 ||
+  if (!validWalletDay(day) || !walletCount(coins, 1e9) || !walletCount(data?.neon ?? 0,10) ||
       !walletCount(played, 1e7) || !walletCount(wins, played) ||
       !walletList(hands, walletHands) || hands.length > played || !!played !== !!hands.length ||
       !walletList(claimed, missions.map(m => m.id)) ||
@@ -1602,7 +1911,8 @@ function readWallet(data) {
     clean.push({day: stamp, label, delta, balance})
   }
   if (clean.length < ledgerLimit && expected !== 0) return null
-  return {coins, day, played, hands, wins, claimed, owned, equipped, night, trial, ledger: clean}
+  return {coins, day, played, hands, wins, claimed, owned, equipped, night, trial, ledger: clean,
+    ...(data.neon === undefined ? {} : {neon:data.neon ?? 0})}
 }
 
 export function loadWallet(jsonString, today) {
@@ -1614,14 +1924,15 @@ export function loadWallet(jsonString, today) {
     owned: ['home'], equipped: 'home', night: 0, trial: 0, ledger: []}
 }
 
-// Local simulation. The chip stake and Star Coin balance have no bearing on rewards.
+// Classic and arcade share credits. The separate hypothetical supply projection
+// never debits or credits the local account.
 export const threeDailyLimit = 10
-export const threePrices = Object.freeze({hint: 1, patch: 2, arena: 6, sleeve: 12, flag: 30})
+export const threePrices = Object.freeze({hint: 1, rush: 1, patch: 2, arena: 6, sleeve: 12, flag: 30})
 const threeMoves = ['scissors', 'rock', 'paper']
 const threeDesigns = ['wave', 'bolt', 'bloom']
 const threeReasons = ['color', 'pattern', 'clarity']
 const threeLabels = {
-  win: 'Match win', hint: 'CPU hint', used: 'Hint used',
+  win: 'Match win', arcade: 'Arcade win', rush: 'Speed round', hint: 'CPU hint', used: 'Hint used',
   demo: 'Demo transfer', vote: 'Design vote', patch: 'Name patch',
   arena: 'Season arena', sleeve: 'Artist sleeve', flag: 'Club flag'
 }
@@ -1629,6 +1940,7 @@ const threeDay = 86400000
 const threeDuration = 30 * threeDay
 const threeUnit = 10000 // Integer accounting at a precision of 0.0001 THREE.
 const threeSlots = 10000
+const threeAssumedWins = threeSlots * 30
 const threeGrant = 50
 const threeInitial = 10000000
 const threeTeam = 1500000
@@ -1659,73 +1971,71 @@ function threeLook(state, at) {
   return {arena: state.arenaUntil > at && state.arena, flag: state.flagUntil > at ? state.flag : ''}
 }
 
-// Only this temporary accumulator is mutated. Replaying each month in order keeps
-// this month's recycling out of the reward cap until the next UTC month.
-function threeGenesis(winFrom) {
+// Work in integer units and roll the previous three months of assumed spending.
+function threeGenesis() {
   return {
     month: 1, history: [], reserve: 3600000 * threeUnit, float: 200000 * threeUnit,
-    burned: 0, recycled: 0, creators: 0, teamPaid: 0, rewarded: 0,
-    winFrom, earned: 0, spent: 0, monthSpend: 0, monthEarned: 0, demo: false, voted: false,
-    winDay: -1, wins: 0
+    burned: 0, recycled: 0, creators: 0, teamPaid: 0, rewarded: 0
   }
 }
 
-function threeQuote(book) {
+function threeBudget(book) {
   const {history, reserve, month} = book
   const previous = history.reduce((sum, value) => sum + value, 0)
   const activity = history.length ? Math.floor(previous * 7 / (history.length * 10)) : 0
   const limit = Math.max(month <= 3 ? 10000 * threeUnit : 0, activity)
   const cap = Math.min(60000 * threeUnit, threeSlots * 6 * threeUnit, reserve, limit)
-  return Math.floor(cap / threeSlots)
+  return Math.floor(cap / threeSlots) * threeSlots
 }
 
-function threePost(book, paid, spend, team) {
+function threeSettle(book, reward, held = 0, legacySpend = 0) {
+  const available = book.float + reward - held - legacySpend * 8 / 10
+  const simulated = Math.min(20000, Math.max(0, Math.floor(available / threeUnit)))
+  const spend = simulated * threeUnit + legacySpend
+  const scheduled = book.month > 12 && book.month <= 72 ? 25000 * threeUnit : 0
+  const team = Math.min(scheduled, Math.max(0, spend * 8 / 10 - reward))
   const burn = spend / 2, recycle = spend * 3 / 10
-  book.reserve += recycle - paid
+  book.reserve += recycle - reward
   book.burned += burn
   book.recycled += recycle
   book.creators += spend / 5
   book.teamPaid += team
-  book.rewarded += paid
-  book.float += paid + team - burn - recycle
-}
-
-function threeClose(book) {
-  const share = threeQuote(book)
-  // Preserve unclaimed vote shares in closed legacy months. Under the new rules,
-  // the simulated players receive the pool minus all existing local credits.
-  const legacy = book.month < book.winFrom
-  const reward = share * (threeSlots - Number(legacy && !book.voted))
-  book.earned += book.monthEarned
-  book.spent += book.monthSpend
-  const held = (legacy || book.demo ? threeGrant * threeUnit : 0) + book.earned - book.spent
-  const available = book.float + reward - held - book.monthSpend * 8 / 10
-  const simulated = Math.min(20000, Math.max(0, Math.floor(available / threeUnit)))
-  const spend = simulated * threeUnit + book.monthSpend
-  const scheduled = book.month > 12 && book.month <= 72 ? 25000 * threeUnit : 0
-  const team = Math.min(scheduled, Math.max(0, spend * 8 / 10 - reward))
-  threePost(book, reward, spend, team)
+  book.rewarded += reward
+  book.float += reward + team - burn - recycle
   book.history = [...book.history.slice(-2), spend]
   book.month++
-  book.monthSpend = 0
-  book.monthEarned = 0
-  book.voted = false
   return {spend: spend / threeUnit, reward: reward / threeUnit, team: team / threeUnit}
 }
 
-function threeAdvance(book, month) {
-  while (book.month < month) threeClose(book)
+function threeOpening(month) {
+  const model = threeGenesis()
+  while (model.month < month) threeSettle(model, Math.min(threeBudget(model), threeAssumedWins * threeUnit))
+  return model
+}
+
+// Reproduce the old spending-dependent quote solely when checking historical
+// vote credits. It never determines an arcade or classic reward.
+function threeAdvanceLegacy(book, month) {
+  while (book.month < month) {
+    const slots = book.voted ? threeSlots : threeSlots - 1
+    const reward = threeBudget(book) / threeSlots * slots
+    book.held += book.monthEarned - book.monthSpend
+    threeSettle(book, reward, book.held, book.monthSpend)
+    book.monthSpend = 0
+    book.monthEarned = 0
+    book.voted = false
+  }
 }
 
 function threeRecord(book, row) {
-  if (row.id === 'demo') book.demo = true
   if (row.id === 'vote') book.voted = true
-  if (row.id === 'win') {
+  if (row.id === 'win' || row.id === 'arcade') {
     const day = Math.floor(row.at / threeDay)
     book.wins = book.winDay === day ? book.wins + 1 : 1
     book.winDay = day
+    book.monthWins++
   }
-  if (row.id === 'win' || row.id === 'vote') book.monthEarned += Math.round(row.delta * threeUnit)
+  if (row.delta > 0 && row.id !== 'demo') book.monthEarned += Math.round(row.delta * threeUnit)
   if (row.delta < 0) book.monthSpend -= row.delta * threeUnit
 }
 
@@ -1733,14 +2043,17 @@ function threeWins(book, at) {
   return book.winDay === Math.floor(at / threeDay) ? book.wins : 0
 }
 
+function threeCounts() {
+  return {winDay: -1, wins: 0, monthWins: 0, monthEarned: 0, monthSpend: 0, spent: 0}
+}
+
 function threeCurrent(state, month) {
-  const book = threeGenesis(state.winFrom)
+  const book = threeCounts()
   for (let i = state.ledger.length - 1; i >= 0; i--) {
     const row = state.ledger[i]
-    threeAdvance(book, row.month)
-    threeRecord(book, row)
+    if (row.month === month) threeRecord(book, row)
+    if (row.delta < 0) book.spent -= row.delta
   }
-  threeAdvance(book, month)
   return book
 }
 
@@ -1756,24 +2069,48 @@ function threeSnapshot(book) {
   }
 }
 
+// The two modeled recipients are the player and all others as a single group.
+// Floor each allocation once. Rounding a per-win rate first would underpay.
+function threeAllocation(opening, pool, verifiedWins, playerWins) {
+  const budgetUsed = Math.min(pool, verifiedWins)
+  const allocate = wins => verifiedWins ? Number(BigInt(budgetUsed * threeUnit) * BigInt(wins) / BigInt(verifiedWins)) : 0
+  const payout = allocate(playerWins)
+  const others = allocate(verifiedWins - playerWins)
+  const close = {...opening}
+  const flows = threeSettle(close, payout + others)
+  return {
+    ...threeSnapshot(close), ...flows, pool, budgetUsed, verifiedWins, playerWins,
+    factor: verifiedWins ? budgetUsed / verifiedWins : 0,
+    payout: payout / threeUnit, otherPayout: others / threeUnit,
+    retained: (pool * threeUnit - payout - others) / threeUnit
+  }
+}
+
+export function threeProjection(stats, verifiedWins, playerWins) {
+  const {month, pool} = stats ?? {}
+  if (![month, pool, verifiedWins, playerWins].every(Number.isSafeInteger) ||
+      month < 1 || month > (10000 - 1970) * 12 || pool < 0 ||
+      playerWins < 0 || verifiedWins < playerWins) return null
+  const opening = threeOpening(month)
+  return threeAllocation(opening, Math.min(pool, threeBudget(opening) / threeUnit), verifiedWins, playerWins)
+}
+
 export function threeStats(state, now) {
   const at = threeTime(now) ? Math.max(now, state.updated) : state.updated
   const month = threeMonth(state.start, at)
   const date = new Date(at)
   const nextMonth = Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 1)
   const book = threeCurrent(state, month)
-  const pool = threeQuote(book) * threeSlots / threeUnit
-  // The projection starts from the same opening balances as the current totals.
-  // Never add local credits a second time on top of the full projected pool.
-  const future = {...book}
-  const flows = threeClose(future)
-  threePost(book, book.monthEarned, book.monthSpend, 0)
+  const opening = threeOpening(month)
+  const pool = threeBudget(opening) / threeUnit
+  const spent = book.spent
   return {
     ...state, ...threeLook(state, at), month, nextMonth, pool,
     winsToday: threeWins(book, at), nextDay: (Math.floor(at / threeDay) + 1) * threeDay,
-    monthEarned: book.monthEarned / threeUnit,
-    spent: (book.spent + book.monthSpend) / threeUnit, monthSpend: book.monthSpend / threeUnit,
-    ...threeSnapshot(book), projection: {...threeSnapshot(future), ...flows}
+    monthEarned: book.monthEarned / threeUnit, monthWins: book.monthWins,
+    spent, monthSpend: book.monthSpend / threeUnit,
+    split: {burned: spent / 2, recycled: spent * 3 / 10, creators: spent / 5},
+    ...threeSnapshot(opening), projection: threeAllocation(opening, pool, threeAssumedWins, 0)
   }
 }
 
@@ -1791,19 +2128,21 @@ function threeTransaction(state, id, option, reason, at, book) {
   const next = {...state, ...threeLook(state, at), updated: at}
   const legacy = book && book.entries.length < state.legacyCount
   let delta
-  if (id === 'round') {
+  if (id === 'round' || id === 'arcade') {
+    const arcade = id === 'arcade'
     const result = threeResult(option, reason)
-    if (legacy || !result || reason === state.hint || month < state.winFrom) return state
+    if (legacy || !result || (!arcade && reason === state.hint) || month < state.winFrom) return state
     const current = book || threeCurrent(state, month)
-    const pays = result === 'win' && threeWins(current, at) < threeDailyLimit &&
-      current.monthEarned + threeUnit <= threeQuote(current) * threeSlots
-    if (!pays && !state.hint) return state
-    next.hint = ''
-    id = pays ? 'win' : 'used'
+    const pays = result === 'win' && threeWins(current, at) < threeDailyLimit
+    if (!pays && (arcade || !state.hint)) return state
+    if (!arcade) {
+      next.hint = ''
+      id = pays ? 'win' : 'used'
+    }
     delta = pays ? 1 : 0
   } else if (id === 'vote') {
     if (!legacy || book.voted || !threeDesigns.includes(option) || !threeReasons.includes(reason)) return state
-    delta = threeQuote(book) / threeUnit
+    delta = threeBudget(book) / threeSlots / threeUnit
   } else if (id === 'demo') {
     if (!legacy || state.demo || option !== '') return state
     next.demo = true
@@ -1811,7 +2150,9 @@ function threeTransaction(state, id, option, reason, at, book) {
   } else {
     if (!Object.hasOwn(threePrices, id) || state.balance < threePrices[id]) return state
     delta = -threePrices[id]
-    if (id === 'hint') {
+    if (id === 'rush') {
+      if (legacy || option !== '') return state
+    } else if (id === 'hint') {
       if (legacy || state.hint || !threeMoves.includes(option)) return state
       next.hint = option
     } else if (id === 'patch') {
@@ -1834,6 +2175,7 @@ function threeTransaction(state, id, option, reason, at, book) {
   const balance = Math.round((state.balance + delta) * threeUnit) / threeUnit
   const entry = {at, month, id, option, reason, label: threeLabels[id], delta, balance}
   if (id === 'win' || id === 'used') entry.excluded = state.hint
+  if (id === 'arcade') entry.excluded = ''
   // During import, build the private chronological list once and reverse it at
   // the end. Public updates always return a new, newest-first list.
   if (book) {
@@ -1848,6 +2190,12 @@ export function threeRound(state, entry, now) {
   const {player, cpu, result} = entry ?? {}
   if (!result || threeResult(player, cpu) !== result || (result !== 'win' && !state.hint)) return state
   return threeTransaction(state, 'round', player, cpu, now)
+}
+
+export function threeArcadeRound(state, entry, now) {
+  const {player, cpu, result} = entry ?? {}
+  if (result !== 'win' || threeResult(player, cpu) !== result) return state
+  return threeTransaction(state, 'arcade', player, cpu, now)
 }
 
 export function threeBuy(state, id, option = '', now) {
@@ -1888,17 +2236,18 @@ export function loadThree(rawJSON, now) {
   const maxWins = days * threeDailyLimit
   if (ledger.length > 1 + months + maxWins + 2 * (threeGrant + 6 * months + maxWins)) return empty
   let state = threeFresh(start, winFrom, legacyCount)
-  const book = {...threeGenesis(winFrom), entries: []}
+  const book = {...threeGenesis(), ...threeCounts(), held: threeGrant * threeUnit, entries: []}
   for (let i = ledger.length - 1; i >= 0; i--) {
     const row = ledger[i]
-    const round = row?.id === 'win' || row?.id === 'used'
+    const classic = row?.id === 'win' || row?.id === 'used'
+    const arcade = row?.id === 'arcade'
     const legacy = book.entries.length < legacyCount
     if (!row || !threeTime(row.at) || row.at < state.updated || row.at > updated ||
         row.month !== threeMonth(start, row.at) || (legacy ? row.month > winFrom : row.month < winFrom) ||
-        (!round && row.id !== 'vote' && row.reason !== '') ||
-        (round && row.excluded !== state.hint)) return empty
-    threeAdvance(book, row.month)
-    const next = threeTransaction(state, round ? 'round' : row.id, row.option, row.reason, row.at, book)
+        (!classic && !arcade && row.id !== 'vote' && row.reason !== '') ||
+        (classic && row.excluded !== state.hint) || (arcade && row.excluded !== '')) return empty
+    if (legacy) threeAdvanceLegacy(book, row.month)
+    const next = threeTransaction(state, classic ? 'round' : row.id, row.option, row.reason, row.at, book)
     if (next === state || next.balance !== row.balance || book.entries.at(-1).delta !== row.delta ||
         book.entries.at(-1).id !== row.id) return empty
     state = next
@@ -1915,6 +2264,90 @@ export function loadThree(rawJSON, now) {
   const migration = Date.UTC(startDate.getUTCFullYear(), startDate.getUTCMonth() + winFrom - 1, 1)
   const restored = {...state, updated: Math.max(migration, updated), sleeve, arena, flag, ledger: book.entries.reverse()}
   return {...restored, ...threeLook(restored, Math.max(empty.start, restored.updated))}
+}
+
+
+
+
+
+export const cabinetKey = 'on-three:arcade:1'
+export const speedTime = 5000
+export const utcDay = at => new Date(at).toISOString().slice(0,10)
+export function wheelIndex() {
+  const bytes = new Uint8Array(1)
+  // 252 is divisible by all twelve stops. Discard the final four byte values.
+  do { crypto.getRandomValues(bytes) } while (bytes[0]>=252)
+  return bytes[0]%medalSlots.length
+}
+function emptyArcade() {
+  return {played:0,wins:0,draws:0,losses:0,history:[],badges:0,bestMs:0,speed:null}
+}
+const stepOk = n => Number.isInteger(n)&&n>=0&&n<3
+function readArcade(data) {
+  if (!data) return emptyArcade()
+  const {played,wins,draws,losses,badges,bestMs,history,speed}=data
+  if (![played,wins,draws,losses,badges,bestMs].every(n=>Number.isSafeInteger(n)&&n>=0) ||
+      played!==wins+draws+losses || !Array.isArray(history) || history.length!==Math.min(20,played) ||
+      bestMs>speedTime || (!!badges)!==!!bestMs) return emptyArcade()
+  const clean=[]
+  const remaining={win:wins,draw:draws,loss:losses}
+  for (const row of history) {
+    const {player,cpu,result,index,medals,paid}=row||{}
+    const check=settle(player,cpu,10)
+    if(!check || check.result!==result || --remaining[result]<0 || typeof paid!=='boolean' ||
+       (result==='win' ? !Number.isInteger(index) || !medalSlots[index] || medals!==medalSlots[index] :
+          paid || index!==-1 || medals!==0))return emptyArcade()
+    clean.push({player,cpu,result,index,medals,paid})
+  }
+  const active=speed && typeof speed.owner==='string' && speed.owner.length<=80 && Number.isSafeInteger(speed.at) && speed.at>=0 && Array.isArray(speed.sequence) &&
+    speed.sequence.length===3 && speed.sequence.every(stepOk) && stepOk(speed.hits)
+  return {played,wins,draws,losses,history:clean,badges,bestMs,speed:active ? speed : null}
+}
+export function loadCabinet(raw,now,oldWallet=null,oldThree=null) {
+  let saved
+  try {saved=JSON.parse(raw)}catch{/* Invalid input cannot be replayed. */}
+  const wallet=loadWallet(raw===null?oldWallet:JSON.stringify(saved?.wallet),utcDay(now))
+  const three=loadThree(raw===null?oldThree:JSON.stringify(saved?.three),now)
+  return {wallet:{neon:0,...wallet},three,arcade:readArcade(saved?.arcade)}
+}
+
+// Commit a complete result before the very first frame of the light chase.
+export function cabinetThrow(data,player,cpu,now,draw=wheelIndex) {
+  const a=data.arcade
+  const outcome=settle(player,cpu,10)
+  if (!outcome || a.speed) return data
+  const {result}=outcome
+  const index=result==='win'?draw():-1
+  if (result==='win' && (!Number.isInteger(index)||!medalSlots[index])) return data
+  const three=threeArcadeRound(data.three,{player,cpu,result},Math.max(now,data.three.updated))
+  const paid=three.balance>data.three.balance
+  const row={player,cpu,result,index,medals:medalSlots[index]||0,paid}
+  const arcade={...a,played:a.played+1,wins:a.wins+Number(result==='win'),
+    losses:a.losses+Number(result==='loss'),draws:a.draws+Number(result==='draw'),
+    history:[row,...a.history.slice(0,19)]}
+  return {wallet:awardMedals(data.wallet,index),three,arcade}
+}
+export function startSpeed(data,sequence,now,owner='') {
+  if (data.arcade.speed || !Array.isArray(sequence) || sequence.length!==3 || !sequence.every(stepOk)) return data
+  const three=threeBuy(data.three,'rush','',Math.max(now,data.three.updated))
+  if(three===data.three)return data
+  return {...data,three,arcade:{...data.arcade,speed:{at:now,sequence,hits:0,owner}}}
+}
+export function speedStep(data,pick,now,owner='') {
+  const {speed,badges,bestMs}=data.arcade
+  if (!speed) return data
+  const elapsed=now-speed.at
+  const timeout=elapsed<0||elapsed>=speedTime
+  if(!timeout && (!stepOk(pick)||speed.owner!==owner))return data
+  const arcade={...data.arcade,speed:null}
+  if(!timeout && pick===speed.sequence[speed.hits]){
+    if(speed.hits<2)arcade.speed={...speed,hits:speed.hits+1}
+    else {
+      arcade.badges=badges+1
+      arcade.bestMs=Math.min(bestMs||speedTime,Math.max(1,elapsed))
+    }
+  }
+  return {...data,arcade}
 }
 
 {
@@ -1988,50 +2421,65 @@ function pose(player, cpu) {
   $('#cpu .throw').setAttribute('href', '#' + cpu)
 }
 
-// Match chips belong to the tab. Star Coins and equipment belong to this browser.
-const walletKey = 'on-three:star-coins:1'
-const club = $('#club'), item = $('#item')
-const today = () => {
-  const now = new Date()
-  return [now.getFullYear(), now.getMonth()+1, now.getDate()].map(n => String(n).padStart(2,'0')).join('-')
+// All balances share one commit and one browser lock. The old keys stay intact.
+let durable = true, writing = false
+let machine=loadCabinet(null,Date.now())
+function readMachine(at=Date.now()) {
+  if (!durable) return machine
+  try {
+    const raw=localStorage.getItem(cabinetKey)
+    if(raw===null){
+      machine=loadCabinet(null,at,localStorage.getItem('on-three:star-coins:1'),
+        localStorage.getItem('on-three:studio:2') ?? localStorage.getItem('on-three:studio:1'))
+    } else machine=loadCabinet(raw,at)
+  }catch{durable=false}
+  return machine
 }
-let durable = true, writing = false, winBonus = false, tab = 'daily', selected, expiry
-let book = loadWallet(null, today())
-function latest(day) {
-  if (durable) {
-    try { return loadWallet(localStorage.getItem(walletKey), day) }
-    catch { durable = false }
-  }
-  return rollover(book, day)
+function writeMachine(next) {
+  machine=next
+  if(durable)try{localStorage.setItem(cabinetKey,JSON.stringify(next))}catch{durable=false}
 }
-book = latest(today())
-
-// Re-read inside the same-origin lock so two tabs claiming together credit only once.
-function updateWallet(change, done) {
-  if (writing) return
-  writing = true
-  let started = false
-  const commit = () => {
-    started = true
-    const day = today(), before = latest(day)
-    book = change(before, day)
-    if (durable && book !== before) {
-      try { localStorage.setItem(walletKey, JSON.stringify(book)) }
-      catch { durable = false }
-    }
-    writing = false
-    done(before)
-  }
-  if (!durable || !navigator.locks) return commit()
-  navigator.locks.request(walletKey, commit).catch(error => {
-    if (!started) commit()
+function lockMachine(action) {
+  if(!durable||!navigator.locks) return action()
+  let entered=false
+  navigator.locks.request(cabinetKey,()=>{
+    entered=true
+    action()
+  }).catch(error=>{
+    if(!entered)action()
     else throw error
   })
 }
+readMachine()
+lockMachine(()=>{
+  if(!durable)return
+  try { if(localStorage.getItem(cabinetKey)===null)writeMachine(readMachine()) }
+  catch {durable=false}
+})
+let classicMode = location.hash==='#classic'
+let arcadeBusy=false
+let drawCabinet=()=>{}
+let arcadeKey=()=>{}
+let openSpeed=()=>{}
+const today=()=>utcDay(Date.now())
+let book=machine.wallet
+function latest(day) {
+  return rollover(readMachine().wallet,day)
+}
+function updateWallet(change,done) {
+  if(writing)return
+  writing=true
+  lockMachine(()=>{
+    const day=today(),before=latest(day)
+    book=change(before,day)
+    if (book!==before)writeMachine({...machine,wallet:book})
+    writing=false
+    done(before)
+  })
+}
 
-const pending = m => !book.claimed.includes(m.id) && progress(book,m.id) === m.goal
-const readyCoins = () => missions.filter(pending).reduce((sum,m) => sum+m.reward,0)
-const offerShop = () => book.coins >= ticketPrice || book.claimed.length === missions.length
+const club = $('#club'), item = $('#item')
+let tab = 'store', selected, expiry
 const badge = n => '<i class="coin"></i>' + format(n)
 const activeStyle = w => w.trial ? 'gold' : w.night ? 'night' : liveGear().arena ? 'sunset' : ''
 function showLook(w) {
@@ -2047,13 +2495,8 @@ function showLook(w) {
     ', ' + (w.trial || w.night) + ' rounds left. Open shop')
 }
 function paintWallet() {
-  const ready = readyCoins()
   $('#coins').textContent = format(book.coins)
-  $('#earnLabel').textContent = ready ? 'Claim +' + ready : 'Rewards'
-  $('#earn').classList.toggle('ready', !!ready)
-  $('#earn').setAttribute('aria-label', format(book.coins) + ' Star Coins. Rewards' +
-    (ready ? ', claim ' + ready + ' coins' : ''))
-  $('#instant').hidden = !winBonus
+  $('#earn').setAttribute('aria-label', format(book.coins) + ' medals. Open medal activity')
   // Keep the last paid round in its original colors through the reveal.
   if (activeStyle(book) !== $('.sheet').dataset.scene && $('.sheet').dataset.scene && !club.open) {
     $('#duration').textContent = 'Final round'
@@ -2065,28 +2508,6 @@ function message(text = '') {
   $('#notice').textContent = text
   if (text) $('.clubBody').scrollTop = 0
 }
-function paintDaily() {
-  const ready = readyCoins()
-  const earned = missions.reduce((n,m) => n + (book.claimed.includes(m.id) ? m.reward : 0),0)
-    + Math.min(book.wins,5)*10
-  $('#earned').textContent = earned + ' / 200 earned'
-  $('#goals').innerHTML = missions.map((m,index) => {
-    const n = progress(book,m.id)
-    const claimed = book.claimed.includes(m.id)
-    const detail = m.id === 'hands' ? moves.filter(hand => !book.hands.includes(hand)).map(hand => labels[hand]).join(', ') : ''
-    const hint = n === m.goal ? claimed ? 'Claimed' : 'Ready to claim' :
-      m.id === 'hands' ? 'Try ' + detail : n + ' / ' + m.goal + (m.id === 'wins' ? ' wins' : ' round')
-    return '<div class="goal ' + (claimed ? 'collected' : pending(m) ? 'met' : '') + '">' +
-      '<span class="stamp" aria-hidden="true">' + (n === m.goal ? '✓' : '0'+(index+1)) + '</span>' +
-      '<div><b>' + m.title + '</b><small>' + hint + '</small></div>' +
-      '<strong>' + badge(m.reward) + '</strong></div>'
-  }).join('')
-  $('#claim').textContent = ready ? 'Claim ' + ready + ' Star Coins' :
-    offerShop() ? 'Visit the shop' : 'Play a round'
-  const wins = Math.min(book.wins,5)
-  $('#stamps').innerHTML = Array.from({length:5},(_,i) => '<i class="coin' + (i<wins?'':' empty') + '"></i>').join('')
-  $('#stamps').setAttribute('aria-label', wins + ' of 5 win bonuses earned')
-}
 function paintStore() {
   $('#collection').textContent = book.owned.length + ' / ' + kits.length + ' owned'
   for (const kit of kits) {
@@ -2097,6 +2518,7 @@ function paintStore() {
       book.owned.includes(kit.id) ? 'Wear' : badge(kit.price)
     el.disabled = worn
   }
+  $('#neonLabel').innerHTML = book.neon ? book.neon+' left' : badge(6)
   $('#ticketLabel').innerHTML = book.night ? book.night + (book.trial ? ' paused' : ' left') : badge(ticketPrice)
   $('#trialLabel').textContent = book.trial ? 'End trial' : 'Try free'
 }
@@ -2105,7 +2527,7 @@ function paintActivity() {
     '<div class="txn"><span>' + (row.day === today() ? 'Today' : row.day.slice(5).replace('-','/')) +
     '</span><b>' + row.label + '</b><strong class="' + (row.delta>0?'plus':'minus') +
     '">' + signed(row.delta) + '</strong><span>' + badge(row.balance) + '</span></div>'
-  ).join('') || '<p class="noEntries">No Star Coins yet. Play one round and claim your first 30 in Rewards.</p>'
+  ).join('') || '<p class="noEntries">Win a round in Arcade to earn your first medals.</p>'
 }
 function paintClub() {
   $('#bank').textContent = format(book.coins)
@@ -2115,12 +2537,11 @@ function paintClub() {
     nav.setAttribute('aria-pressed',String(active))
     $('#' + nav.dataset.panel).hidden = !active
   }
-  if (tab === 'daily') paintDaily()
   if (tab === 'store') paintStore()
   if (tab === 'activity') paintActivity()
 }
 function openClub(panel) {
-  if (writing || modifying3) return
+  if (writing || modifying3 || arcadeBusy) return
   finishTurn()
   book = latest(today())
   tab = panel
@@ -2130,26 +2551,9 @@ function openClub(panel) {
   if (!club.open) club.showModal()
   $('.clubBody').scrollTop = 0
 }
-$('#earn').onclick = () => openClub('daily')
+$('#earn').onclick = () => openClub('activity')
 $('#shop').onclick = $('#duration').onclick = () => openClub('store')
 for (const nav of all('[data-panel]')) nav.onclick = () => openClub(nav.dataset.panel)
-$('#claim').onclick = () => {
-  if (!readyCoins()) {
-    if (offerShop()) return openClub('store')
-    club.close()
-    return (state.balance ? hands[0] : $('#again')).focus()
-  }
-  updateWallet(claimRewards, before => {
-    const gain = book.coins - before.coins
-    paintWallet()
-    paintClub()
-    const starter = !book.owned.includes('mint') && before.coins < kits[1].price && book.coins >= kits[1].price
-    message(gain ? '+' + gain + ' Star Coins.' + (starter ? ' You can now unlock Mint Rally.' : '') :
-      'Rewards updated. Nothing left to claim.')
-    if (gain) effect('win')
-  })
-}
-
 const rack = $('#racks')
 for (const kit of kits) {
   const btn = document.createElement('button')
@@ -2162,10 +2566,21 @@ for (const kit of kits) {
 }
 
 const products = {
+  neon: {name:'Neon Pop',price:6},
   night: {name:'Night Shift',price:ticketPrice},
   club: {name:'Gold Rush',price:0}
 }
 function itemDetails(id) {
+  if (id==='neon') {
+    const active=book.neon, short=!active && book.coins<6
+    $('#itemTitle').textContent='Neon Pop'
+    $('#sample').dataset.theme='neon'
+    $('#itemCopy').textContent= active ? active+' Arcade rounds left. Your pass pauses in Classic and Speed Round.' :
+      'Cool lights and a new medal chime for 10 Arcade rounds, including draws. No change to odds or rewards.'
+    $('#cost').textContent=active?'Already active':short ? '6 medals · Earn '+(6-book.coins)+' more' : '6 medals · '+format(book.coins-6)+' left after purchase'
+    $('#apply').textContent=active||short?'Back to game':'Spend 6 medals'
+    return {name:'Neon Pop',active,short}
+  }
   const special = products[id], kit = special || kits.find(k => k.id === id)
   const owned = !special && book.owned.includes(id)
   const price = owned ? 0 : kit.price
@@ -2175,17 +2590,17 @@ function itemDetails(id) {
   const short = !blocked && !active && price > book.coins
   const action = preview ? (book.trial ? 'End preview' : 'Try 3 rounds') :
     blocked ? 'End preview' : active ? 'Keep playing' :
-    short ? 'Rewards' : owned ? 'Wear' : night ? 'Activate' : 'Unlock & wear'
-  let copy = preview ? 'A gold cuff, lightning sleeve and spotlight arena. Preview for 3 rounds. Your current gear returns afterward.' :
-    night ? 'Play 10 rounds under the stars. Starts immediately and counts every throw, even a draw.' :
+    short ? 'Back to game' : owned ? 'Wear' : night ? 'Activate' : 'Unlock & wear'
+  let copy = preview ? 'Switch to Classic to try a gold cuff, lightning sleeve and spotlight arena for 3 rounds. Your gear returns afterward.' :
+    night ? 'Switch to Classic to play 10 rounds under the stars. Every Classic throw counts, even a draw.' :
     owned ? 'This sleeve is yours. Switch back whenever you like.' : 'Keep this sleeve in your collection and wear it right away.'
   if (preview && book.trial) copy = 'You have ' + book.trial + ' rounds left. End the preview to return to your own gear.'
   if (active) copy = 'Your pass still has ' + book.night + ' rounds left. Finish it before buying another.'
   if (blocked) copy = 'End the Gold Rush preview before changing your gear. Your previous sleeve and arena will return.'
-  const cost = preview ? 'Planned price $2.99 · One-time purchase. Preview only, no charge.' :
+  const cost = preview ? 'Free preview · Classic only' :
     blocked ? 'Preview in progress' : active ? 'Already active' : owned ? 'Owned' :
-    short ? price + ' Star Coins · Earn ' + (price-book.coins) + ' more' :
-    price + ' Star Coins · ' + format(book.coins-price) + ' left after purchase'
+    short ? price + ' medals · Earn ' + (price-book.coins) + ' more' :
+    price + ' medals · ' + format(book.coins-price) + ' left after purchase'
   $('#itemTitle').textContent = kit.name
   $('#sample').dataset.kit = night ? book.equipped : id
   $('#sample').dataset.theme = night || preview ? id : ''
@@ -2206,11 +2621,13 @@ $('#apply').onclick = () => {
   const {short,active,blocked,owned,preview,night,name} = itemDetails(id)
   if (short) {
     item.close()
-    return openClub('daily')
+    return club.close()
   }
   if (active && !blocked) {
     item.close()
-    return club.close()
+    club.close()
+    if (night && !classicMode) $('#arcadeClassic').click()
+    return
   }
   const ending = blocked || preview && book.trial
   if (!ending && !preview && !night && owned && id === book.equipped && liveGear().sleeve) {
@@ -2223,23 +2640,25 @@ $('#apply').onclick = () => {
     // A purchase is only valid for the balance and inventory shown at confirmation.
     if (JSON.stringify(current) !== JSON.stringify(shown)) return current
     return ending ? endTrial(current) : preview ? startTrial(current) :
-      night ? buyTicket(current) : buyKit(current,id)
+      id==='neon' ? buyNeon(current) : night ? buyTicket(current) : buyKit(current,id)
   }, before => {
     item.close()
     showLook(book)
     paintWallet()
     paintClub()
+    drawCabinet()
     if (book === before) return message('Balance or gear changed. Review the item and try again.')
-    if (!ending && !preview && !night && liveGear().sleeve) removeArtist()
+    if (id!=='neon' && !ending && !preview && !night && liveGear().sleeve) removeArtist()
     club.close()
+    if (!classicMode && !ending && (preview || night)) $('#arcadeClassic').click()
     effect(preview || owned || ending ? 'tick' : 'win')
     $('#announcement').textContent = (ending ? 'Preview ended' : name + ' equipped') +
-      '. Balance ' + format(book.coins) + ' Star Coins.'
+      '. Balance ' + format(book.coins) + ' medals.'
   })
 }
 
 function syncWallet() {
-  if (busy || writing || document.hidden) return
+  if (busy || writing || modifying3 || document.hidden) return
   book = latest(today())
   paintWallet()
   if (club.open) paintClub()
@@ -2249,44 +2668,35 @@ function syncWallet() {
   }
 }
 window.addEventListener('storage', event => {
-  if (durable && (event.key === walletKey || event.key === null)) syncWallet()
+  if (durable && (event.key === cabinetKey || event.key === null)) syncWallet()
 })
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && (durable || today() !== book.day)) syncWallet()
 })
 function midnight() {
   const next = new Date()
-  next.setHours(24,0,0,100)
+  next.setUTCHours(24,0,0,100)
   setTimeout(() => { syncWallet(); midnight() }, Math.max(100,next-Date.now()))
 }
 midnight()
 
 // Local, non-transferable rewards. Only a purchased hint affects the CPU's choices.
 const studio = $('#studio'), gearItem = $('#gearItem')
-const studioKey = 'on-three:studio:2', priorStudioKey = 'on-three:studio:1'
 const artists = {wave:'High Tide', bolt:'Live Wire', bloom:'Wild Rose'}
 const products3 = {patch:'Name patch',arena:'Sunset Beach',sleeve:'Artist sleeve',flag:'Club pennant'}
 const fmt3 = n => n.toLocaleString('en-US',{maximumFractionDigits:4})
 const date3 = ms => new Date(ms).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'})
 const medal3 = n => '<i class="medal"></i>'+fmt3(n)
-let persistent3 = true, modifying3 = false, expire3
+let modifying3 = false, expire3
 let panel3 = 'play', gearId = '', gearStyle = '', paidWin = false
-let account3 = loadThree(null,Date.now())
-function save3() {
-  if (!persistent3) return
-  try { localStorage.setItem(studioKey,JSON.stringify(account3)) }
-  catch { persistent3 = false }
-}
+let account3=machine.three
+function save3() { writeMachine({...machine,three:account3}) }
 function read3(at) {
-  if (!persistent3) return account3
-  try {
-    const raw = localStorage.getItem(studioKey)
-    account3 = loadThree(raw ?? localStorage.getItem(priorStudioKey),at)
-    if (!raw) save3()
-  } catch { persistent3 = false }
+  const data=readMachine(at)
+  book=data.wallet
+  account3=data.three
   return account3
 }
-read3(Date.now())
 let studioState = threeStats(account3,Date.now())
 const liveGear = () => studioState
 function receipt3(text) {
@@ -2298,10 +2708,9 @@ function receipt3(text) {
 function applyStyle3() {
   const s = studioState
   const limit = s.winsToday >= threeDailyLimit
-  const exhausted = s.monthEarned + 1 > s.pool
   $('#studioHint').textContent = fmt3(s.balance)
   $('#three').setAttribute('aria-label',fmt3(s.balance)+' THREE. Match rewards, hints and gear. Local simulation.')
-  $('#winRate').textContent = exhausted ? 'Pool empty' : limit ? '10/10 today' : '+1 per win'
+  $('#winRate').textContent = limit ? '10/10 today' : '+1 per win'
   $('#quickHint').hidden = !!s.hint
   $('#quickHint').setAttribute('aria-label','Next round hint for 1 THREE. View details')
   $('#hintText').hidden = !s.hint
@@ -2314,6 +2723,7 @@ function applyStyle3() {
   $('#pennant').hidden = !s.flag
   $('#pennant').dataset.color = s.flag
   if (!busy && !expiry) showLook(book)
+  drawCabinet()
   clearTimeout(expire3)
   const now = Date.now()
   const next = Math.min(...[s.arenaUntil,s.flagUntil,s.nextDay,s.nextMonth].filter(at=>at>now))
@@ -2337,21 +2747,10 @@ function refresh3(invalidate=false) {
   }
 }
 // Serialize both purchases and paid rounds on one balance, even across tabs.
-function locked3(action) {
-  if (!persistent3 || !navigator.locks) return action()
-  let entered = false
-  navigator.locks.request(studioKey,()=>{
-    entered = true
-    action()
-  }).catch(error=>{
-    if (!entered) action()
-    else throw error
-  })
-}
 function settleThrow(button) {
   const shownHint = studioState.hint
   modifying3 = true
-  locked3(()=>{
+  lockMachine(()=>{
     const now = Date.now(), before = read3(now)
     // A clock correction may move backwards. Keep playing against the last
     // settled UTC day instead of reopening an older day's rewards.
@@ -2368,14 +2767,13 @@ function settleThrow(button) {
     state = play(state,button.dataset.hand,randomMove(before.hint))
     account3 = threeRound(before,state.history[0],at)
     paidWin = account3.balance > before.balance
-    if (account3 !== before) save3()
+    const previous=book
+    book=classicPass(book)
+    writeMachine({...machine,three:account3,wallet:book})
     save()
-    studioState = threeStats(account3,at)
-    modifying3 = false
-    updateWallet((wallet,day) => creditRound(wallet,state.history[0],day), previous => {
-      winBonus = book.coins > previous.coins
-      beginThrow(button,previous)
-    })
+    studioState=threeStats(account3,at)
+    modifying3=false
+    beginThrow(button,previous)
   })
 }
 function change3(transform,success) {
@@ -2383,7 +2781,7 @@ function change3(transform,success) {
   modifying3 = true
   const seen = JSON.stringify(account3)
   const month = studioState.month
-  locked3(()=>{
+  lockMachine(()=>{
     const now = Date.now(), before = read3(now), at = Math.max(now,before.updated)
     const valid = seen === JSON.stringify(before) && month === threeStats(before,at).month
     const after = valid ? transform(before,at) : before
@@ -2415,7 +2813,7 @@ function nav3(next,reset=true) {
   $('.studioBody').scrollTop = 0
 }
 function enterStudio(fromShop=false) {
-  if (writing || modifying3) return
+  if (writing || modifying3 || arcadeBusy) return
   finishTurn()
   if (club.open) club.close()
   refresh3()
@@ -2428,31 +2826,34 @@ for (const b of all('[data-studio]')) b.onclick = ()=>nav3(b.dataset.studio)
 
 function returnToGame() {
   studio.close()
-  const target = state.balance ? hands[0] : $('#again')
+  const target = !classicMode ? $('[data-pick]') : state.balance ? hands[0] : $('#again')
   target.focus({preventScroll:true})
 }
 $('#backToPlay').onclick = returnToGame
 $('#browseGear').onclick = ()=>nav3('gear')
 function drawPlay() {
   const s = studioState
-  const exhausted = s.monthEarned + 1 > s.pool
   const capped = s.winsToday >= threeDailyLimit
   $('#dailyThree').textContent = s.winsToday+' / '+threeDailyLimit+' earned'
-  $('#rewardTitle').textContent = exhausted ? 'Monthly pool empty' : capped ? 'All 10 bonuses earned' : 'Win a round, earn 1 THREE'
+  $('#rewardTitle').textContent = capped ? 'All 10 bonuses earned' : 'Win a round, earn 1 THREE'
   $('#winStamps').innerHTML = Array.from({length:threeDailyLimit},(_,i)=>
     '<i class="medal'+(i<s.winsToday?'':' empty')+'"></i>').join('')
-  $('#rewardRule').textContent = exhausted ? 'The next pool opens '+date3(s.nextMonth)+' UTC.' :
-    capped ? 'Keep playing for chips. THREE rewards return at 00:00 UTC.' :
-    'Your first 10 wins each day pay automatically. Draws and losses pay nothing. Resets at 00:00 UTC.'
+  $('#rewardRule').textContent = capped ? 'THREE resets at 00:00 UTC. Every Arcade win still spins for medals.' :
+    'Your first 10 wins each day earn one game credit each, shared across both modes. Resets at 00:00 UTC.'
+  $('.hintCard').hidden=$('#buyHint').hidden=$('#hintCost').hidden=!classicMode
+  $('#rushCard').hidden=classicMode
+  $('#rushFromStudio').disabled=s.balance<1
+  $('#rushNote').textContent=s.balance<1?'Win a round to unlock a Speed Round.':'Play for a badge and a new personal best.'
   $('#hintRule').textContent = s.hint ?
     'The CPU won’t play '+labels[s.hint]+' next round. Pick any hand to use your hint.' :
     'Find out which hand the CPU won’t play. Your next throw uses the hint, even on a draw.'
   $('#buyHint').disabled = !!s.hint || s.balance < 1
   $('#buyHint').textContent = s.hint ? 'Hint active' : 'Spend 1 THREE on a hint'
   $('#hintCost').textContent = s.hint ? 'Play a round before buying another hint.' :
-    s.balance < 1 ? (exhausted || capped ? 'You need 1 THREE. Check back after reset.' : 'Win a round to unlock your first hint.') :
+    s.balance < 1 ? (capped ? 'You need 1 THREE. Check back after reset.' : 'Win a round to unlock your first hint.') :
     split3(1)
 }
+$('#rushFromStudio').onclick = ()=>{studio.close();openSpeed()}
 $('#buyHint').onclick = ()=>change3((s,at)=>threeBuy(s,'hint',randomMove(),at),()=>{
   returnToGame()
   $('#announcement').textContent = 'Spent 1 THREE. The CPU won’t play '+labels[studioState.hint]+' next round.'
@@ -2490,15 +2891,20 @@ function studioRows(id,entries) {
   $('#'+id).replaceChildren(...nodes)
 }
 function drawSupply() {
-  const s = studioState, forecast = s.projection
+  const s = studioState
+  const total=Number($('#poolDemand').value)
+  const forecast=threeProjection(s,total,s.monthWins)
   $('#supplyMonth').textContent = 'Season '+String(s.month).padStart(2,'0')
   $('#spentTitle').textContent = fmt3(s.spent)+' THREE spent by you'
   studioRows('personalSplit',[['Permanently burned',s.spent/2],['Recycled to rewards',s.spent*.3],['Paid to creators',s.spent*.2]])
   studioRows('supplyNow',[['Supply after burns',s.supply],['Circulating',s.float],['Reward reserve',s.reserve],['Other locked funds',s.locked],['Total burned',s.burned]])
-  $('#poolInfo').textContent = fmt3(s.monthEarned)+' of '+fmt3(s.pool)+' THREE from this month’s pool credited to you.'
+  studioRows('poolMath',[['Monthly budget',s.pool],['Eligible wins here',s.monthWins],['Modeled share here',forecast.payout],['Unallocated budget',forecast.retained]])
+  const example=threeProjection(s,total,30)
+  $('#poolInfo').textContent='For example, 30 eligible wins out of '+fmt3(total)+' would give a modeled share of '+fmt3(example.payout)+'. The model rounds your share and the combined share of other players down to four decimals. Unused funds stay in reserve.'
   studioRows('supplyNext',[['Projected spending',forecast.spend],['Rewards',forecast.reward],['Team payment',forecast.team],['Circulating at close',forecast.float],['Supply at close',forecast.supply]])
   studioRows('allocation',[['Community · 36%',3600000],['Partnerships · 24%',2400000],['Operations · 15%',1500000],['Team · 15%',1500000],['Liquidity · 10%',1000000]])
 }
+$('#poolDemand').onchange = drawSupply
 function split3(n) {
   return fmt3(n/2)+' burned · '+fmt3(n*.3)+' to rewards · '+fmt3(n*.2)+' to creators'
 }
@@ -2509,7 +2915,7 @@ function drawBook3() {
     const entry=document.createElement('div'), title=document.createElement('b'), change=document.createElement('strong'), meta=document.createElement('small')
     const hand = row.option && labels[row.option]
     const detail = row.id==='hint' ? 'No '+hand :
-      row.id==='win'||row.id==='used' ? hand+' vs '+labels[row.reason] : artists[row.option] || row.option
+      row.id==='win'||row.id==='arcade'||row.id==='used' ? hand+' vs '+labels[row.reason] : artists[row.option] || row.option
     title.textContent=(products3[row.id]||row.label)+(detail?' · '+detail:'')
     change.textContent=(row.delta<0?'−':row.delta>0?'+':'')+fmt3(Math.abs(row.delta))
     change.className=row.delta<0?'minus':'plus'
@@ -2527,7 +2933,7 @@ function drawBook3() {
 }
 function drawStudio() {
   $('#threeBalance').textContent = fmt3(studioState.balance)
-  $('#threeWarning').hidden = persistent3
+  $('#threeWarning').hidden = durable
   for(const b of all('[data-studio]')) {
     b.setAttribute('aria-pressed',String(panel3===b.dataset.studio))
     $('#'+b.dataset.studio).hidden = panel3!==b.dataset.studio
@@ -2604,7 +3010,7 @@ $('#gearAction').onclick=()=>{
   })
 }
 window.addEventListener('storage',e=>{
-  if(persistent3 && (e.key===studioKey || e.key===null))refresh3(true)
+  if(durable && (e.key===cabinetKey || e.key===null))refresh3(true)
 })
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh3()})
 applyStyle3()
@@ -2644,8 +3050,6 @@ function paint() {
       'Round ' + entry.round, 'You chose ' + entry.player, 'The CPU chose ' + entry.cpu,
       labels[entry.result], signed(entry.delta) + ' chips', 'Balance ' + format(state.balance) + ' chips',
       paidWin ? '1 THREE earned' : '',
-      winBonus ? '10 Star Coins earned' : '',
-      readyCoins() ? readyCoins() + ' Star Coins ready in Rewards' : '',
       !state.balance ? 'Out of chips. You can restart for free' :
         entry.stake > state.balance ? 'Next bet ' + state.stake + ' chips' : ''
     ].filter(Boolean).join('. ') + '.'
@@ -2708,7 +3112,7 @@ function reveal() {
 }
 
 function throwHand(button) {
-  if (busy || writing || modifying3 || !state.balance || document.querySelector('dialog[open]')) return
+  if (!classicMode || busy || writing || modifying3 || !state.balance || document.querySelector('dialog[open]')) return
   $('#turnNotice').hidden = true
   busy = true
   $('.pad').setAttribute('aria-busy','true')
@@ -2748,7 +3152,11 @@ document.addEventListener('keydown', event => {
   }
   if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing ||
       document.querySelector('dialog[open]')) return
-  if (/^[1-3]$/.test(event.key)) throwHand(hands[Number(event.key) - 1])
+  if (/^[1-3]$/.test(event.key)) {
+    const index=Number(event.key)-1
+    if (classicMode) throwHand(hands[index])
+    else arcadeKey(index)
+  }
 })
 document.addEventListener('visibilitychange', () => { if (document.hidden) finishTurn() })
 
@@ -2790,16 +3198,440 @@ $('#cancel').onclick = () => $('#confirm').close()
 function restart() {
   for (const dialog of all('dialog[open]').reverse()) dialog.close()
   state = fresh()
-  winBonus = paidWin = false
+  paidWin = false
   $('#turnNotice').hidden = true
   save()
   $('#burst').replaceChildren()
   paint()
-  $('#announcement').textContent = 'New game. You have 1,000 match chips. THREE, Star Coins and gear kept.'
+  $('#announcement').textContent = 'New game. You have 1,000 match chips. THREE, medals and gear kept.'
   hands[0].focus({preventScroll:true})
   effect('tick')
 }
 $('#restart').onclick = $('#again').onclick = restart
+
+{
+ const root=document.getElementById('ot-medal-run')
+ const el=q=>root.querySelector(q)
+ const buttons=Array.from(root.querySelectorAll('[data-pick]'))
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+ const sizes=medalSlots
+ const label=['Scissors','Rock','Paper']
+ const patterns=[
+  ['   ##      ##','  #  #    #  #','  #  #    #  #','   #  #  #  #','   #  #  #  #','    #  ##  #','  ###  ##  ###',' #   #    #   #',' #   #####    #',' #   #    ##  #','  ###  ###  ##','  #   #   #  #','   #        #','   #       #','    #######'],
+  ['','','     #### ##','  ###   ##  ##',' #  #   #   # #',' #  #   #   # #',' #  #   #   # #',' #  ########  #','  ##        ##','  #  ######  #','  #   #      #','   #        #','    #      #','    ########',''],
+  ['      ## ##','   ###  #  #','  #  #  #  ##','  #  #  #  # #','  #  #  #  # #','  #  #  #  # #','  #          ###','  #         #  #','  #         # #','  #       ##  #','  #          #','   #        #','    #      #','    #      #','    ########']
+ ]
+ const svgNS='http://www.w3.org/2000/svg'
+ function makeHand(k,pixels){
+   const group=document.createElementNS(svgNS,'g')
+   patterns[k].forEach((row,y)=>Array.from(row).forEach((cell,x)=>{
+     if(cell!=='#')return
+     const dot=document.createElementNS(svgNS,pixels?'circle':'rect')
+     const dims=pixels?{cx:x*10+6,cy:y*10+15,r:4.2}:{x:x*10,y:y*10+8,width:12,height:13,rx:2}
+     for(const [name,num] of Object.entries(dims))dot.setAttribute(name,num)
+     dot.setAttribute('fill','currentColor')
+     group.append(dot)
+   }))
+   return group
+ }
+ const hands=patterns.map((_,i)=>makeHand(i,true))
+ const display=el('#ot-display')
+ function showHand(i){display.replaceChildren(hands[i])}
+ const lamps=sizes.map((n,i)=>{
+   const lamp=document.createElement('div'),a=i*Math.PI/6
+   lamp.className='ot-lamp'
+   lamp.dataset.value=n
+   lamp.style.left=50+Math.sin(a)*39+'%'
+   lamp.style.top=50-Math.cos(a)*39+'%'
+   lamp.textContent=n
+   el('.ot-dial').append(lamp)
+   return lamp
+ })
+ const meter=el('#ot-total'), bank=el('#ot-bank'), tray=el('#ot-tray'), audioButton=el('#ot-audio')
+ const page=$('#arcade'),speedBar=$('#speedSequence'),live=$('#ot-live')
+ let at=6,started=false,phase='idle',speedClock,activeSpeed=null,remoteTimer
+ // A newly opened tab can inherit sessionStorage. Only a real reload resumes a run.
+ const speedKey=cabinetKey+':run'
+ let owner=''
+ try {
+   if(performance.getEntriesByType('navigation')[0]?.type==='reload')
+     owner=sessionStorage.getItem(speedKey)||''
+ }catch{}
+ const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+ const wait=ms=>document.hidden||reduced.matches?Promise.resolve():sleep(ms)
+ const fmt=n=>String(n).padStart(3,'0')
+ function tick(clink=false){
+   if(muted||!context||document.hidden)return
+   const t=context.currentTime
+   const neon=page.dataset.theme==='neon'
+   for(const hz of clink?(neon?[2060,3270,4970]:[1640,2860,4320]):[415,1580]){
+     const o=context.createOscillator(), g=context.createGain()
+     o.type=clink?'sine':'triangle'
+     o.frequency.setValueAtTime(hz,t)
+     o.frequency.exponentialRampToValueAtTime(hz*(clink ? .98 : .35),t+(clink ? .12 : .03))
+     g.gain.setValueAtTime(clink ? .055 : .075,t)
+     g.gain.exponentialRampToValueAtTime(.0001,t+(clink ? .14 : .037))
+     o.connect(g).connect(volume)
+     o.start(t);o.stop(t+.16)
+   }
+ }
+ function light(index){
+   lamps[at].classList.remove('lit')
+   at=index
+   lamps[at].classList.add('lit')
+ }
+ const message=(a,b)=>{el('#ot-status').textContent=a;el('#ot-caption').textContent=b}
+ function stamp(index,n,animate){
+   const coin=document.createElement('span')
+   coin.className='ot-piece'
+   coin.textContent='★'
+   const offset=index-(n-1)/2
+   coin.style.left=43.5+offset*14.8+'%'
+   coin.style.rotate=(offset*15+5)+'deg'
+   tray.append(coin)
+   if(animate&&coin.animate){
+     const frames=[]
+     for(let f=0;f<=32;f++){
+       const t=f/32
+       const y=t<.5?-1.35*(1-4*t*t):t<.83?-.36*(1-((t-.665)/.165)**2):-.09*(1-((t-.915)/.085)**2)
+       frames.push({transform:'translate('+(-offset*100*(1-t))+'%,'+100*y+'%) rotate('+(t-1)*200+'deg) scaleX('+(.18+.82*Math.abs(Math.cos(t*Math.PI*2)))+')'})
+     }
+     coin.animate(frames,{duration:390,easing:'linear'})
+   }
+ }
+
+ function meterValue(node,value){
+   node.textContent=fmt(value)
+   node.style.setProperty('--digits',Math.min(6,28/node.textContent.length)+'cqw')
+ }
+ function fillCounters(wallet,account){
+   meterValue(meter,account.balance)
+   meterValue(bank,wallet.coins)
+   $('#arcadeThree').setAttribute('aria-label',fmt3(account.balance)+' THREE. Open game credits and supply')
+   $('#arcadeMedals').setAttribute('aria-label',wallet.coins+' medals. Open medal history')
+ }
+ function setPhase(next){
+   phase=next
+   arcadeBusy=next!=='idle'
+   if(arcadeBusy)page.setAttribute('aria-busy','true')
+   else page.removeAttribute('aria-busy')
+   for(const button of buttons) {
+     if(next==='round')button.setAttribute('aria-disabled','true')
+     else button.removeAttribute('aria-disabled')
+   }
+   for(const control of all('.cabBar button,.cabNav button,.ot-meter'))control.disabled=arcadeBusy
+ }
+ function soundControl(){
+   audioButton.setAttribute('aria-pressed',String(!muted))
+   audioButton.setAttribute('aria-label',muted?'Turn sound on':'Turn sound off')
+ }
+ audioButton.onclick=()=>{
+   muted=!muted
+   renderSound();soundControl();save()
+   effect('tick')
+ }
+ function resetLights(){
+   for(const lamp of lamps)lamp.classList.remove('lit')
+   tray.replaceChildren()
+   buttons.forEach(b=>b.classList.remove('pressed'))
+ }
+ function idle(){
+   message('READY','PICK A HAND')
+   showHand(0)
+   light(at)
+ }
+ function renderSummary(){
+   const a=machine.arcade
+   const score=$('#cabScore')
+   score.textContent='W '+a.wins+' · D '+a.draws+' · L '+a.losses
+   score.setAttribute('aria-label','History. '+a.wins+' wins, '+a.draws+' draws, '+a.losses+' losses')
+   const foot=$('#cabFoot')
+   const remaining=threeDailyLimit-studioState.winsToday
+   foot.textContent=!durable?'Storage off · Play lasts until reload':
+     (remaining ? '+1 THREE per win · '+remaining+' left today' : 'Daily THREE complete · Keep earning medals')
+   $('#machinePlate').textContent=book.neon?'NEON · '+book.neon:studioState.patch||'FREE PLAY'
+   page.dataset.theme=book.neon?'neon':studioState.arena?'sunset':'standard'
+   page.dataset.flag=studioState.flag||''
+   $('#cabLeft').dataset.kit=studioState.sleeve||book.equipped
+   soundControl()
+ }
+ drawCabinet=()=>{
+   if(classicMode||phase==='round')return
+   fillCounters(book,studioState)
+   renderSummary()
+   if(!modifying3)syncSpeed()
+ }
+ function switchMode(classic){
+   if(arcadeBusy||modifying3||writing||document.querySelector('dialog[open]'))return
+   finishTurn()
+   classicMode=classic
+   $('.sheet').hidden=!classic
+   page.hidden=classic
+   refresh3()
+   paint()
+   drawCabinet()
+   try{history.replaceState(null,'',classic?'#classic':'#arcade')}catch{}
+   window.scrollTo(0,0)
+ }
+ $('#arcadeClassic').onclick=()=>switchMode(true)
+ $('#backArcade').onclick=()=>switchMode(false)
+ $('#arcadeThree').onclick=()=>enterStudio()
+ $('#arcadeMedals').onclick=()=>openClub('activity')
+ $('#cabGear').onclick=()=>enterStudio(true)
+ $('#arcadeShop').onclick=()=>openClub('store')
+ $('#arcadeHelp').onclick=()=>$('#arcadeGuide').showModal()
+ const speedStats=a=>a.badges+' speed '+(a.badges===1?'badge':'badges')+' · Best '+(a.bestMs?(a.bestMs/1000).toFixed(2)+'s':'—')
+ $('#cabScore').onclick=()=>{
+   const a=machine.arcade
+   $('#scoreTotals').textContent=a.played+' rounds · '+a.wins+' wins · '+a.draws+' draws · '+a.losses+' losses'
+   $('#scoreBadges').textContent=speedStats(a)
+   const rows=$('#scoreRows')
+   rows.replaceChildren()
+   if(!a.played)rows.textContent='No rounds yet. Pick a hand to play.'
+   for(const row of a.history){
+     const line=document.createElement('div')
+     const pair=document.createElement('span')
+     pair.textContent=labels[row.player]+' vs '+labels[row.cpu]
+     const result=document.createElement('small')
+     result.textContent=labels[row.result]+(row.medals?' · '+row.medals+(row.medals===1?' medal':' medals'):'')+(row.paid?' · +1 THREE':'')
+     line.append(pair,result);rows.append(line)
+   }
+   $('#arcadeScores').showModal()
+   rows.scrollTop=0
+ }
+ function paintHands(player,cpu){
+   $('#cabLeft .throw').setAttribute('href','#'+player)
+   $('#cabRight .throw').setAttribute('href','#'+cpu)
+   showHand(moves.indexOf(cpu))
+ }
+ function announceRound(row){
+   const {player,cpu,result,medals,paid}=row
+   const prize=medals?' · '+medals+(medals===1?' medal':' medals'):''
+   live.textContent=labels[player]+' vs '+labels[cpu]+'. '+labels[result]+(paid?' · +1 THREE':'')+prize+'.'
+   page.dataset.result=result
+ }
+ function finalDisplay(row){
+   const {result,medals,paid}=row
+   if(result==='win')message(paid?'WIN +1':'YOU WIN','+'+medals+(medals===1?' MEDAL':' MEDALS'))
+   else message(result==='draw'?'DRAW':'LOSS',result==='draw'?'GO AGAIN':'TRY AGAIN')
+ }
+ async function present(row,after){
+   const {player,cpu,result,index,medals,paid}=row
+   resetLights()
+   buttons[moves.indexOf(player)].classList.add('pressed')
+   page.dataset.result=''
+   page.classList.add('winding')
+   message('ON','THREE!')
+   if(!reduced.matches){
+     for(let i=0;i<3;i++){showHand(i);await wait(125)}
+   }
+   page.classList.remove('winding')
+   paintHands(player,cpu)
+   effect(result==='draw'?'tick':result)
+   if(result==='win'){
+     meterValue(meter,after.three.balance)
+     message('YOU WIN',paid?'+1 THREE':'DAILY MAX')
+     await wait(230)
+     if(!reduced.matches&&!document.hidden){
+       const steps=24+(index-at+12)%12
+       for(let i=0;i<steps&&!document.hidden;i++){
+         light((at+1)%12)
+         tick()
+         await wait(36+145*(i/steps)**6)
+       }
+     }
+     light(index)
+     finalDisplay(row)
+     for(let i=0;i<medals;i++){
+       stamp(i,medals,!reduced.matches&&!document.hidden)
+       await wait(145)
+       tick(true)
+       meterValue(bank,after.wallet.coins-medals+i+1)
+     }
+     await wait(200)
+   }else{
+     finalDisplay(row)
+     await wait(result==='loss'?410:165)
+   }
+   announceRound(row)
+ }
+ function finishArcade(){
+   buttons.forEach(b=>b.classList.remove('pressed'))
+   page.classList.remove('winding')
+   setPhase('idle')
+   refresh3()
+ }
+ function throwArcade(index){
+   started=true
+   setPhase('round')
+   effect('tick')
+   lockMachine(()=>{
+     const now=Date.now()
+     const before=readMachine(now)
+     if(before.arcade.speed)return finishArcade()
+     const after=cabinetThrow(before,moves[index],randomMove(),now)
+     writeMachine(after)
+     present(after.arcade.history[0],after).finally(finishArcade)
+   })
+ }
+ function speedInfo(){
+   $('#speedStats').textContent=speedStats(machine.arcade)
+   $('#speedAmount').textContent=studioState.balance<1?'Win a round to earn 1 THREE.':
+     'Balance '+fmt3(studioState.balance)+' THREE · '+fmt3(studioState.balance-1)+' after play'
+   $('#speedStart').disabled=studioState.balance<1||!!machine.arcade.speed
+   if(machine.arcade.speed)$('#speedAmount').textContent='Another tab has a Speed Round in progress.'
+ }
+ openSpeed=()=>{
+   if(arcadeBusy||writing||modifying3)return
+   refresh3()
+   if(arcadeBusy)return
+   speedInfo()
+   $('#speedDialog').showModal()
+ }
+ $('#arcadeSpeed').onclick=openSpeed
+ $('#speedStart').onclick=()=>{
+   if(arcadeBusy||modifying3)return
+   const displayed=studioState.balance
+   started=true
+   modifying3=true
+   effect('tick')
+   lockMachine(()=>{
+     const now=Date.now()
+     const before=readMachine(now)
+     const ticket=crypto.randomUUID?.()||String(now)+'-'+String(performance.now())
+     const next=displayed!==before.three.balance ? before :
+       startSpeed(before,[0,1,2].map(()=>moves.indexOf(randomMove())),now,ticket)
+     if(next!==before){
+       owner=ticket
+       try{sessionStorage.setItem(speedKey,owner)}catch{}
+       writeMachine(next)
+     }
+     modifying3=false
+     if(next!==before)$('#speedDialog').close()
+     refresh3()
+     if($('#speedDialog').open){
+       speedInfo()
+       if(!before.arcade.speed)$('#speedAmount').textContent='Balance changed. Review it and try again.'
+     }
+   })
+ }
+ function finishSpeed(result){
+   clearInterval(speedClock)
+   activeSpeed=null
+   page.dataset.result=result
+   speedBar.hidden=true
+   const success=result==='speed-win'
+   const timed=result==='timeout'
+   live.textContent=success?'Speed round cleared. You won a badge.':timed?'Time ran out.':'Wrong hand. The speed round is over.'
+   message(success?'CLEARED':timed?'TIME UP':'MISS',success?'+1 BADGE':'TRY AGAIN')
+   effect(success?'win':'loss')
+   finishArcade()
+ }
+ function inputSpeed(index){
+   if(!activeSpeed)return
+   const seen=activeSpeed,pressedAt=Date.now()
+   // Multiple key presses can arrive before the first storage lock is granted.
+   // Queue them in order and judge them by their input time.
+   lockMachine(()=>{
+     const now=Date.now()
+     const before=readMachine(now)
+     const run=before.arcade.speed
+     if(!run || run.owner!==owner || run.at!==seen.at)return refresh3()
+     const next=speedStep(before,index,pressedAt,owner)
+     if(next===before)return
+     writeMachine(next)
+     if(!next.arcade.speed){
+       finishSpeed(next.arcade.badges>before.arcade.badges?'speed-win':
+         pressedAt-run.at>=speedTime||pressedAt<run.at?'timeout':'speed-loss')
+     }else{
+       tick()
+       refresh3()
+     }
+   })
+ }
+ function timeSpeed(){
+   if(!activeSpeed)return
+   const left=speedTime-(Date.now()-activeSpeed.at)
+   if(left<=0||left>speedTime)return inputSpeed(-1)
+   el('#ot-caption').textContent=(left/1000).toFixed(1)+' SEC'
+ }
+ function syncSpeed(){
+   clearTimeout(remoteTimer)
+   if($('#speedDialog').open)speedInfo()
+   const speed=machine.arcade.speed
+   if(speed && speed.owner!==owner){
+     if(activeSpeed)return finishSpeed('timeout')
+     $('#cabFoot').textContent='Speed Round active in another tab'
+     const left=speed.at+speedTime-Date.now()
+     remoteTimer=setTimeout(()=>lockMachine(()=>{
+       const now=Date.now()
+       const data=readMachine(now)
+       const expired=speedStep(data,-1,now)
+       if(expired!==data)writeMachine(expired)
+       refresh3()
+     }),Math.min(5100,Math.max(0,left+100)))
+     return
+   }
+   if(!speed){
+     if(activeSpeed)finishSpeed(machine.arcade.badges>activeSpeed.badges?'speed-win':
+        Date.now()-activeSpeed.at>=speedTime?'timeout':'speed-loss')
+     return
+   }
+   if(activeSpeed?.at===speed.at&&activeSpeed.hits===speed.hits)return
+   started=true
+   for(const dialog of all('dialog[open]').reverse())dialog.close()
+   activeSpeed={...speed,badges:machine.arcade.badges}
+   setPhase('speed')
+   resetLights()
+   page.dataset.result=''
+   speedBar.replaceChildren()
+   speedBar.hidden=false
+   for(const [i,n] of speed.sequence.entries()){
+     const badge=document.createElement('span')
+     badge.dataset.step=String(n)
+     badge.dataset.state=i<speed.hits?'done':i===speed.hits?'next':'waiting'
+     badge.textContent=(i<speed.hits?'✓ ':n+1+' ')+label[n]
+     speedBar.append(badge)
+   }
+   message('MATCH','5 SEC')
+   showHand(speed.sequence[speed.hits])
+   live.textContent='Speed round. '+speed.sequence.map(n=>label[n]).join(', ')+'. Next '+label[speed.sequence[speed.hits]]+'.'
+   clearInterval(speedClock)
+   speedClock=setInterval(timeSpeed,75)
+   timeSpeed()
+ }
+ arcadeKey=index=>{
+   if(classicMode||modifying3||writing||document.querySelector('dialog[open]'))return
+   if(phase==='speed')return inputSpeed(index)
+   if(machine.arcade.speed)return
+   if(!arcadeBusy)throwArcade(index)
+ }
+ buttons.forEach((button,i)=>{
+   button.querySelector('svg').append(makeHand(i,false))
+   button.onclick=()=>arcadeKey(i)
+ })
+ $('.sheet').hidden=!classicMode
+ page.hidden=classicMode
+ const previous=machine.arcade.history[0]
+ if(previous){
+   started=true
+   paintHands(previous.player,previous.cpu)
+   finalDisplay(previous)
+   announceRound(previous)
+   if(previous.medals){
+     light(previous.index)
+     for(let i=0;i<previous.medals;i++)stamp(i,previous.medals,false)
+   }
+ }else idle()
+ drawCabinet()
+ let cycle=0
+ const greet=()=>{
+   if(started||reduced.matches||classicMode||cycle>=6)return
+   showHand(++cycle%3)
+   setTimeout(greet,530)
+ }
+ setTimeout(greet,530)
+}
 
 renderSound()
 paint()
